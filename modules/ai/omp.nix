@@ -194,6 +194,12 @@ in
         memory = "cf_gateway/dynamic/free";
       };
       startup.quiet = true;
+      # activation 每次都会重写 config.yml，里面的 setupVersion 随之丢失，
+      # omp 于是每次都重跑引导；配置本来就是声明式的，直接关掉。
+      startup.setupWizard = false;
+      # 这三个 provider 默认会探测本地 11434/8080/1234 端口，连不上就 warn；
+      # 不用本地推理，关掉省掉每次启动的探测和告警。
+      disabledProviders = [ "ollama" "llama.cpp" "lm-studio" ];
     };
   };
 
