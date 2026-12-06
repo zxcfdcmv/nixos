@@ -6,7 +6,105 @@
       "mods": [
         {
           "spec": {
-            "url": "https://mod.io/g/drg/m/shieldabodehead#6575242"
+            "url": "https://mod.io/g/drg/m/no-shoutbox#3794772"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/stay-in-my-hands#5902515"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/no-more-subata-rsi#1146592"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/autofire-boomstick#4159806"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/autofire-burstpistol#4159797"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/autofire-revolver#4159793"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/autofire-breachcutter#4159784"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/autofire-warthog#4142581"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/smart-hurricane#4483171"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/double-minigun-ammo#6369738"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/drak-no-overheat#4450173"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/brighter-emdmcao-indicators#4755799"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/zoom-toggle#4752497"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/no-space-rig-doors#4786679"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/power-pickaxe-attack-animation-skipcancel#4937276"
           },
           "required": false,
           "enabled": true
@@ -290,7 +388,8 @@
             "url": "https://mod.io/g/drg/m/ammo-indicator#4252331"
           },
           "required": false,
-          "enabled": true
+          "enabled": true,
+          "priority": 10
         },
         {
           "spec": {
@@ -497,13 +596,6 @@
         },
         {
           "spec": {
-            "url": "https://mod.io/g/drg/m/bhop-but-for-poors#4941177"
-          },
-          "required": false,
-          "enabled": false
-        },
-        {
-          "spec": {
             "url": "https://mod.io/g/drg/m/resinite-locator#5746654"
           },
           "required": false,
@@ -519,13 +611,6 @@
         {
           "spec": {
             "url": "https://mod.io/g/drg/m/build-inspector#2101319"
-          },
-          "required": false,
-          "enabled": true
-        },
-        {
-          "spec": {
-            "url": "https://mod.io/g/drg/m/simpleqol#1956173"
           },
           "required": false,
           "enabled": true
@@ -861,13 +946,6 @@
         },
         {
           "spec": {
-            "url": "https://mod.io/g/drg/m/autofire-platformgun#4159790"
-          },
-          "required": false,
-          "enabled": true
-        },
-        {
-          "spec": {
             "url": "https://mod.io/g/drg/m/quick-enemy-ping3#4855526"
           },
           "required": false,
@@ -1152,13 +1230,6 @@
           },
           "required": false,
           "enabled": true
-        },
-        {
-          "spec": {
-            "url": "https://mod.io/g/drg/m/hold-to-jump-bhop#2585212"
-          },
-          "required": false,
-          "enabled": false
         },
         {
           "spec": {
