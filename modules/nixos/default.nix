@@ -134,6 +134,7 @@
     };
     systemPackages = with pkgs; [
       helix
+      vis
       wget
       curl
     ];

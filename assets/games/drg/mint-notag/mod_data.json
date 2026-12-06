@@ -6,14 +6,210 @@
       "mods": [
         {
           "spec": {
-            "url": "https://mod.io/g/drg/m/super-pickaxe#5639399"
+            "url": "https://mod.io/g/drg/m/shieldabodehead#6575242"
           },
           "required": false,
           "enabled": true
         },
         {
           "spec": {
-            "url": "https://mod.io/g/drg/m/floating-player-ui-ui#5757441"
+            "url": "https://mod.io/g/drg/m/display-events-remade#6574912"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/wave-cooker-fps-optimization#6574551"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/auto-jump#6573967"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/drill-engine-health#4227878"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/mits-mule-indicators#5037721"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/mits-mod-manager#4986078"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/ranged-attack-indicator#4780137"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/quick-terminal-navigation#4443136"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/killstreak-ggz2#4891393"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/player-vitals#6573600"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/all-perks#6435862"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/objective-mineral-tracker#6386833"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/liquid-courage-instant#6571747"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/axe-locator#4691697"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/sigs-gunner-tweaks#4131499"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/zipline-faster-acceleration#2947767"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/driller-vision-approved1#5079941"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/adjustable-arsenal#6408975"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/overcharge-stack#6566415"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/season-challenges-expanded#4102694"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/always-sprint#6488376"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/proficiency-fusion#6571189"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/remove-liquid-courage-dizziness1#6571134"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/rig-board#6402495"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/mission-dispatch#6401025"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/m10001#6571591"
+          },
+          "required": true,
+          "enabled": false
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/beard-sense#6548939"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/instant-enemy-health-bar#6571561"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/super-pickaxe#5639399"
           },
           "required": false,
           "enabled": true
@@ -24,7 +220,7 @@
           },
           "required": false,
           "enabled": true,
-          "priority": 30
+          "priority": 100
         },
         {
           "spec": {
@@ -126,13 +322,6 @@
         },
         {
           "spec": {
-            "url": "https://mod.io/g/drg/m/always-sprint#6488376"
-          },
-          "required": false,
-          "enabled": true
-        },
-        {
-          "spec": {
             "url": "https://mod.io/g/drg/m/flat-ores1#6520428"
           },
           "required": false,
@@ -190,13 +379,6 @@
         {
           "spec": {
             "url": "https://mod.io/g/drg/m/r-you-ready-quick-r-in-chat#6467581"
-          },
-          "required": false,
-          "enabled": true
-        },
-        {
-          "spec": {
-            "url": "https://mod.io/g/drg/m/display-events-extended#6471975"
           },
           "required": false,
           "enabled": true
@@ -318,7 +500,7 @@
             "url": "https://mod.io/g/drg/m/bhop-but-for-poors#4941177"
           },
           "required": false,
-          "enabled": true
+          "enabled": false
         },
         {
           "spec": {
@@ -486,7 +668,7 @@
             "url": "https://mod.io/g/drg/m/driller-vision#5025878"
           },
           "required": false,
-          "enabled": true
+          "enabled": false
         },
         {
           "spec": {
@@ -592,13 +774,6 @@
           },
           "required": false,
           "enabled": true
-        },
-        {
-          "spec": {
-            "url": "https://mod.io/g/drg/m/better-lok-indicator#4012965"
-          },
-          "required": false,
-          "enabled": false
         },
         {
           "spec": {
@@ -812,13 +987,6 @@
         },
         {
           "spec": {
-            "url": "https://mod.io/g/drg/m/radio-voice#4568504"
-          },
-          "required": false,
-          "enabled": false
-        },
-        {
-          "spec": {
             "url": "https://mod.io/g/drg/m/better-explosion-range-indicator#1831206"
           },
           "required": false,
@@ -830,13 +998,6 @@
           },
           "required": false,
           "enabled": true
-        },
-        {
-          "spec": {
-            "url": "https://mod.io/g/drg/m/rig-hud-no-mission-view#3698399"
-          },
-          "required": false,
-          "enabled": false
         },
         {
           "spec": {
@@ -941,7 +1102,7 @@
             "url": "https://mod.io/g/drg/m/sgg-framework-files#3096846"
           },
           "required": false,
-          "enabled": false
+          "enabled": true
         },
         {
           "spec": {
@@ -997,7 +1158,7 @@
             "url": "https://mod.io/g/drg/m/hold-to-jump-bhop#2585212"
           },
           "required": false,
-          "enabled": true
+          "enabled": false
         },
         {
           "spec": {
