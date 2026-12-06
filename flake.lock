@@ -3,10 +3,10 @@
     "agent-browser": {
       "flake": false,
       "locked": {
-        "lastModified": 1795660086,
-        "narHash": "sha256-mwrDrbRzJMH6OGnaA3S+LqBLgJ+mBl4ahlBNBlx1iAE=",
+        "lastModified": 1796513725,
+        "narHash": "sha256-S/GW3l08GiQftwWmQGUVG5C1mLmGs/nW9Lz7sB4D82E=",
         "ref": "refs/heads/main",
-        "rev": "a67ba089fec5fbfec07346aebad11666463d9799",
+        "rev": "f5457eab66a1f086deb6a0052bad0df7003a9b96",
         "shallow": true,
         "type": "git",
         "url": "https://gh.wha1e.dpdns.org/github.com/vercel-labs/agent-browser"
@@ -24,10 +24,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1794456227,
-        "narHash": "sha256-qu7S1arVl+Q6H/yZhJ2VdeDY/kBxY8mK8m6U49M0alk=",
+        "lastModified": 1795905462,
+        "narHash": "sha256-oclABsy5ng/iVA4OHtdxQVVN2ooVNBniWINnybJDJd4=",
         "ref": "refs/heads/master",
-        "rev": "93a02cb60eda167de8c5baa085e4a2bcfc71b885",
+        "rev": "6286dc27cb0dc3eb8eb3eea50d750efd54bdfc07",
         "shallow": true,
         "type": "git",
         "url": "https://gh.wha1e.dpdns.org/github.com/Kyure-A/agent-skills-nix"
@@ -45,10 +45,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1795017563,
-        "narHash": "sha256-F/W259hSzYoINXgmjQwihNuLT9+upSEljCwWVypzvB4=",
+        "lastModified": 1796462006,
+        "narHash": "sha256-BUPIHbMEHoeKVTeHrT6ZcBN/571zZuA9Dv8Zx2bryns=",
         "ref": "refs/heads/main",
-        "rev": "6c5d068b904dc0a33f691ab7c847653caff362ea",
+        "rev": "4c6a49cf6ecf0d8abf125b57f9fb55cf78e7cb34",
         "shallow": true,
         "type": "git",
         "url": "https://gh-9pj.pages.dev/github.com/ChrisDKN/Amethyst-Mod-Manager"
@@ -62,10 +62,10 @@
     "anthropic-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1794838967,
-        "narHash": "sha256-Gr9LatjawHHK9uKpoclWoiDHZ0NTpP3/4Pmeatl8p/Q=",
+        "lastModified": 1796405336,
+        "narHash": "sha256-nRGOpLtU+chTbXIm5j9nKTLWFhGz4I16NF3f0GAZibU=",
         "ref": "refs/heads/main",
-        "rev": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+        "rev": "c82f95bc9d46711013adb11f692bcd915f559ce0",
         "shallow": true,
         "type": "git",
         "url": "https://gh.wha1e.dpdns.org/github.com/anthropics/skills"
@@ -231,10 +231,10 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1795695956,
-        "narHash": "sha256-vbKZHb7Gb+7FP8I/QQaAsYvpBXrLH8PZKBnepuR7bi0=",
+        "lastModified": 1796494547,
+        "narHash": "sha256-9fNj4cksm2oZNzq0WxpTyvpncl5UyoXLfNrwH4M/9vk=",
         "ref": "refs/heads/main",
-        "rev": "f6d0f29c0bc935707a97c2ea4fcb133f6a54070c",
+        "rev": "d49a7cbb788402930a8af94e7d06673c03199914",
         "shallow": true,
         "type": "git",
         "url": "https://gh.wha1e.dpdns.org/github.com/Moraxyc/deepseek-harness.nix"
@@ -252,10 +252,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1795168368,
-        "narHash": "sha256-D35n2Q2v1KrlF9LS/pFl8Z3EBMJW6qvPw5q4HMbXXLg=",
+        "lastModified": 1796026689,
+        "narHash": "sha256-D95UsazXHYGv3cCKoiKAdkWttY+IewbtrCy1IB/b7rQ=",
         "ref": "refs/heads/master",
-        "rev": "44761d4f745b95e037458a0e57133c5700c8e320",
+        "rev": "b4b178f363e2e301a6137d734414b1c0182690aa",
         "shallow": true,
         "type": "git",
         "url": "https://gh-9pj.pages.dev/github.com/nix-community/disko"
@@ -273,10 +273,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1795513313,
-        "narHash": "sha256-QuRKOr1yg/QcE6QMimpchqVcSr26CJCeeKv5YYwhvZ4=",
+        "lastModified": 1796316174,
+        "narHash": "sha256-T5dSxfgV0gvhSeaG5y67emOgdS4qJYEB/9zQzcMMPXs=",
         "ref": "refs/heads/main",
-        "rev": "8ee566f80bf7f19c0c1e0efe781b24f8d6243168",
+        "rev": "194e742949cea2d5573756ef45e9bc29d58c1e11",
         "shallow": true,
         "type": "git",
         "url": "https://gh-9pj.pages.dev/github.com/malbiruk/driftwm"
@@ -290,10 +290,10 @@
     "find-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1794877081,
-        "narHash": "sha256-Mc5DOu9W6cY5YdzN4vX6UzOICyj3U3MvhHXym6S9xd0=",
+        "lastModified": 1796354856,
+        "narHash": "sha256-OE85DVorVd1lBySKZRdpucMp06Y913iPmAyAVjVXe5Y=",
         "ref": "refs/heads/main",
-        "rev": "57217cf86ba38148a57af9e90d14a4c049558330",
+        "rev": "71e158fd4abf3aa2f1c9d51d06e83d74a1cfa862",
         "shallow": true,
         "type": "git",
         "url": "https://gh.wha1e.dpdns.org/github.com/vercel-labs/skills"
@@ -344,11 +344,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793576659,
-        "narHash": "sha256-V1h85lUaJBQoHFrB2vpXZOE0Ju1MYSnIpsehoVZYlDo=",
+        "lastModified": 1796169493,
+        "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
         "owner": "hercules-ci",
         "repo": "flake-parts",
-        "rev": "ea2630b7470978622c7689a1ff75d2b389175399",
+        "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
         "type": "github"
       },
       "original": {
@@ -362,11 +362,11 @@
         "nixpkgs-lib": "nixpkgs-lib"
       },
       "locked": {
-        "lastModified": 1793576659,
-        "narHash": "sha256-V1h85lUaJBQoHFrB2vpXZOE0Ju1MYSnIpsehoVZYlDo=",
+        "lastModified": 1796169493,
+        "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
         "owner": "hercules-ci",
         "repo": "flake-parts",
-        "rev": "ea2630b7470978622c7689a1ff75d2b389175399",
+        "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
         "type": "github"
       },
       "original": {
@@ -521,10 +521,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1795686323,
-        "narHash": "sha256-4iRcuQObXq+6JrmHkCUjevZ4L0Wy97MkUE8BeOaCgRs=",
+        "lastModified": 1796442876,
+        "narHash": "sha256-VjVgiw06w0p7noFCoSdJb61D+RtM8mHN+z3WCBzjlGA=",
         "ref": "refs/heads/master",
-        "rev": "567216631dfccee23b32288de037b1339918144c",
+        "rev": "40c962e04f1b4b9cc9d3c2cbffd353671569e064",
         "shallow": true,
         "type": "git",
         "url": "https://gh-9pj.pages.dev/github.com/nix-community/home-manager/"
@@ -544,10 +544,10 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1795546552,
-        "narHash": "sha256-ybc2zzpk4MYddwc6VOLspUpgQg6EUa6qLdqk0vUMm3c=",
+        "lastModified": 1796422611,
+        "narHash": "sha256-6MQpE/PxM/GjLuc6Pc6hT7HjJDS5/aeMxgob4YfwwS0=",
         "ref": "refs/heads/main",
-        "rev": "5bb4d044698bea9d44d93038a6fbf828f1baa8f7",
+        "rev": "f016b764d539cbb95bfd71f2a63d9e788d466c64",
         "shallow": true,
         "type": "git",
         "url": "https://gh-9pj.pages.dev/github.com/jswysnemc/mark-shot"
@@ -561,10 +561,10 @@
     "mattpocock-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1795608503,
-        "narHash": "sha256-kM/OK6+kbTHzlN5d6wjL9hM80lolcSCoO8A1oRvEJEU=",
+        "lastModified": 1796472294,
+        "narHash": "sha256-tYJ765Nncko2rgfh5UR1+mOMZTC1VCZCXsMXNBxJTk4=",
         "ref": "refs/heads/main",
-        "rev": "6f7f7831a625f040a8e06a0e7954826b87ce775a",
+        "rev": "f72828b1963140a33111a18bb3c4c64ebac305bc",
         "shallow": true,
         "type": "git",
         "url": "https://gh.wha1e.dpdns.org/github.com/mattpocock/skills"
@@ -603,10 +603,10 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1795655343,
-        "narHash": "sha256-GtEnFlzPM0/WBDF3E/iggCN4cRRfOaJ+kDW71eyy4FI=",
+        "lastModified": 1796513996,
+        "narHash": "sha256-CQL+HmYcifw3fJevF5RblzisI2PtHKJ1e7bgZ3/G6Xo=",
         "ref": "release",
-        "rev": "4a974e2f96527fab5dfd08efb7f04167f66057be",
+        "rev": "478b9f7d63f69c4db8a502626db02bd6c457cfbc",
         "shallow": true,
         "type": "git",
         "url": "https://gh-9pj.pages.dev/github.com/xddxdd/nix-cachyos-kernel.git"
@@ -636,11 +636,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1795620331,
-        "narHash": "sha256-t0Gmwt43VUwjLIUbWHLi7A7AaJdDE31DQXm3ced5Cho=",
+        "lastModified": 1796497244,
+        "narHash": "sha256-GaA1T3133ba67LHkcnSEELOVLJjlrnKm3ZtBelxnkEw=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "d0ebba32700368b01024c35658574de85793c52e",
+        "rev": "d9de78928f73d383d88bf4a88ed919277fad33fb",
         "type": "github"
       },
       "original": {
@@ -668,11 +668,11 @@
     },
     "nixpkgs-lib": {
       "locked": {
-        "lastModified": 1793504054,
-        "narHash": "sha256-ThkfL3D/FhCiZFc9+3BtxwuMmpuK+/bGtXCSo1+yVew=",
+        "lastModified": 1795928076,
+        "narHash": "sha256-2/n+aJ69nHqhMh3//zNOzohEu5bI29vtIhtXQ6Cns3M=",
         "owner": "nix-community",
         "repo": "nixpkgs.lib",
-        "rev": "7851ba61fd862b277cb6a9cef37394bc18bb94e4",
+        "rev": "052e13f3a0d2defdd6ac5024c21fc127d1da09ee",
         "type": "github"
       },
       "original": {
@@ -683,10 +683,10 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1795234589,
-        "narHash": "sha256-f/VVvxf5RsQgWVhUtefoca5ktVg0DA2bnkMOcmSnozo=",
+        "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
         "ref": "nixos-unstable",
-        "rev": "2786a2a72088ecf32aea5b3ec52099e6a7cff78f",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
         "shallow": true,
         "type": "git",
         "url": "https://mirrors.nju.edu.cn/git/nixpkgs.git"
@@ -731,10 +731,10 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1795619459,
-        "narHash": "sha256-abc6/cD8s8ye3uVUSYURpktpk9OBBgYngpPnql3idOs=",
+        "lastModified": 1796479110,
+        "narHash": "sha256-Z8UT5uGICazM/Sd3BP+tTuJC27zCV+Eivyx+URtFkaw=",
         "ref": "refs/heads/main",
-        "rev": "305cd5475f6d6fec62fd601e2d84725ef1e82c1e",
+        "rev": "d18e82c1bea1bcd2c92df278113e3fa0d3c5f9d2",
         "shallow": true,
         "type": "git",
         "url": "https://gh-9pj.pages.dev/github.com/karaolidis/nix-obsidian-extensions"
@@ -758,10 +758,10 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1795830893,
-        "narHash": "sha256-1PeYtHLV94Sl1iDVUHXU+wC/q9c3AgNnu9H9JVz49rs=",
+        "lastModified": 1796507256,
+        "narHash": "sha256-LydaTkGJavfLPfBb42EgrUNVmFtO1umC8uzlehvmaTI=",
         "ref": "refs/heads/main",
-        "rev": "c9730fdb620ce4599dd898691e3e3b56003bfcb5",
+        "rev": "8079c28c3803d6c5de5378ca884c9d178680f55c",
         "shallow": true,
         "type": "git",
         "url": "https://gh-9pj.pages.dev/github.com/can1357/oh-my-pi"
@@ -781,10 +781,10 @@
         "rust-overlay": "rust-overlay_3"
       },
       "locked": {
-        "lastModified": 1794661354,
-        "narHash": "sha256-3n7uxsp/ubxl/l4VfnOZKETC6OWz87gVvMkZnEGMjPQ=",
+        "lastModified": 1796394223,
+        "narHash": "sha256-82IKCuLzxDunQTOJn3RckVvhdsi1OVDjPVBaV4PMPp0=",
         "ref": "refs/heads/master",
-        "rev": "7129145952be6bb92022d43b4a25a8b38e88f595",
+        "rev": "3fcd799dfde9ed50c990c90819651ea25b148a2b",
         "shallow": true,
         "type": "git",
         "url": "https://gh-9pj.pages.dev/github.com/erickochen/purple"
@@ -924,10 +924,10 @@
         "tinted-zed": "tinted-zed"
       },
       "locked": {
-        "lastModified": 1795479262,
-        "narHash": "sha256-bzTDA4xxj8+KNo/qWDgDGOKqfWWlH5GCkVw+e70HWu0=",
+        "lastModified": 1796333424,
+        "narHash": "sha256-EL5vU9eD5SHjqjgd7XnTiAUGw2YQWBXVftq3Q709tFw=",
         "ref": "refs/heads/master",
-        "rev": "926063673683f3ed4810ae3edac4d69df7adf42a",
+        "rev": "2cb86ec704362b44bac4e3659af05f0b7c875217",
         "shallow": true,
         "type": "git",
         "url": "https://gh-9pj.pages.dev/github.com/danth/stylix/"
