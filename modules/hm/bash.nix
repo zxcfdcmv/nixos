@@ -10,10 +10,16 @@
       # sessionVariables 只进 login shell，herdr 的 pane 是非 login shell，必须放这里。
       export PI_CLIPBOARD_OSC52=1
 
-      # herdr 只认内置 agent；在 herdr 里跑 rpi 时借用 pi 的屏幕规则识别。
-      if [[ ''${HERDR_ENV:-0} == 1 ]]; then
-        rpi() { HERDR_AGENT=pi command rpi "$@"; }
-      fi
+      # Linux 默认 fullscreen 走 alt-screen，终端自己的回滚缓冲没有内容；
+      # 固定 regular 模式让滚轮和终端滚动条照常可用。
+      # herdr 只认内置 agent，在 herdr 里再借用 pi 的屏幕规则识别。
+      rpi() {
+        if [[ ''${HERDR_ENV:-0} == 1 ]]; then
+          HERDR_AGENT=pi command rpi --tui-mode regular "$@"
+        else
+          command rpi --tui-mode regular "$@"
+        fi
+      }
     '';
     initExtra = ''
       export LC_MESSAGES="en_US.UTF-8"

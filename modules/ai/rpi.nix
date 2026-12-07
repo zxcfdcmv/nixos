@@ -80,16 +80,46 @@ let
 
   plugins = [
     (mkPlugin {
-      name = "rpi-todo";
-      version = "0.3.7";
-      hash = "sha256-l4nVZpFQHqWzcDU0jScl8r8U5xl6ysSYDg++j+OZwQg=";
-      library = "librpi_todo.so";
-    })
-    (mkPlugin {
       name = "rpi-plan-mode";
       version = "0.2.6";
       hash = "sha256-FWJpuGIR2f8KdhVDepO7VU8+nCQT6klYLMg8cZ4si60=";
       library = "librpi_plan_mode.so";
+    })
+    (mkPlugin {
+      name = "rpi-ask-user";
+      version = "0.1.13";
+      hash = "sha256-1WxJErboTu3srTmiWnIyr+tZ0E8M3ngfwe3upZJzv8w=";
+      library = "librpi_ask_user.so";
+    })
+    (mkPlugin {
+      name = "rpi-btw";
+      version = "0.1.5";
+      hash = "sha256-9loADg5uZz21R9RaMjGF7RAjMomFjGKZE5QrXVD0o5g=";
+      library = "librpi_btw.so";
+    })
+    (mkPlugin {
+      name = "rpi-subagents";
+      version = "0.1.21";
+      hash = "sha256-WL8WZq6SY0o2clnt8RgrPGGuaLaTIXPPBl2oBJ1GCCg=";
+      library = "librpi_subagents.so";
+    })
+    (mkPlugin {
+      name = "rpi-background-tasks";
+      version = "0.1.6";
+      hash = "sha256-GC5QQi4X9L1OcjP5bP2A74pZrEXeunk49mFBCM8/8sY=";
+      library = "librpi_background_tasks.so";
+    })
+    (mkPlugin {
+      name = "rpi-websearch";
+      version = "0.1.13";
+      hash = "sha256-v7YbTlVD2j/W8Y/SZ2FQk+trYoPGxW5HbbnCtI2m+xE=";
+      library = "librpi_websearch.so";
+    })
+    (mkPlugin {
+      name = "rpi-edit-diagnostics";
+      version = "0.1.6";
+      hash = "sha256-oP0OBOgQBW9CwYEf0ReSFm0MQYikuCyA5LX1oSbcteQ=";
+      library = "librpi_edit_diagnostics.so";
     })
   ];
 
