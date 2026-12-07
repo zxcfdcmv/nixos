@@ -55,22 +55,18 @@
     };
     anthropic-skills = {
       url = "git+https://gh.wha1e.dpdns.org/github.com/anthropics/skills?shallow=1";
-      inputs.nixpkgs.follows = "nixpkgs";
       flake = false;
     };
     find-skills = {
       url = "git+https://gh.wha1e.dpdns.org/github.com/vercel-labs/skills?shallow=1";
-      inputs.nixpkgs.follows = "nixpkgs";
       flake = false;
     };
     mattpocock-skills = {
       url = "git+https://gh.wha1e.dpdns.org/github.com/mattpocock/skills?shallow=1";
-      inputs.nixpkgs.follows = "nixpkgs";
       flake = false;
     };
     agent-browser = {
       url = "git+https://gh.wha1e.dpdns.org/github.com/vercel-labs/agent-browser?shallow=1";
-      inputs.nixpkgs.follows = "nixpkgs";
       flake = false;
     };
   };
