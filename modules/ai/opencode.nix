@@ -132,7 +132,7 @@ in
     # 工具
     - rg 搜内容、fd 找文件、jq/yq 处理 JSON/YAML、sd 批量替换；
       ast-grep 做结构搜索要写全名（sg 被 setgroups 占了）。
-    - 联网：opencode 自带网页检索，不用下面这两个；其它 agent（rpi 等）用
+    - 联网(opencode 自带网页检索，不用管这个, 这部分只针对rpi): 用
       wsearch <问题>（加 --deep 走 exa，慢几秒但质量高）、wfetch <url> 抓正文。
       plan 模式只有 read/bash/docs，联网全靠这两个命令。
     - 文档：markitdown 读 docx/xlsx/pptx/pdf；pandoc 把 Markdown 转
