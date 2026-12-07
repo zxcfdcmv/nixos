@@ -5,6 +5,11 @@
     enableCompletion = true;
     bashrcExtra = ''
       export PATH="$PATH:$HOME/bin:$HOME/.local/bin"
+
+      # herdr 只认内置 agent；在 herdr 里跑 rpi 时借用 pi 的屏幕规则识别。
+      if [[ ''${HERDR_ENV:-0} == 1 ]]; then
+        rpi() { HERDR_AGENT=pi command rpi "$@"; }
+      fi
     '';
     initExtra = ''
       export LC_MESSAGES="en_US.UTF-8"
