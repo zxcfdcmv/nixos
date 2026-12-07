@@ -132,8 +132,9 @@ in
     # 工具
     - rg 搜内容、fd 找文件、jq/yq 处理 JSON/YAML、sd 批量替换；
       ast-grep 做结构搜索要写全名（sg 被 setgroups 占了）。
-    - 联网：wsearch <问题>，加 --deep 用 exa（慢几秒，质量高）；
-      wfetch <url> 抓正文。plan 模式只有 read/bash/docs，联网只靠这两个。
+    - 联网：opencode 自带网页检索，不用下面这两个；其它 agent（rpi 等）用
+      wsearch <问题>（加 --deep 走 exa，慢几秒但质量高）、wfetch <url> 抓正文。
+      plan 模式只有 read/bash/docs，联网全靠这两个命令。
     - 文档：markitdown 读 docx/xlsx/pptx/pdf；pandoc 把 Markdown 转
       docx/pptx（--reference-doc 套模板）；xlsx 用 uvx --with openpyxl
       python -c，docx 段落改动用 python-docx。

@@ -110,12 +110,6 @@ let
       library = "librpi_background_tasks.so";
     })
     (mkPlugin {
-      name = "rpi-websearch";
-      version = "0.1.13";
-      hash = "sha256-v7YbTlVD2j/W8Y/SZ2FQk+trYoPGxW5HbbnCtI2m+xE=";
-      library = "librpi_websearch.so";
-    })
-    (mkPlugin {
       name = "rpi-edit-diagnostics";
       version = "0.1.6";
       hash = "sha256-oP0OBOgQBW9CwYEf0ReSFm0MQYikuCyA5LX1oSbcteQ=";

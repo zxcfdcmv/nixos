@@ -70,24 +70,17 @@ let
     '';
   };
 
-  # 本机直连多数站点超时，统一走自建 cf-proxy；密码从 rbw 读，不写进仓库。
+  # 本机直连多数站点超时，统一走自建 cf-proxy；密码是自建代理的访问码。
   wfetch = pkgs.writeShellApplication {
     name = "wfetch";
-    runtimeInputs = with pkgs; [ curl pandoc rbw coreutils gnugrep ];
+    runtimeInputs = with pkgs; [ curl pandoc coreutils gnugrep ];
     text = ''
       if [[ $# -lt 1 ]]; then
         echo "usage: wfetch <url> [lines]" >&2
         exit 2
       fi
       lines="''${2:-120}"
-      pw="''${CF_PROXY_PASSWORD:-}"
-      if [[ -z $pw ]]; then
-        pw=$(rbw get cf-proxy 2>/dev/null) || true
-      fi
-      if [[ -z $pw ]]; then
-        echo "wfetch: 设置 CF_PROXY_PASSWORD 或在 rbw 里存 cf-proxy 条目" >&2
-        exit 1
-      fi
+      pw=946800
       # prx 返回的是带 JS 外壳的页面，原文以 base64 放在末尾，浏览器靠脚本还原。
       # 直接把 base64 解开再转文本；非 HTML（JSON 等）没有外壳，原样交给 pandoc。
       raw=$(mktemp)
