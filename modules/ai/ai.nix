@@ -31,9 +31,6 @@ in
     AGENT_BROWSER_ENGINE = "chrome";
     AGENT_BROWSER_EXECUTABLE_PATH = lib.getExe pkgs.microsoft-edge;
     CTX7_TELEMETRY_DISABLED = "1";
-    # rpi 只编了 X11 剪贴板后端，在 Wayland（herdr 里）拿不到剪贴板，
-    # 强制走 OSC52 由终端转发。
-    PI_CLIPBOARD_OSC52 = "1";
   };
 
   # uv/uvx 默认从 files.pythonhosted.org 下载 wheel，这个 CDN 在国内经常

@@ -1,20 +1,22 @@
-# rpi（bigfish1913/pi-rust）声明式安装与模型配置。
+# rpi（bigfish1913/pi-rust）声明式安装、模型与插件配置。
 #
-# 上游只发预编译二进制、没有 flake：musl 静态包 + fetchurl，构建阶段只是拷贝，
-# 不触发 Rust 编译。GitHub release 直连超时，下载必须走代理。
+# 上游只发预编译二进制、没有 flake：gnu 动态包 + fetchurl，构建阶段只打补丁和拷贝，
+# 不触发 Rust 编译。用 gnu 而不是 musl：musl 包是静态 PIE，dlopen 不可用，
+# 任何插件（包括 rpi install 装的）都加载不了。
+# GitHub release 直连超时，下载必须走代理。
 { config, pkgs, lib, userSettings, ... }:
 
 let
   version = "1.0.0";
 
   # 升级：改 version，再让 nix 报出新的哈希填回 hash。
-  rpi = pkgs.stdenvNoCC.mkDerivation {
+  rpi = pkgs.stdenv.mkDerivation {
     pname = "rpi";
     inherit version;
 
     src = pkgs.fetchurl {
-      url = "${userSettings.githubProxy}/github.com/bigfish1913/pi-rust/releases/download/v${version}/rpi-v${version}-x86_64-unknown-linux-musl.tar.gz";
-      hash = "sha256-wc2amHwdckGn5F9z7GN3V9jUCMObBg9Ly3R5Md5kuD0=";
+      url = "${userSettings.githubProxy}/github.com/bigfish1913/pi-rust/releases/download/v${version}/rpi-v${version}-x86_64-unknown-linux-gnu.tar.gz";
+      hash = "sha256-dyVVN20nXEekdfsL5BrvLntye8Phay9z4HCXi5XlKmE=";
     };
 
     # tarball 里 rpi 直接放在顶层，没有版本目录。
@@ -22,8 +24,13 @@ let
 
     dontConfigure = true;
     dontBuild = true;
-    # 已经是 strip 过的静态二进制，再跑一遍只会变慢。
+    # 已经是 strip 过的二进制，再跑一遍只会变慢。
     dontStrip = true;
+
+    # 官方 gnu 包写死 /lib64/ld-linux 且不带 rpath，靠这个钩子改成 store 里的路径。
+    nativeBuildInputs = [ pkgs.autoPatchelfHook ];
+    # 插件（和 rpi 自己）都 NEEDED libgcc_s.so.1。
+    buildInputs = [ pkgs.stdenv.cc.cc.lib ];
 
     installPhase = ''
       runHook preInstall
@@ -41,6 +48,55 @@ let
       sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
     };
   };
+
+  # 加载器非递归扫描 ~/.rpi/agent/extensions 下的 .so 并 dlopen，不读安装注册表，
+  # 所以把库链进这个目录就是声明式安装。release 清单里给了 tar 和库的 sha256。
+  mkPlugin = { name, version, hash, library }: pkgs.stdenvNoCC.mkDerivation {
+    pname = "rpi-${name}";
+    inherit version;
+
+    src = pkgs.fetchurl {
+      url = "${userSettings.githubProxy}/github.com/pi-rust/rpi-extension/releases/download/${name}-v${version}/${name}-${version}-x86_64-unknown-linux-gnu.tar.gz";
+      inherit hash;
+    };
+
+    sourceRoot = ".";
+    dontConfigure = true;
+    dontBuild = true;
+    dontStrip = true;
+
+    # 库自己 NEEDED libgcc_s.so.1，宿主进程的 rpath 不会替它解析依赖。
+    nativeBuildInputs = [ pkgs.autoPatchelfHook ];
+    buildInputs = [ pkgs.stdenv.cc.cc.lib ];
+
+    installPhase = ''
+      runHook preInstall
+      install -Dm755 ${library} $out/lib/${library}
+      runHook postInstall
+    '';
+
+    passthru = { inherit library; };
+  };
+
+  plugins = [
+    (mkPlugin {
+      name = "rpi-todo";
+      version = "0.3.7";
+      hash = "sha256-l4nVZpFQHqWzcDU0jScl8r8U5xl6ysSYDg++j+OZwQg=";
+      library = "librpi_todo.so";
+    })
+    (mkPlugin {
+      name = "rpi-plan-mode";
+      version = "0.2.6";
+      hash = "sha256-FWJpuGIR2f8KdhVDepO7VU8+nCQT6klYLMg8cZ4si60=";
+      library = "librpi_plan_mode.so";
+    })
+  ];
+
+  extensions = lib.listToAttrs (map (plugin: {
+    name = ".rpi/agent/extensions/${plugin.library}";
+    value.source = "${plugin}/lib/${plugin.library}";
+  }) plugins);
 
   cf = import ./cf-models.nix { inherit lib; };
   sub2apiModels = import ./sub2api-models.nix;
@@ -117,8 +173,11 @@ in
   home.packages = [ rpi ];
 
   # settings.json 由 rpi 自己维护（rpi install 也会写），不纳入 Nix 管理。
-  home.file.".rpi/agent/models.json".text = modelsJson;
+  # 插件统一在这里声明：rpi install 往同一目录写同名 .so，会和这些链接冲突。
+  home.file = {
+    ".rpi/agent/models.json".text = modelsJson;
 
-  # 和 opencode 共用同一份全局指令，避免两边规则漂移。
-  home.file.".rpi/agent/AGENTS.md".text = config.xdg.configFile."opencode/AGENTS.md".text;
+    # 和 opencode 共用同一份全局指令，避免两边规则漂移。
+    ".rpi/agent/AGENTS.md".text = config.xdg.configFile."opencode/AGENTS.md".text;
+  } // extensions;
 }
