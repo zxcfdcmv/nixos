@@ -210,4 +210,21 @@ in
     # 和 opencode 共用同一份全局指令，避免两边规则漂移。
     ".rpi/agent/AGENTS.md".text = config.xdg.configFile."opencode/AGENTS.md".text;
   } // extensions;
+
+  # settings.json 由 rpi 自己写（主题、模型、思考等级），不能链回仓库：
+  # 会让 git 变脏，而 my-switch 会 git add -A 把运行时状态提交进去。
+  # 只在缺键时补默认值，用户手动改回的不覆盖。
+  home.activation.rpiHideThinking = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    settings="$HOME/.rpi/agent/settings.json"
+    if [ ! -f "$settings" ]; then
+      printf '{\n  "hideThinkingBlock": true\n}\n' > "$settings"
+    else
+      tmp="$(mktemp)"
+      # 只补缺失键：用户在 TUI 里关掉思考块（写 false）或改回其他值时不动它。
+      if ${lib.getExe pkgs.jq} 'if has("hideThinkingBlock") then . else .hideThinkingBlock = true end' "$settings" > "$tmp" 2>/dev/null; then
+        cat "$tmp" > "$settings"
+      fi
+      rm -f "$tmp"
+    fi
+  '';
 }

@@ -129,38 +129,36 @@ in
 
   # OpenCode 全局指令，由 ~/.config/opencode/AGENTS.md 自动加载。
   xdg.configFile."opencode/AGENTS.md".text = ''
-    # 文档处理
-    - docx / xlsx / pptx / pdf 的读取：markitdown <文件>（输出 Markdown）。
-    - Markdown → docx / pptx：pandoc <in.md> -o <out>；套模板用 --reference-doc。
-    - xlsx 的写入、公式、格式：uvx --with openpyxl python -c '...'。
-    - 现有 docx 的段落级修改：uvx --with python-docx python -c '...'。
-    - 不用转 PDF，我自己转。
+    # 工具
+    - rg 搜内容、fd 找文件、jq/yq 处理 JSON/YAML、sd 批量替换；
+      ast-grep 做结构搜索要写全名（sg 被 setgroups 占了）。
+    - 联网：wsearch <问题>，加 --deep 用 exa（慢几秒，质量高）；
+      wfetch <url> 抓正文。plan 模式只有 read/bash/docs，联网只靠这两个。
+    - 文档：markitdown 读 docx/xlsx/pptx/pdf；pandoc 把 Markdown 转
+      docx/pptx（--reference-doc 套模板）；xlsx 用 uvx --with openpyxl
+      python -c，docx 段落改动用 python-docx。
+    - 库文档：ctx7 library <名字>、ctx7 docs <id> "<主题>"、ctx7 search "<问题>"。
 
-    # 查库文档
-    - ctx7 library <名字> 搜库；ctx7 docs <id> "<主题>" 取文档；ctx7 search "<问题>" 全文搜。
+    # 省 token
+    - 先 rg -n 拿行号，再 sed -n 'a,bp' 只读那一段，别整份打印。
+    - 列目录用 rg --files | head -n 50；多文件先 rg -l；长文档先 rg -n '^#'。
+    - 命令输出接 | head -n 30。
 
     # 系统边界
-    - 不要运行 nixos-rebuild；改完把命令告诉我。
-    - 不要手工编辑 flake.lock；用 nix flake lock。
-    - 本地缺工具时用临时环境：
-      nix-shell -p <包名> --run '<命令>'
-      必须带 --run，不能进入交互 shell。
-    - 禁止 pip / npm / nix-env / nix profile 安装任何东西；遇到只有 pip/npm
-      才有的包，停下来告诉我包名和用途，由我决定是否加进 Nix 配置。
-    - nix-shell / nix eval / nix build 需要联网拉依赖时，若 60 秒内没有明显
-      进展或下载极慢，直接终止并报告，不要反复重试；预计很慢的操作先问我。
+    - 不跑 nixos-rebuild，改完给我命令；不改 flake.lock，用 nix flake lock。
+    - 缺工具用 nix-shell -p <包名> --run '<命令>'，不进交互 shell。
+    - 禁 pip/npm/nix-env/nix profile；只有 pip/npm 才有的包，报给我决定。
+    - 联网拉依赖 60 秒没明显进展就停，不要反复重试；预计很慢先问我。
 
     # shell
-    - 非交互：不用 vim / less / man，不用交互式 git；git 用 --no-pager 和 -m。
-    - 需要 root 时用 sudo -n，失败就停下报告。
+    - 非交互：不用 vim/less/man，不用交互式 git（git 加 --no-pager -m）。
+    - 需要 root 用 sudo -n，失败就停。
 
     # 文档与注释
-    - 文档是手册，不是过程记录。
-    - 注释写「为什么」：不显然的约束、外部系统的坑、这个值为什么必须是它。
-    - 配置注释一行说清原因就停；备选方案、比较、推荐理由属于回答或 commit message。
-    - 文档面向使用者：只写操作、行为、限制。设计取舍留在回答里。
-    - 只改需求涉及的段落，不顺手重写或补写文档。
-    - 交付前逐句核对：新增的每句话要么对应代码行为，要么对应一条使用约束；对不上的删掉。
+    - 文档是手册不是过程记录；只写操作、行为、限制。
+    - 注释写为什么；一行说清原因就停，取舍留给回答和 commit message。
+    - 只改需求涉及的段落，不顺手重写。
+    - 交付前逐句核对：每句话对应代码行为或一条使用约束，对不上的删掉。
   '';
 
   # opencode 本体由 programs.opencode 安装，ai.nix 里不要再重复列一遍。
