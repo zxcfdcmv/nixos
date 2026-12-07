@@ -2,16 +2,17 @@
 #
 # 模型列表与 modules/ai/ai.nix 里 Zed 的 language_models 保持一致：
 # 都走 Cloudflare AI Gateway，分别是 OpenAI 兼容入口和 OpenRouter 入口。
-# 密钥沿用 zed-ai / dsh-ai 的做法，从 rbw 读取后在启动时注入。
+# 密钥从 rbw 读取后在启动时注入。
 { config, pkgs, lib, userSettings, ... }:
 
 let
-  # 模型 / 动态路由的单一事实来源，和 ai.nix、dsh.nix 共用。
+  # 模型 / 动态路由的单一事实来源，和 ai.nix、rpi.nix 共用。
   cf = import ./cf-models.nix { inherit lib; };
+  sub2apiModels = import ./sub2api-models.nix;
   gatewayBase = "https://gateway.ai.cloudflare.com/v1/${userSettings.account_id}/${userSettings.gateway}";
 
   # Zed 的 max_tokens 是上下文窗口，这里对应 OpenCode 的 limit.context。
-  # 输出上限 Zed 没有逐模型配置，和 dsh 一样统一用 32768 兜底。
+  # 输出上限 Zed 没有逐模型配置，统一用 32768 兜底。
   mkModel = { name, context, vision ? false, ... }:
     {
       inherit name;
@@ -44,7 +45,7 @@ let
   # reasoning.effort 会自动生成对应的 #variant（low/high/max 等）。
   # 旧版的 reasoning/modalities/对象形式 variants 在 v2 里是非法字段，
   # 会导致整个 provider 被判定为 malformed 而跳过。
-  mkSub2apiModel = { name, context, output, input ? [ "text" ], effort ? null }:
+  mkSub2apiModel = { name, context, output, input ? [ "text" ], effort ? null, ... }:
     {
       inherit name;
       limit = { inherit context output; };
@@ -59,8 +60,7 @@ let
     };
 
   # OpenCode 2 的模型请求由后台 service 执行，CLI 里 export 的变量到不了
-  # service。这里在密钥或 home-manager 配置层变化时同步进 service 并重启，
-  # 和 dsh-ai 的注入方式一致。
+  # service。这里在密钥或 home-manager 配置层变化时同步进 service 并重启。
   opencodeEnv = pkgs.writeShellScript "opencode-env" ''
     # Zed 从图形会话启动时不一定继承 hm-session-vars.sh；显式指向
     # home-manager 生成的声明式配置层，保证模型列表总能被加载。
@@ -130,9 +130,14 @@ in
   # OpenCode 全局指令，由 ~/.config/opencode/AGENTS.md 自动加载。
   xdg.configFile."opencode/AGENTS.md".text = ''
     # 文档处理
-    - docx / xlsx / pptx 的读取、修改、转换：优先用 docforge 的 MCP 工具。
-    - PDF / HTML / EPUB → Markdown：用 markitdown。
-    - Markdown → docx / pptx：用 pandoc；不用转 PDF，我自己转。
+    - docx / xlsx / pptx / pdf 的读取：markitdown <文件>（输出 Markdown）。
+    - Markdown → docx / pptx：pandoc <in.md> -o <out>；套模板用 --reference-doc。
+    - xlsx 的写入、公式、格式：uvx --with openpyxl python -c '...'。
+    - 现有 docx 的段落级修改：uvx --with python-docx python -c '...'。
+    - 不用转 PDF，我自己转。
+
+    # 查库文档
+    - ctx7 library <名字> 搜库；ctx7 docs <id> "<主题>" 取文档；ctx7 search "<问题>" 全文搜。
 
     # 系统边界
     - 不要运行 nixos-rebuild；改完把命令告诉我。
@@ -162,7 +167,7 @@ in
   programs.opencode = {
     enable = true;
     package = opencodeWrapped;
-    enableMcpIntegration = true;
+    enableMcpIntegration = false;
     mutableSettings = true;
 
     cli = {
@@ -243,73 +248,10 @@ in
             baseURL = "https://sub2api.tail09f287.ts.net/v1";
             apiKey = "{env:SUB2API_API_KEY}";
           };
-          models = {
-            "deepseek-v4.1-flash" = mkSub2apiModel {
-              name = "DeepSeek V4.1 Flash";
-              context = 1000000;
-              output = 384000;
-              input = [ "text" "image" ];
-              effort = [ "low" "high" "max" ];
-            };
-            "glm-5.3-flash" = mkSub2apiModel {
-              name = "GLM-5.3-Flash";
-              context = 1000000;
-              output = 131072;
-              input = [ "text" "image" "video" "pdf" ];
-              effort = [ "low" "high" "max" ];
-            };
-            "glm-5.3" = mkSub2apiModel {
-              name = "GLM-5.3";
-              context = 1000000;
-              output = 131072;
-              effort = [ "low" "high" "max" ];
-            };
-            "kimi-k3.1-pro" = mkSub2apiModel {
-              name = "Kimi K3.1 Pro";
-              context = 1048576;
-              output = 131072;
-              input = [ "text" "image" "video" ];
-              effort = [ "max" ];
-            };
-            "kimi-k2.7-code" = mkSub2apiModel {
-              name = "Kimi K2.7 Code";
-              context = 262144;
-              output = 262144;
-              input = [ "text" "image" "video" ];
-            };
-            "minimax-m3.1-flash" = mkSub2apiModel {
-              name = "MiniMax-M3.1 Flash";
-              context = 1000000;
-              output = 131072;
-              input = [ "text" "image" "video" ];
-            };
-            "qwen4-max" = mkSub2apiModel {
-              name = "Qwen4 Max";
-              context = 1000000;
-              output = 131072;
-              input = [ "text" "image" "video" ];
-              effort = [ "low" "medium" "xhigh" ];
-            };
-            "qwen3.8-flash" = mkSub2apiModel {
-              name = "Qwen3.8 Flash";
-              context = 1000000;
-              output = 131072;
-              input = [ "text" "image" "video" ];
-              effort = [ "low" "medium" "xhigh" ];
-            };
-            "mimo-v2.6-pro" = mkSub2apiModel {
-              name = "MiMo-V2.6-Pro";
-              context = 1048576;
-              output = 131072;
-              input = [ "text" "image" "audio" "video" ];
-            };
-            "mimo-v2.6-flash" = mkSub2apiModel {
-              name = "MiMo-V2.6-Flash";
-              context = 1048576;
-              output = 131072;
-              input = [ "text" "image" "audio" "video" ];
-            };
-          };
+          models = builtins.listToAttrs (map (model: {
+            name = model.id;
+            value = mkSub2apiModel model;
+          }) sub2apiModels);
         };
       };
     };

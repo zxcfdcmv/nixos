@@ -53,11 +53,6 @@
       url = "git+https://gh.wha1e.dpdns.org/github.com/Kyure-A/agent-skills-nix?shallow=1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    deepseek-harness = {
-      url = "git+https://gh.wha1e.dpdns.org/github.com/Moraxyc/deepseek-harness.nix?shallow=1";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     anthropic-skills = {
       url = "git+https://gh.wha1e.dpdns.org/github.com/anthropics/skills?shallow=1";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -77,13 +72,6 @@
       url = "git+https://gh.wha1e.dpdns.org/github.com/vercel-labs/agent-browser?shallow=1";
       inputs.nixpkgs.follows = "nixpkgs";
       flake = false;
-    };
-
-    # 只为 programs.omp 这个 HM 模块；包仍用 nixpkgs 的 omp，
-    # 上游默认包要从源码编 Bun/Rust。
-    omp = {
-      url = "git+https://gh-9pj.pages.dev/github.com/can1357/oh-my-pi?shallow=1";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
@@ -120,7 +108,6 @@
           {
             nixpkgs.overlays = [
               inputs.obsidian-extensions.overlays.default
-              inputs.deepseek-harness.overlays.default
             ];
           }
           ./configuration.nix

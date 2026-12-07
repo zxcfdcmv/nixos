@@ -17,9 +17,8 @@ in
     ./modules/hm/input-xiaohe.nix       # 输入方案
     ./modules/ai/ai.nix
     ./modules/ai/opencode.nix
-    ./modules/ai/omp.nix
+    ./modules/ai/rpi.nix
     ./modules/ai/cf-routes.nix
-#     ./modules/ai/dsh.nix
     ./modules/hm/proxy.nix
     ./modules/games/cdda.nix
     ./modules/hm/amethyst.nix          # 巫师3 mod 管理器

@@ -57,8 +57,8 @@ users.users.zxcfdcmv.initialPassword = "nixos";
 sudo -i
 nmtui
 tee -a /etc/nix/nix.conf <<'EOF'
-extra-substituters = https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store https://attic.xuyh0120.win/lantian https://deepseek-harness-nix.cachix.org
-extra-trusted-public-keys = lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc= deepseek-harness-nix.cachix.org-1:5NrkwLN9veNMhiINtU5ZeV4isXFhFsOwn6Ms7J1M+TA=
+extra-substituters = https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store https://attic.xuyh0120.win/lantian
+extra-trusted-public-keys = lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc=
 EOF
 systemctl restart nix-daemon
 

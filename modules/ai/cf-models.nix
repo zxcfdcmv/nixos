@@ -1,6 +1,6 @@
 # Cloudflare AI Gateway 模型 / 动态路由的单一事实来源。
 #
-# ai.nix（Zed）、opencode.nix、dsh.nix 都从这里取模型，避免三份列表各改各的；
+# ai.nix（Zed）、opencode.nix、rpi.nix 都从这里取模型，避免多份列表各改各的；
 # cf-routes.nix 用 routeDefinitions 生成 REST API 请求体。
 #
 # 选型原则：只保留 2026-11-24 实测可用的模型，按“角色”而不是“跑分”排：
