@@ -49,6 +49,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # nixpkgs 里 helix 停在 25.07.1（上游最新 release），master 的新功能只能跟主干。
+    # 上游 CI 每个 master commit 都推 helix.cachix.org；follows 会改变构建哈希导致缓存失效，所以不能加。
+    helix = {
+      url = "git+https://gh-9pj.pages.dev/github.com/helix-editor/helix?shallow=1";
+    };
+
     agent-skills = {
       url = "git+https://gh.wha1e.dpdns.org/github.com/Kyure-A/agent-skills-nix?shallow=1";
       inputs.nixpkgs.follows = "nixpkgs";

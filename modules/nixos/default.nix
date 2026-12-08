@@ -1,4 +1,4 @@
-{ config, lib, pkgs, userSettings, ... }:
+{ config, lib, pkgs, inputs, userSettings, ... }:
 {
   networking = {
     hostName = userSettings.hostName;
@@ -133,7 +133,7 @@
       SDL_IM_MODULE = "fcitx";
     };
     systemPackages = with pkgs; [
-      helix
+      inputs.helix.packages.${pkgs.stdenv.hostPlatform.system}.default
       vis
       wget
       curl

@@ -135,6 +135,7 @@ in
   programs = {
     helix = {
       enable = true;
+      package = inputs.helix.packages.${pkgs.stdenv.hostPlatform.system}.default;
       settings = {
         editor = {
           soft-wrap.enable = true;

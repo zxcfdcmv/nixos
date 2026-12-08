@@ -85,9 +85,14 @@
         "https://attic.xuyh0120.win/lantian"
         # "https://cache.garnix.io"
       ];
+      # helix 主干的预编译产物；输入的 nixConfig 会被 Nix 忽略，只能在这里声明
+      extra-substituters = [ "https://helix.cachix.org" ];
       trusted-public-keys = [
         "lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc="
         # "cache.garnix.io:CTFPyKSLcx5RMJKfLo5EEPUObbA78b0YQ2DTCJXqr9g="
+      ];
+      extra-trusted-public-keys = [
+        "helix.cachix.org-1:ejp9KQpR1FBI2onstMQ34yogDm4OgU2ru6lIwPvuCVs="
       ];
       # sandbox = false;
       # extra-sandbox-paths = [ "/etc/resolv.conf" ];
