@@ -207,15 +207,21 @@ in
 
   # settings.json 由 rpi 自己写（主题、模型、思考等级），不能链回仓库：
   # 会让 git 变脏，而 my-switch 会 git add -A 把运行时状态提交进去。
-  # 只在缺键时补默认值，用户手动改回的不覆盖。
-  home.activation.rpiHideThinking = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+  # 只在缺键时补默认值，用户手动改过的不覆盖。
+  #
+  # rpi 默认把会话写进项目根的 .rpi/sessions：清理仓库时会丢，也容易被
+  # my-switch 提交。sessionDir 固定到 state 目录后，各项目的会话仍按 cwd 分子目录。
+  home.activation.rpiSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     settings="$HOME/.rpi/agent/settings.json"
+    session_dir="$HOME/.local/state/rpi/sessions"
     if [ ! -f "$settings" ]; then
-      printf '{\n  "hideThinkingBlock": true\n}\n' > "$settings"
+      printf '{\n  "hideThinkingBlock": true,\n  "sessionDir": "%s"\n}\n' "$session_dir" > "$settings"
     else
       tmp="$(mktemp)"
-      # 只补缺失键：用户在 TUI 里关掉思考块（写 false）或改回其他值时不动它。
-      if ${lib.getExe pkgs.jq} 'if has("hideThinkingBlock") then . else .hideThinkingBlock = true end' "$settings" > "$tmp" 2>/dev/null; then
+      if ${lib.getExe pkgs.jq} --arg dir "$session_dir" '
+        (if has("hideThinkingBlock") then . else .hideThinkingBlock = true end)
+        | (if has("sessionDir") then . else .sessionDir = $dir end)
+      ' "$settings" > "$tmp" 2>/dev/null; then
         cat "$tmp" > "$settings"
       fi
       rm -f "$tmp"

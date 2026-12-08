@@ -8,3 +8,5 @@ flake.lock
 assets/config/dae/persist.d/
 # MINT 的 mod.io OAuth token，不能提交
 assets/games/drg/mint-notag/config.json
+# rpi 会在项目根建 .rpi/.resource-lease，my-switch 的 git add -A 会把它提交
+.rpi/
