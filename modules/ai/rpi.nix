@@ -87,8 +87,8 @@ let
     })
     (mkPlugin {
       name = "rpi-ask-user";
-      version = "0.1.13";
-      hash = "sha256-1WxJErboTu3srTmiWnIyr+tZ0E8M3ngfwe3upZJzv8w=";
+      version = "0.1.14";
+      hash = "sha256-vZGeWqpd8JjjgjuBVkmXPNkrglzbPSlTOob/iPzg+qU=";
       library = "librpi_ask_user.so";
     })
     (mkPlugin {
