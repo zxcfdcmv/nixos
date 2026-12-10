@@ -112,16 +112,26 @@ in
       cd ${userSettings.dotfilesDir}
 
       # 1) 工作区里的 flake.lock 改动一律不生效，回退到 HEAD 里的版本
-      if ! git diff --quiet -- flake.lock; then
+      #    用 HEAD 比较，能在 git add 之后依然发现锁被改过
+      if ! git diff --quiet HEAD -- flake.lock; then
         echo "⚠️  flake.lock 有未提交的版本改动，已回退到 HEAD（不升级软件）"
-        echo "    想保留这些升级：git add flake.lock && git commit -m 'lock: 升级 inputs'"
-        git checkout -- flake.lock
+        echo "    想整体升级：my-switch-up"
+        git checkout HEAD -- flake.lock
       fi
 
       # 2) nix 只看得见 git 已跟踪的文件，新增 .nix 文件必须 add
       git add -A
 
-      # 3) --no-update-lock-file：构建期间绝不写锁，兜底防止悄悄升级
+      # 3) flake.nix 新增 input 后锁里缺条目，--no-update-lock-file 会直接报错。
+      #    nix flake lock 只补缺失的 input，不动已有 pin；补完提交成新基线。
+      nix flake lock
+      if ! git diff --quiet -- flake.lock; then
+        git add flake.lock
+        git commit -m "lock: 同步 flake.nix 的 input $(date +%F-%H%M)" -- flake.lock
+        echo "✅ flake.lock 已补齐并提交"
+      fi
+
+      # 4) --no-update-lock-file：构建期间绝不写锁，兜底防止悄悄升级
       nh os switch . --no-update-lock-file
     '')
 
@@ -307,7 +317,6 @@ in
 
     (writeShellScriptBin "zed-ai" ''
       export CF_GATEWAY_API_KEY="$(rbw get cloudflare-aig)"
-      export OPENCODE_API_KEY="$(rbw get ai-opencode)"
       export OPENROUTER_API_KEY="$(rbw get cloudflare-aig)" 
       exec ${pkgs.zed-editor}/bin/zeditor "$@"
     '')

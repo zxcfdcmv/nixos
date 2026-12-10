@@ -3,11 +3,16 @@
 # ai.nix（Zed）、opencode.nix、rpi.nix 都从这里取模型，避免多份列表各改各的；
 # cf-routes.nix 用 routeDefinitions 生成 REST API 请求体。
 #
-# 选型原则：只保留 2026-11-24 实测可用的模型，按“角色”而不是“跑分”排：
-#   1. 快且常在线（NVIDIA NIM）
+# 选型原则：只保留 2026-12-10 实测可用的模型，按“角色”而不是“跑分”排：
+#   1. 快且常在线（NVIDIA NIM：custom-nv 直连 + custom-kilo 免费镜像，分属不同限流池）
 #   2. 质量 / 长上下文（Gemini Flash-Lite、GLM-5.3）
-#   3. 跨供应商兜底（SenseNova）
-#   4. 尾部（OpenRouter，额度账号级共享，放最后）
+#   3. 跨供应商兜底（Requesty Gemma、SenseNova）
+#   4. 尾部（OpenRouter 自动免费路由器 openrouter/free，额度账号级共享，放最后）
+#
+# 注意：OpenRouter 只保留 openrouter/free 这一层自动路由器；具体 xxx:free 型号
+# （deepseek-v4-flash:free、qwen3.8-27b:free 等）已被下架，返回 unavailable for free。
+# Requesty 的 nemotron-lightning/ultra 免费层返回 403（需付费），故只取 gemma / nano-omni；
+# kilo-auto/free（约 45s）、gemma-4-31b-it:free（持续 429）也不入路由。
 { lib }:
 let
   inherit (lib) imap0;
@@ -35,8 +40,16 @@ let
           model = "glm-5.3";
         }
         {
+          provider = "custom-kilo";
+          model = "nvidia/nemotron-3.5-lightning:free";
+        }
+        {
           provider = "custom-sen";
           model = "deepseek-flash";
+        }
+        {
+          provider = "custom-requesty";
+          model = "google/gemma-4-31b-it";
         }
         {
           provider = "openrouter";
@@ -59,6 +72,10 @@ let
           timeout = 20000;
         }
         {
+          provider = "custom-kilo";
+          model = "nvidia/nemotron-3.5-super-vl:free";
+        }
+        {
           provider = "custom-nov";
           model = "glm-4.1v-thinking-flash";
         }
@@ -72,8 +89,8 @@ let
     long = {
       name = "long";
       displayName = "CF Long Context Route";
-      # 三个成员都是 1M 上下文；只放真正需要长上下文的场景，平时用 free。
-      context = 1048576;
+      # 取成员最小上下文：kilo 的 nemotron-lightning:free 是 1000000，其余 1M。
+      context = 1000000;
       vision = false;
       members = [
         {
@@ -85,6 +102,10 @@ let
           model = "glm-5.3";
         }
         {
+          provider = "custom-kilo";
+          model = "nvidia/nemotron-3.5-lightning:free";
+        }
+        {
           provider = "custom-sen";
           model = "deepseek-flash";
         }
@@ -93,7 +114,7 @@ let
   };
 
   # 留给手动选择的“逃生舱”：路由整体抽风时可以直接点名。
-  # 只放 3 个，避免又把列表堆回 26 条。
+  # 每类保留少量：NV 快/大、GLM 长文、Kilo 免费、Requesty 视觉。
   named = [
     {
       id = "custom-nv/nvidia/nemotron-3.5-lightning-30b-a3b";
@@ -112,6 +133,18 @@ let
       name = "GLM-5.3-Flash (1M)";
       context = 1048576;
       vision = false;
+    }
+    {
+      id = "custom-kilo/nvidia/nemotron-3.5-lightning:free";
+      name = "Kilo Nemotron 3.5 Lightning (1M)";
+      context = 1000000;
+      vision = false;
+    }
+    {
+      id = "custom-requesty/google/gemma-4-31b-it";
+      name = "Requesty Gemma 4 31B (vision)";
+      context = 262144;
+      vision = true;
     }
   ];
 

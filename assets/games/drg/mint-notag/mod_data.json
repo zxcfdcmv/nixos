@@ -6,6 +6,55 @@
       "mods": [
         {
           "spec": {
+            "url": "https://mod.io/g/drg/m/flat-driller-flameicesludge#6578195"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/visible-inker#6578298"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/display-events-updated-sandbox#6579235"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/clutter-be-gone-continued#6579354"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/scalebramble-group-ping#6579763"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/better-pingtotext#6580511"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/salvage-objective-outline#6580581"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
             "url": "https://mod.io/g/drg/m/no-shoutbox#3794772"
           },
           "required": false,
@@ -105,13 +154,6 @@
         {
           "spec": {
             "url": "https://mod.io/g/drg/m/power-pickaxe-attack-animation-skipcancel#4937276"
-          },
-          "required": false,
-          "enabled": true
-        },
-        {
-          "spec": {
-            "url": "https://mod.io/g/drg/m/display-events-remade#6574912"
           },
           "required": false,
           "enabled": true
@@ -471,13 +513,6 @@
         {
           "spec": {
             "url": "https://mod.io/g/drg/m/target-outlines#6468779"
-          },
-          "required": false,
-          "enabled": true
-        },
-        {
-          "spec": {
-            "url": "https://mod.io/g/drg/m/r-you-ready-quick-r-in-chat#6467581"
           },
           "required": false,
           "enabled": true
@@ -956,7 +991,7 @@
             "url": "https://mod.io/g/drg/m/clutterbegone#2434441"
           },
           "required": false,
-          "enabled": true
+          "enabled": false
         },
         {
           "spec": {

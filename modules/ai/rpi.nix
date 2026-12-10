@@ -4,10 +4,13 @@
 # 不触发 Rust 编译。用 gnu 而不是 musl：musl 包是静态 PIE，dlopen 不可用，
 # 任何插件（包括 rpi install 装的）都加载不了。
 # GitHub release 直连超时，下载必须走代理。
+#
+# OpenCode Zen 的 provider 指向本机 opencode2api 服务，网关本身见
+# modules/ai/opencode2api.nix；这里只声明 rpi 侧的模型入口。
 { config, pkgs, lib, userSettings, ... }:
 
 let
-  version = "1.0.0";
+  version = "1.0.1";
 
   # 升级：改 version，再让 nix 报出新的哈希填回 hash。
   rpi = pkgs.stdenv.mkDerivation {
@@ -16,7 +19,7 @@ let
 
     src = pkgs.fetchurl {
       url = "${userSettings.githubProxy}/github.com/bigfish1913/pi-rust/releases/download/v${version}/rpi-v${version}-x86_64-unknown-linux-gnu.tar.gz";
-      hash = "sha256-dyVVN20nXEekdfsL5BrvLntye8Phay9z4HCXi5XlKmE=";
+      hash = "sha256-9D+nks6Ie5id3vno8HIIbRHxHftvynMjVnuG48bTjlI=";
     };
 
     # tarball 里 rpi 直接放在顶层，没有版本目录。
@@ -84,6 +87,12 @@ let
       version = "0.2.6";
       hash = "sha256-FWJpuGIR2f8KdhVDepO7VU8+nCQT6klYLMg8cZ4si60=";
       library = "librpi_plan_mode.so";
+    })
+    (mkPlugin {
+      name = "rpi-todo";
+      version = "0.3.7";
+      hash = "sha256-l4nVZpFQHqWzcDU0jScl8r8U5xl6ysSYDg++j+OZwQg=";
+      library = "librpi_todo.so";
     })
     (mkPlugin {
       name = "rpi-ask-user";
@@ -179,6 +188,113 @@ let
         }
       ];
     };
+
+    # 本机 opencode2api 把 OpenCode Zen 免费层转成 OpenAI 兼容接口。
+    # 模型元数据只影响 rpi 的上下文/输出预算，实际可用性由网关决定。
+    zen = {
+      name = "OpenCode Zen (local)";
+      api = "openai-completions";
+      baseUrl = "http://127.0.0.1:8080/v1";
+      apiKey = "local-key";
+      models = [
+        {
+          id = "deepseek-v4.1-flash-free";
+          name = "DeepSeek V4.1 Flash Free";
+          contextWindow = 1000000;
+          maxTokens = 384000;
+          input = [ "text" "image" ];
+          inherit compat;
+        }
+        {
+          id = "mimo-v2.6-flash-free";
+          name = "MiMo V2.6 Flash Free";
+          contextWindow = 1048576;
+          maxTokens = 131072;
+          input = [ "text" "image" ];
+          inherit compat;
+        }
+        {
+          id = "nemotron-3.5-lightning-free";
+          name = "Nemotron 3.5 Lightning Free";
+          contextWindow = 131072;
+          maxTokens = 32768;
+          input = [ "text" ];
+          inherit compat;
+        }
+        {
+          id = "nemotron-3.5-super-vl-free";
+          name = "Nemotron 3.5 Super VL Free";
+          contextWindow = 128000;
+          maxTokens = 32768;
+          input = [ "text" "image" ];
+          inherit compat;
+        }
+        {
+          id = "flint-40b-free";
+          name = "Flint 40B Free";
+          contextWindow = 131072;
+          maxTokens = 32768;
+          input = [ "text" ];
+          inherit compat;
+        }
+        {
+          id = "hy4-flash-free";
+          name = "HY4 Flash Free";
+          contextWindow = 131072;
+          maxTokens = 32768;
+          input = [ "text" ];
+          inherit compat;
+        }
+        {
+          id = "tinsel-alpha-free";
+          name = "Tinsel Alpha Free";
+          contextWindow = 131072;
+          maxTokens = 32768;
+          input = [ "text" ];
+          inherit compat;
+        }
+        {
+          id = "tidepool-alpha-free";
+          name = "Tidepool Alpha Free";
+          contextWindow = 131072;
+          maxTokens = 32768;
+          input = [ "text" ];
+          inherit compat;
+        }
+        {
+          id = "seaglass-alpha-free";
+          name = "Seaglass Alpha Free";
+          contextWindow = 131072;
+          maxTokens = 32768;
+          input = [ "text" ];
+          inherit compat;
+        }
+        {
+          id = "iceman-free";
+          name = "Iceman Free";
+          contextWindow = 131072;
+          maxTokens = 32768;
+          input = [ "text" ];
+          inherit compat;
+        }
+        {
+          id = "subq-savant-1.4-free";
+          name = "SubQ Savant 1.4 Free";
+          contextWindow = 131072;
+          maxTokens = 32768;
+          input = [ "text" ];
+          inherit compat;
+        }
+        {
+          id = "jev-1.13-free";
+          name = "JEV 1.13 Free";
+          contextWindow = 131072;
+          maxTokens = 32768;
+          input = [ "text" ];
+          inherit compat;
+        }
+      ];
+    };
   };
 
   # Nix 的 attrset 会按键名排序，但 rpi 依赖 providers 的声明顺序挑默认模型，
@@ -187,6 +303,7 @@ let
     "sub2api"
     "cf_gateway"
     "openrouter"
+    "zen"
   ];
   modelsJson =
     "{\"providers\":{"
@@ -227,4 +344,5 @@ in
       rm -f "$tmp"
     fi
   '';
+
 }

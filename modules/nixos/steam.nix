@@ -50,6 +50,10 @@ in
             "__GL_VARY_REFRESH_RATE" = "0";
             "__NV_PRIME_RENDER_OFFLOAD" = "1";
             "__GLX_VENDOR_LIBRARY_NAME" = "nvidia";
+            # Steam Runtime 默认注入 LC_ALL=C，JVM 会退化成 ASCII 编码，
+            # 导致含中文的 mod 路径无法解析、连接服务器时贴图加载为 null。
+            "LC_ALL" = "zh_CN.UTF-8";
+            "LANG" = "zh_CN.UTF-8";
           };
           args = [
             "-javaagent:ZombieBuddy.jar" "--"

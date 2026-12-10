@@ -17,6 +17,7 @@ in
     ./modules/hm/input-xiaohe.nix       # 输入方案
     ./modules/ai/ai.nix
     ./modules/ai/opencode.nix
+    ./modules/ai/opencode2api.nix
     ./modules/ai/rpi.nix
     ./modules/ai/cf-routes.nix
     ./modules/hm/proxy.nix
@@ -136,6 +137,11 @@ in
     helix = {
       enable = true;
       package = inputs.helix.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      # nil 的 autoArchive 默认 null = 每次打开 flake 目录都弹“Fetch them now?”；
+      # false 是纯静默，只用 store 里已有的 flake input，不联网。
+      languages = {
+        language-server.nil.config.nix.flake.autoArchive = false;
+      };
       settings = {
         editor = {
           soft-wrap.enable = true;
