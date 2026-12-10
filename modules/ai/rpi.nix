@@ -332,12 +332,14 @@ in
     settings="$HOME/.rpi/agent/settings.json"
     session_dir="$HOME/.local/state/rpi/sessions"
     if [ ! -f "$settings" ]; then
-      printf '{\n  "hideThinkingBlock": true,\n  "sessionDir": "%s"\n}\n' "$session_dir" > "$settings"
+      printf '{\n  "hideThinkingBlock": true,\n  "sessionDir": "%s",\n  "defaultProvider": "zen",\n  "defaultModel": "deepseek-v4.1-flash-free"\n}\n' "$session_dir" > "$settings"
     else
       tmp="$(mktemp)"
-      if ${lib.getExe pkgs.jq} --arg dir "$session_dir" '
+      if ${lib.getExe pkgs.jq} --arg dir "$session_dir" --arg provider "zen" --arg model "deepseek-v4.1-flash-free" '
         (if has("hideThinkingBlock") then . else .hideThinkingBlock = true end)
         | (if has("sessionDir") then . else .sessionDir = $dir end)
+        | (if has("defaultProvider") then . else .defaultProvider = $provider end)
+        | (if has("defaultModel") then . else .defaultModel = $model end)
       ' "$settings" > "$tmp" 2>/dev/null; then
         cat "$tmp" > "$settings"
       fi

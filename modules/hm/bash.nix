@@ -10,14 +10,14 @@
       # sessionVariables 只进 login shell，herdr 的 pane 是非 login shell，必须放这里。
       export PI_CLIPBOARD_OSC52=1
 
-      # Linux 默认 fullscreen 走 alt-screen，终端自己的回滚缓冲没有内容；
-      # 固定 regular 模式让滚轮和终端滚动条照常可用。
+      # fullscreen 走备用屏，Ctrl+O 折叠工具输出、Ctrl+T 隐藏思考块才能重绘；
+      # regular 模式下已打印的行收不回去，只能滚到底。
       # herdr 只认内置 agent，在 herdr 里再借用 pi 的屏幕规则识别。
       rpi() {
         if [[ ''${HERDR_ENV:-0} == 1 ]]; then
-          HERDR_AGENT=pi command rpi --tui-mode regular "$@"
+          HERDR_AGENT=pi command rpi --tui-mode fullscreen "$@"
         else
-          command rpi --tui-mode regular "$@"
+          command rpi --tui-mode fullscreen "$@"
         fi
       }
     '';
