@@ -43,6 +43,8 @@ let
   zenKeyNames = [ "oc_foxmail" "oc_outlook"  "oc_google" ];
 
   # 配置里有密钥，只能运行时生成；systemd 的 RuntimeDirectory 随服务销毁。
+  # 本机到 opencode.ai 的 IPv6 路由不可达，双栈解析拿到 AAAA 时连接直接
+  # transport 失败并让整次请求返回 502；direct4 把上游连接限定到 IPv4。
   gatewayConfig = pkgs.writeShellScript "opencode2api-config" ''
     set -eu
     out="$1"
@@ -58,6 +60,7 @@ let
       go_keys: [],
       anonymous: false,
       prefer: "zen",
+      proxies: ["direct4"],
       models: { free_only: true },
       webui: { enabled: false },
       logging: { level: "info" }
