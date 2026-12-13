@@ -36,7 +36,14 @@ in
       enable = true;
       onSteamRunning = "close";
       defaultCompatTool = "GE-Proton";
-      apps = {
+      # 全局给每个 app 注入 gamemode，无需逐个手写 wrappers。
+      apps =
+        let
+          gamemode = lib.getExe' pkgs.gamemode "gamemoderun";
+        in
+        lib.mapAttrs (_: app: app // {
+          wrappers = (app.wrappers or [ ]) ++ [ gamemode ];
+        }) {
         "548430" = {
           name = "deep-rock-galactic";
           args = [
@@ -56,14 +63,14 @@ in
             "LANG" = "zh_CN.UTF-8";
           };
           args = [
-            "-javaagent:ZombieBuddy.jar" "--"
+            # pzopt（GitHub 版）靠 javaagent 注入，装在 pzopt/agent/；两个 -javaagent 都须在 `--` 前才进 JVM。
+            "-javaagent:pzopt/agent/pzopt-agent.jar"
+            "-javaagent:ZombieBuddy.jar"
+            "--"
           ];
         };
         "550" = {
           name = "left-4-dead-2";
-          wrappers = [
-            (lib.getExe' pkgs.gamemode "gamemoderun")
-          ];
           env = {
             "STEAM_COMPAT_RUNTIME_SDL2" = "1";
             "__GL_SHADER_DISK_CACHE" = "1";
@@ -91,9 +98,6 @@ in
         };
         "730" = {
           name = "Counter-Strike 2";
-          wrappers = [
-            (lib.getExe' pkgs.gamemode "gamemoderun")
-          ];
           env = {
             "SDL_VIDEO_DRIVER" = "wayland";
           };

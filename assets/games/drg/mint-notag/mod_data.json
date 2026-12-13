@@ -1,9 +1,205 @@
 {
   "version": "0.2.0",
-  "active_profile": "test_crash",
+  "active_profile": "test_fps",
   "profiles": {
     "test_crash": {
       "mods": [
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/lootbug-mango-v2#6589937"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/highlight-pumpjacks-while-building#6589711"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/satchel-qol#6582906"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/no-minigun-muzzle-flash#6587843"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/no-ledge-grab-animation#6587692"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/leech-underlight#6587181"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/hazard-persistence-updated#6584526"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/trick-shot-classic#6584545"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/shield-lifecycle-hud#6584662"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/molly-route-preview#6584855"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/buff-source-hud#6585199"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/fear-status-icons#6585513"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/drill-no-overheat#4521883"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/more-fovfix#4398856"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/hurricanes-nitroglycerin-rounds-unnerfer#3212357"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/artillery-academy#4936476"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/boss-bar-widgets#6519057"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/custom-boss-outlines#6582492"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/vanity-restriction-eraser#3937482"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/landing-countdown#6580645"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/defense-countdown#6580889"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/revive-invulnerability-hud#6583494"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/e-countdown#6581811"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/rebindable-perks#6583624"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/molly-ready-on-landing#6580913"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/downed-mission-hud#6583653"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/deposit-to-moving-molly#6583833"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/better-build-inspector#6582497"
+          },
+          "required": false,
+          "enabled": true
+        },
         {
           "spec": {
             "url": "https://mod.io/g/drg/m/flat-driller-flameicesludge#6578195"
@@ -645,13 +841,6 @@
         },
         {
           "spec": {
-            "url": "https://mod.io/g/drg/m/build-inspector#2101319"
-          },
-          "required": false,
-          "enabled": true
-        },
-        {
-          "spec": {
             "url": "https://mod.io/g/drg/m/na89101#3993892"
           },
           "required": false,
@@ -782,13 +971,6 @@
           },
           "required": false,
           "enabled": true
-        },
-        {
-          "spec": {
-            "url": "https://mod.io/g/drg/m/driller-vision#5025878"
-          },
-          "required": false,
-          "enabled": false
         },
         {
           "spec": {
@@ -985,13 +1167,6 @@
           },
           "required": false,
           "enabled": true
-        },
-        {
-          "spec": {
-            "url": "https://mod.io/g/drg/m/clutterbegone#2434441"
-          },
-          "required": false,
-          "enabled": false
         },
         {
           "spec": {
@@ -1492,13 +1667,6 @@
         },
         {
           "spec": {
-            "url": "https://mod.io/g/drg/m/more-fov#1150682"
-          },
-          "required": false,
-          "enabled": true
-        },
-        {
-          "spec": {
             "url": "https://mod.io/g/drg/m/status-effect-duration-indicator#3788505"
           },
           "required": false,
@@ -1601,6 +1769,1777 @@
           },
           "required": false,
           "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/unified-ui#3813360"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/mod-hub#1792770"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/drglib#1034237"
+          },
+          "required": false,
+          "enabled": true
+        }
+      ]
+    },
+    "test_fps": {
+      "mods": [
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/lootbug-mango-v2#6589937"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/highlight-pumpjacks-while-building#6589711"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/satchel-qol#6582906"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/no-minigun-muzzle-flash#6587843"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/no-ledge-grab-animation#6587692"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/leech-underlight#6587181"
+          },
+          "required": false,
+          "enabled": false
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/hazard-persistence-updated#6584526"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/trick-shot-classic#6584545"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/shield-lifecycle-hud#6584662"
+          },
+          "required": false,
+          "enabled": false
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/molly-route-preview#6584855"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/buff-source-hud#6585199"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/fear-status-icons#6585513"
+          },
+          "required": false,
+          "enabled": false
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/drill-no-overheat#4521883"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/more-fovfix#4398856"
+          },
+          "required": false,
+          "enabled": false
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/hurricanes-nitroglycerin-rounds-unnerfer#3212357"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/artillery-academy#4936476"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/boss-bar-widgets#6519057"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/custom-boss-outlines#6582492"
+          },
+          "required": false,
+          "enabled": false
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/vanity-restriction-eraser#3937482"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/landing-countdown#6580645"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/defense-countdown#6580889"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/revive-invulnerability-hud#6583494"
+          },
+          "required": false,
+          "enabled": false
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/e-countdown#6581811"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/rebindable-perks#6583624"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/molly-ready-on-landing#6580913"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/downed-mission-hud#6583653"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/deposit-to-moving-molly#6583833"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/better-build-inspector#6582497"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/flat-driller-flameicesludge#6578195"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/visible-inker#6578298"
+          },
+          "required": false,
+          "enabled": false
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/display-events-updated-sandbox#6579235"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/clutter-be-gone-continued#6579354"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/scalebramble-group-ping#6579763"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/better-pingtotext#6580511"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/salvage-objective-outline#6580581"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/no-shoutbox#3794772"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/stay-in-my-hands#5902515"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/no-more-subata-rsi#1146592"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/autofire-boomstick#4159806"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/autofire-burstpistol#4159797"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/autofire-revolver#4159793"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/autofire-breachcutter#4159784"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/autofire-warthog#4142581"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/smart-hurricane#4483171"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/double-minigun-ammo#6369738"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/drak-no-overheat#4450173"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/brighter-emdmcao-indicators#4755799"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/zoom-toggle#4752497"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/no-space-rig-doors#4786679"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/power-pickaxe-attack-animation-skipcancel#4937276"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/wave-cooker-fps-optimization#6574551"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/auto-jump#6573967"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/drill-engine-health#4227878"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/mits-mule-indicators#5037721"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/mits-mod-manager#4986078"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/ranged-attack-indicator#4780137"
+          },
+          "required": false,
+          "enabled": false
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/quick-terminal-navigation#4443136"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/player-vitals#6573600"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/all-perks#6435862"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/objective-mineral-tracker#6386833"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/liquid-courage-instant#6571747"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/axe-locator#4691697"
+          },
+          "required": false,
+          "enabled": false
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/sigs-gunner-tweaks#4131499"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/zipline-faster-acceleration#2947767"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/driller-vision-approved1#5079941"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/adjustable-arsenal#6408975"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/overcharge-stack#6566415"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/season-challenges-expanded#4102694"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/always-sprint#6488376"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/proficiency-fusion#6571189"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/remove-liquid-courage-dizziness1#6571134"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/rig-board#6402495"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/mission-dispatch#6401025"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/m10001#6571591"
+          },
+          "required": true,
+          "enabled": false
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/beard-sense#6548939"
+          },
+          "required": false,
+          "enabled": false
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/instant-enemy-health-bar#6571561"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/super-pickaxe#5639399"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/lok-1-smtos-by-stark12#4375643"
+          },
+          "required": false,
+          "enabled": true,
+          "priority": 100
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/minecraft-eating-sfx-for-supply-pod#2884000"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/138minecraft-item-pickup-sfx#3193061"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/minecraft-terrain-destruction-sounds#1490420"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/removed-terrain-destruction-particles-season-7#6559419"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/chat-head#6559295"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/useful-waypoints#6559899"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/heartstone-fight-tracker#6533290"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/caretaker-fight-tracker#6535226"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/improved-flares#6379325"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/ammo-indicator#4252331"
+          },
+          "required": false,
+          "enabled": false,
+          "priority": 10
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/auto-recall-sentry#3796501"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/adjustable-flashlight#6384874"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/weapons-in-space-rig#1533287"
+          },
+          "required": false,
+          "enabled": false
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/na269951#6542690"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/flat-ores1#6520428"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/basically-no-autocannon-recoil#6208634"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/automatic-explosive-chemical-rounds#6334837"
+          },
+          "required": false,
+          "enabled": false,
+          "priority": 40
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/enemy-wave-indicator#6367789"
+          },
+          "required": true,
+          "enabled": false
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/heat-crosshair#6437540"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/random-weapon-inspect#6462086"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/fov-sensitivity-fix#6467719"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/target-outlines#6468779"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/low-poly-enemies-updated#6477428"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/ultra-performance#6476415"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/squad-vitals-resources-hud1#6488331"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/can-look-away-while-holding-e#6502363"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/consumables-and-collectibles-on-terrain-scanner#4704425"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/reduced-hold-for-hell#4056424"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/weapon-skin-transfer#3418474"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/equippable-hospital-gown#2435073"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/simple-circle-for-conductor-add-on#5292722"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/rsh-12#5991956"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/electrics-hyper-weapon-skin-pack#5551759"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/heavy-object-throw-animation-skipcancel#4937311"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/beer-vip#5311493"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/no-gravity-of-scorching-tide#5206171"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/sightinformation#5835440"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/fixed-drop-pod-collision#5194088"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/resinite-locator#5746654"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/overcharger-indicator#3513258"
+          },
+          "required": false,
+          "enabled": false
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/na89101#3993892"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/skin-transfer-to-grenades#4005366"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/using-monitor#4291811"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/deep-dive-information#4485354"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/skin-transfer-to-class-traversal-tools#3978099"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/modified-gunner-shield-effect#3029397"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/ghost-ship#1928574"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/accurate-autocannon1#4112529"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/autocannon-neurotoxin-100-poisons100#4693724"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/mineral-radar#4879207"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/mission-objective-marker#5182044"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/shield-preview#4205463"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/one-click-promotion#3831807"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/more-flares#1164708"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/simplemissiontimer#1605951"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/clearer-laser-pointer#4141804"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/ping-longer#1146573"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/visible-weapon-ranges#4190463"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/fat-boy-sphere#4704370"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/power-attack-100-stun-chance#4525895"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/buy-oc#5783481"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/no-cluster-munitions-carve#4078807"
+          },
+          "required": true,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/minigun-rotary-overdrive-200-coolant#4704096"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/minigun-rotary-overdrive-heats-up-fast#4738247"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/hook-ready#4968755"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/recoilless-weapon#4203253"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/the-third-eye#5777473"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/oc-rw#2916256"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/instant-equipment-switch#3484975"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/let-there-be-light#1034830"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/oc-reroll#4307350"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/better-cracking-boots#3096163"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/customizable-weapon-fov#2334132"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/minigun-bullet-hell-100-ricochet-rate100#4693639"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/disable-molly-bet-c-collision#3853141"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/quick-pickaxe#4119541"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/detonator-range-indicator#4867090"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/dreadnought-attack-indicator#5019103"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/holding-reload-aint-it#4772490"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/pink-sugar#2463053"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/show-teammate-shield-above-healthbar#4755796"
+          },
+          "required": false,
+          "enabled": false
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/custom-hitmarker#4385778"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/fms-mod-kit#5098896"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/dancer#2233686"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/customizable#2478655"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/quick-enemy-ping3#4855526"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/sandbox-utilities#1897251"
+          },
+          "required": true,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/blight-one-wireframe-camo#3851820"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/all-previous-campaigns-available#3484419"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/platform-placement-preview#1674997"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/customizable-ally-outlines#1533299"
+          },
+          "required": false,
+          "enabled": false
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/boss-hp-bar-for-big-enemies#3074337"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/auto-build-sentry#4056516"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/lbs-base-kit#2986917"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/brighter-objects#1179441"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/azusas-weapon-sound-pack#1888355"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/fast-forging-continued#3350207"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/better-spectator-reloaded#1877135"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/slighty-more-visible-stalker#4079107"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/pit-jaw-warning#5693342"
+          },
+          "required": false,
+          "enabled": false
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/projectile-prediction-line-hotkey-z#3818129"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/better-explosion-range-indicator#1831206"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/platform-effect-indicator#1824234"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/shredder-swarm-watcher#4459175"
+          },
+          "required": false,
+          "enabled": false
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/brighter-objects-add-on#1720132"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/remove-sludge-pump-goo#3278433"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/reduced-cloud-opacity-remake#2145331"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/enemy-perf#5242198"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/frozen-impact-particles-fps-fix#2285617"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/deep-scan-crystal-better-visibility#4061614"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/combined-resources#1863656"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/crossbow-bolt-indicator#4649771"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/show-materials-on-terrain-scanner#5569437"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/priority-target#3853057"
+          },
+          "required": false,
+          "enabled": false
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/no-ragdolls#2121639"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/remove-jump-and-sprint-weapon-bobbing-fixed#3076498"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/shield-expiration-colors#4196154"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/sgg-framework-files#3096846"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/quick-reload#3827985"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/combined-presets#2814623"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/fast-deposit#3848288"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/brighter-deep-scan#4144632"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/grappling-when-okay#4183414"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/death-marker#3035859"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/cave-leech-loudencer#3451090"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/glowing-cave-leech#5266336"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/cave-resources#4486978"
+          },
+          "required": false,
+          "enabled": false
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/blue-flamethrower#1230219"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/pose-while-resupplying#4516892"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/disruptive-audio-removal-pack-plus#1372030"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/ammo-percentage-indicator#2613099"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/garbage-cleanup#3374855"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/auto-reload-sentry#4537990"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/plasma-charger-helper#3820806"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/barrage-infector-range-indicator#4170925"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/more-hp-bars#3148183"
+          },
+          "required": false,
+          "enabled": false
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/simpler-azure-weald#1166441"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/removed-frozen-death-fire-death-particles#2133905"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/mk4c#4815820"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/goldchunksbegone#2424882"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/better-bolt-indicator#2100272"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/temperature-number#3425979"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/no-pickaxe-movement-penalty#1328395"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/hp-bar-scaling#4294042"
+          },
+          "required": false,
+          "enabled": false
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/light-beam-beacon#4146053"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/brighter-aquarqs#3169650"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/googly#2101850"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/custom-vanity-framework#2432311"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/glowing#2168403"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/remove-septic-spreader-goo#3230781"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/refinery-pipe-qol#4050930"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/monster-quantity-display#3363051"
+          },
+          "required": false,
+          "enabled": false
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/boost-fps-fix-visual-glitches-remove-even-more#3122144"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/class-icons-default#1158538"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/automatic-flare-cleanup#4068453"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/born-ready-hud-popup#2905192"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/status-effect-duration-indicator#3788505"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/simpler-hollow-bough#1564609"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/skip-start-screen#3431533"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/more-transparent-shield-and-blood-overlays#1251558"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/no-camera-shake#1158572"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/battlefield-v-kill-feed#4157205"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/no-web-no-problem#2939176"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/better-unknown-horror-indicator#2503544"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/player-nameplates#3992175"
+          },
+          "required": false,
+          "enabled": false
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/remove-decals#1138668"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/damage-meter-friendlyfire-meter#4099368"
+          },
+          "required": false,
+          "enabled": false
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/exploder-reminder#4187663"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/glowing-equipment#1751567"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/air-control-updated#3031183"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/shield-life-display#4269797"
+          },
+          "required": false,
+          "enabled": false
         },
         {
           "spec": {

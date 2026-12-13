@@ -3,6 +3,15 @@
   networking = {
     hostName = userSettings.hostName;
     networkmanager.enable = true;
+
+    # tailscaled 走 openresolv 转发，但不读静态源，只拿 NetworkManager/
+    # DHCP 下发的上游。路由器 192.168.124.1 对它的转发查询回 SERVFAIL(2)/
+    # REFUSED(5)，导致经 100.100.100.100 的 A 查询失败，opencode2api 解析
+    # opencode.ai 报 no such host 后返 502。这里在路由器之后追加两个公共
+    # 解析器，tailscaled 的 Resolvercfg 会一并采用；MagicDNS 的
+    # ts.net. 路由不动。
+    nameservers = [ "223.5.5.5" "119.29.29.29" ];
+
     firewall = {
       allowedTCPPorts = [ 53317 ];
       allowedUDPPorts = [ 53317 ];

@@ -19,6 +19,7 @@
       ./modules/nixos/nh.nix
       ./modules/nixos/edge.nix
       ./modules/nixos/todesk.nix
+      ./modules/nixos/easytier.nix
     ];
 
   nixpkgs = {

@@ -3,8 +3,9 @@
 {
   boot.kernelParams = [
     "nvidia-drm.modeset=1"
+    # amd_pstate 在此 BIOS 不可用（_CPC object not present），会回落到
+    # acpi-cpufreq；睿频由 optimize.nix 的 cpufreq/boost=1 控制，无需此参数。
     # "initcall_blacklist=acpi_cpufreq_init"
-    # "amd_pstate=active"
   ];
   
   services = {

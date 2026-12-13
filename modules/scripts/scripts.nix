@@ -10,6 +10,7 @@ let
     "game-cs2-global"
     "game-low"
     "game-high"
+    "steam-fast"
     "cdda"
     "zed_nixos"
   ];
@@ -95,6 +96,29 @@ in
     (writeShellScriptBin "game-cs2-global" ''
       steam -applaunch 730 -novid +exec autoexec.cfg
     '') 
+
+    # 启动 Steam 但让 store/社区等境外域名解析到本机，连接立刻被拒，
+    # 避免首页同步挂满 600s 超时导致 UI 一直转圈。仅在 Steam 自己的
+    # 命名空间内改 hosts，宿主和浏览器不受影响，网页端可正常访问。
+    # 该处理在 Steam 内无法访问商店页，但登录/下载/游戏均正常。
+    (writeShellScriptBin "steam-fast" ''
+      set -eu
+      hosts="$HOME/.cache/steam-fast-hosts"
+      {
+        cat /etc/hosts
+        for h in store.steampowered.com steamcommunity.com www.steamcommunity.com store.cdn.queniuqe.com media.cdn.queniuqe.com; do
+          echo "127.0.0.1 $h"
+          echo "::1 $h"
+        done
+      } > "$hosts"
+      steam_bin="$(command -v steam)"
+      exec ${pkgs.bubblewrap}/bin/bwrap \
+        --dev-bind / / \
+        --ro-bind "$hosts" "$(readlink -f /etc/hosts)" \
+        --ro-bind-try /dev/null /run/nscd/socket \
+        --unshare-user --uid "$(id -u)" --gid "$(id -g)" \
+        "$steam_bin" "$@"
+    '')
 
     # x11
     (writeShellScriptBin "game-low" ''

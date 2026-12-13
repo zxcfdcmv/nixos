@@ -60,6 +60,11 @@ in {
 
       ".local/share/Steam/steamapps/common/Deep Rock Galactic/FSD/Saved/SaveGames/Mods/CustomizeWeaponFOV".source =
         config.lib.file.mkOutOfStoreSymlink "/home/${userSettings.username}/nixos/assets/games/drg/presets/CustomizeWeaponFOV";
+
+      # Engine.ini 是渲染 cvar（Bloom/AO/SSR/体积雾等），游戏运行时不会改写，可只读托管。
+      # GameUserSettings.ini 会随设置/按键改写，不能这样托管（会写不进去）。
+      ".local/share/Steam/steamapps/common/Deep Rock Galactic/FSD/Saved/Config/WindowsNoEditor/Engine.ini".source =
+        ../../assets/games/drg/Engine.ini;
     };
   };
 }
