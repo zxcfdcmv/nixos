@@ -189,8 +189,102 @@ let
       ];
     };
 
+    # 飞牛上的 opencode2api 网关。免费模型清单以网关 /v1/models 为准，
+    # 这里的元数据只影响 rpi 的上下文/输出预算，实际可用性由网关决定。
+    # apiKey 从 rbw 的 fnos-gateway 条目读，值和网关 config.json 的
+    # server_keys 一致。
+    zen_fnos = {
+      name = "OpenCode Zen (fnOS)";
+      api = "openai-completions";
+      baseUrl = "http://10.144.0.1:10086/v1";
+      apiKey = "!${lib.getExe pkgs.rbw} get fnos-gateway";
+      models = [
+        {
+          id = "big-pickle";
+          name = "Big Pickle";
+          contextWindow = 200000;
+          maxTokens = 32000;
+          input = [ "text" ];
+          inherit compat;
+        }
+        {
+          id = "deepseek-v4.1-flash-free";
+          name = "DeepSeek V4.1 Flash Free";
+          contextWindow = 200000;
+          maxTokens = 32000;
+          input = [ "text" "image" ];
+          inherit compat;
+        }
+        {
+          id = "flint-v1.1-free";
+          name = "Flint V1.1 Free";
+          contextWindow = 262144;
+          maxTokens = 262144;
+          input = [ "text" ];
+          inherit compat;
+        }
+        {
+          id = "hy4-flash-free";
+          name = "HY4 Flash Free";
+          contextWindow = 1048576;
+          maxTokens = 65536;
+          input = [ "text" "image" ];
+          inherit compat;
+        }
+        {
+          id = "iceman-free";
+          name = "Iceman Free";
+          contextWindow = 262144;
+          maxTokens = 131072;
+          input = [ "text" ];
+          inherit compat;
+        }
+        {
+          id = "mimo-v2.6-flash-free";
+          name = "MiMo V2.6 Flash Free";
+          contextWindow = 200000;
+          maxTokens = 32000;
+          input = [ "text" "image" ];
+          inherit compat;
+        }
+        {
+          id = "muse-ember-1.1-free";
+          name = "Muse Ember 1.1 Free";
+          contextWindow = 1048576;
+          maxTokens = 270000;
+          input = [ "text" "image" ];
+          inherit compat;
+        }
+        {
+          id = "nemotron-3.5-lightning-free";
+          name = "Nemotron 3.5 Lightning Free";
+          contextWindow = 262144;
+          maxTokens = 262144;
+          input = [ "text" ];
+          inherit compat;
+        }
+        {
+          id = "nemotron-3.5-super-vl-free";
+          name = "Nemotron 3.5 Super VL Free";
+          contextWindow = 1048576;
+          maxTokens = 131072;
+          input = [ "text" "image" ];
+          inherit compat;
+        }
+        {
+          id = "subq-savant-1.4-free";
+          name = "SubQ Savant 1.4 Free";
+          contextWindow = 4194304;
+          maxTokens = 4194304;
+          input = [ "text" "image" ];
+          inherit compat;
+        }
+      ];
+    };
     # 本机 opencode2api 把 OpenCode Zen 免费层转成 OpenAI 兼容接口。
-    # 模型元数据只影响 rpi 的上下文/输出预算，实际可用性由网关决定。
+    # 模型清单与 zen_fnos 保持一致：都以网关 /v1/models 实际暴露的可路由
+    # 免费模型为准，官方目录里标零成本但上游已不路由的不列。元数据只影响
+    # rpi 的上下文/输出预算，实际可用性由网关决定。
     zen = {
       name = "OpenCode Zen (local)";
       api = "openai-completions";
@@ -198,99 +292,83 @@ let
       apiKey = "local-key";
       models = [
         {
-          id = "deepseek-v4.1-flash-free";
-          name = "DeepSeek V4.1 Flash Free";
-          contextWindow = 1000000;
-          maxTokens = 384000;
-          input = [ "text" "image" ];
-          inherit compat;
-        }
-        {
-          id = "mimo-v2.6-flash-free";
-          name = "MiMo V2.6 Flash Free";
-          contextWindow = 1048576;
-          maxTokens = 131072;
-          input = [ "text" "image" ];
-          inherit compat;
-        }
-        {
-          id = "nemotron-3.5-lightning-free";
-          name = "Nemotron 3.5 Lightning Free";
-          contextWindow = 131072;
-          maxTokens = 32768;
+          id = "big-pickle";
+          name = "Big Pickle";
+          contextWindow = 200000;
+          maxTokens = 32000;
           input = [ "text" ];
           inherit compat;
         }
         {
-          id = "nemotron-3.5-super-vl-free";
-          name = "Nemotron 3.5 Super VL Free";
-          contextWindow = 128000;
-          maxTokens = 32768;
+          id = "deepseek-v4.1-flash-free";
+          name = "DeepSeek V4.1 Flash Free";
+          contextWindow = 200000;
+          maxTokens = 32000;
           input = [ "text" "image" ];
           inherit compat;
         }
         {
-          id = "flint-40b-free";
-          name = "Flint 40B Free";
-          contextWindow = 131072;
-          maxTokens = 32768;
+          id = "flint-v1.1-free";
+          name = "Flint V1.1 Free";
+          contextWindow = 262144;
+          maxTokens = 262144;
           input = [ "text" ];
           inherit compat;
         }
         {
           id = "hy4-flash-free";
           name = "HY4 Flash Free";
-          contextWindow = 131072;
-          maxTokens = 32768;
-          input = [ "text" ];
-          inherit compat;
-        }
-        {
-          id = "tinsel-alpha-free";
-          name = "Tinsel Alpha Free";
-          contextWindow = 131072;
-          maxTokens = 32768;
-          input = [ "text" ];
-          inherit compat;
-        }
-        {
-          id = "tidepool-alpha-free";
-          name = "Tidepool Alpha Free";
-          contextWindow = 131072;
-          maxTokens = 32768;
-          input = [ "text" ];
-          inherit compat;
-        }
-        {
-          id = "seaglass-alpha-free";
-          name = "Seaglass Alpha Free";
-          contextWindow = 131072;
-          maxTokens = 32768;
-          input = [ "text" ];
+          contextWindow = 1048576;
+          maxTokens = 65536;
+          input = [ "text" "image" ];
           inherit compat;
         }
         {
           id = "iceman-free";
           name = "Iceman Free";
-          contextWindow = 131072;
-          maxTokens = 32768;
+          contextWindow = 262144;
+          maxTokens = 131072;
           input = [ "text" ];
+          inherit compat;
+        }
+        {
+          id = "mimo-v2.6-flash-free";
+          name = "MiMo V2.6 Flash Free";
+          contextWindow = 200000;
+          maxTokens = 32000;
+          input = [ "text" "image" ];
+          inherit compat;
+        }
+        {
+          id = "muse-ember-1.1-free";
+          name = "Muse Ember 1.1 Free";
+          contextWindow = 1048576;
+          maxTokens = 270000;
+          input = [ "text" "image" ];
+          inherit compat;
+        }
+        {
+          id = "nemotron-3.5-lightning-free";
+          name = "Nemotron 3.5 Lightning Free";
+          contextWindow = 262144;
+          maxTokens = 262144;
+          input = [ "text" ];
+          inherit compat;
+        }
+        {
+          id = "nemotron-3.5-super-vl-free";
+          name = "Nemotron 3.5 Super VL Free";
+          contextWindow = 1048576;
+          maxTokens = 131072;
+          input = [ "text" "image" ];
           inherit compat;
         }
         {
           id = "subq-savant-1.4-free";
           name = "SubQ Savant 1.4 Free";
-          contextWindow = 131072;
-          maxTokens = 32768;
-          input = [ "text" ];
-          inherit compat;
-        }
-        {
-          id = "jev-1.13-free";
-          name = "JEV 1.13 Free";
-          contextWindow = 131072;
-          maxTokens = 32768;
-          input = [ "text" ];
+          contextWindow = 4194304;
+          maxTokens = 4194304;
+          input = [ "text" "image" ];
           inherit compat;
         }
       ];
@@ -304,6 +382,7 @@ let
     "cf_gateway"
     "openrouter"
     "zen"
+    "zen_fnos"
   ];
   modelsJson =
     "{\"providers\":{"

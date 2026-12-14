@@ -45,6 +45,13 @@ let
   # 配置里有密钥，只能运行时生成；systemd 的 RuntimeDirectory 随服务销毁。
   # 本机到 opencode.ai 的 IPv6 路由不可达，双栈解析拿到 AAAA 时连接直接
   # transport 失败并让整次请求返回 502；direct4 把上游连接限定到 IPv4。
+  #
+  # warp 让手动 Zen key 的免费流量走 Cloudflare 自己的隧道，绕开本机出口的
+  # 上游限流和那条不稳的 DNS 路径；Go/付费/OAuth 流量仍走 proxies。
+  # pool_size 是并发出口数，被 block 时才替换出口，不是定时换 IP。
+  # proxy_fallback 保持 false：否则被 block 时退回 direct4，等于暴露本机公网 IP。
+  #
+  # failure_cooldown_seconds 默认 15 秒，对这里 30 秒内成簇的故障偏长，收到 5。
   gatewayConfig = pkgs.writeShellScript "opencode2api-config" ''
     set -eu
     out="$1"
@@ -61,7 +68,14 @@ let
       anonymous: false,
       prefer: "zen",
       proxies: ["direct4"],
+      warp: {
+        enabled: true,
+        pool_size: 4,
+        stack: "ipv6",
+        proxy_fallback: false
+      },
       models: { free_only: true },
+      performance: { failure_cooldown_seconds: 5 },
       webui: { enabled: false },
       logging: { level: "info" }
     }' > "$out"

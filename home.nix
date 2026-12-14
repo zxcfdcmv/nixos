@@ -19,6 +19,7 @@ in
     ./modules/ai/opencode.nix
     ./modules/ai/opencode2api.nix
     ./modules/ai/rpi.nix
+    ./modules/ai/jcode.nix
     ./modules/ai/cf-routes.nix
     ./modules/hm/proxy.nix
     ./modules/games/cdda.nix
