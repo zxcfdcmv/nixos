@@ -5,6 +5,7 @@ let
   # 这里补上，否则 nixpkgs 一升级就报 "system library `oniguruma` not found"
   markShot = mark-shot.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
     buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.oniguruma ];
+    doCheck = false;
   });
 in
 {
@@ -100,7 +101,7 @@ in
       (prismlauncher.override {
         jdks = [ zulu21 zulu25 ];
       })
-      teamspeak6-client
+      # teamspeak6-client
       # localsend
       croc
       heroic

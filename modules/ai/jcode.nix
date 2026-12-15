@@ -85,7 +85,7 @@ let
   # 清单就只显示 big-pickle 一个。静态与动态并存不重复（实测 active 时动态覆盖）。
   zenModels = [
     { id = "big-pickle"; context = 200000; input = [ "text" ]; }
-    { id = "deepseek-v4.1-flash-free"; context = 200000; input = [ "text" "image" ]; }
+    { id = "deepseek-v4.1-flash-free"; context = 786432; input = [ "text" "image" ]; }
     { id = "flint-v1.1-free"; context = 262144; input = [ "text" ]; }
     { id = "hy4-flash-free"; context = 1048576; input = [ "text" "image" ]; }
     { id = "iceman-free"; context = 262144; input = [ "text" ]; }

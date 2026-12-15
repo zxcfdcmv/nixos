@@ -210,7 +210,7 @@ let
         {
           id = "deepseek-v4.1-flash-free";
           name = "DeepSeek V4.1 Flash Free";
-          contextWindow = 200000;
+          contextWindow = 786432;
           maxTokens = 32000;
           input = [ "text" "image" ];
           inherit compat;
@@ -302,7 +302,7 @@ let
         {
           id = "deepseek-v4.1-flash-free";
           name = "DeepSeek V4.1 Flash Free";
-          contextWindow = 200000;
+          contextWindow = 786432;
           maxTokens = 32000;
           input = [ "text" "image" ];
           inherit compat;

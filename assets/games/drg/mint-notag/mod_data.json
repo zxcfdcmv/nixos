@@ -1797,13 +1797,6 @@
       "mods": [
         {
           "spec": {
-            "url": "https://mod.io/g/drg/m/lootbug-mango-v2#6589937"
-          },
-          "required": false,
-          "enabled": true
-        },
-        {
-          "spec": {
             "url": "https://mod.io/g/drg/m/highlight-pumpjacks-while-building#6589711"
           },
           "required": false,
