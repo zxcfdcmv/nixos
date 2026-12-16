@@ -10,7 +10,7 @@
 { config, pkgs, lib, userSettings, ... }:
 
 let
-  version = "1.1.1";
+  version = "1.2.1";
 
   # 升级：改 version，再让 nix 报出新的哈希填回 hash。
   rpi = pkgs.stdenv.mkDerivation {
@@ -18,8 +18,8 @@ let
     inherit version;
 
     src = pkgs.fetchurl {
-      url = "${userSettings.githubProxy}/github.com/bigfish1913/pi-rust/releases/download/v${version}/rpi-v${version}-x86_64-unknown-linux-gnu.tar.gz";
-      hash = "sha256-b/vPHXAEmWh/AszO1Nz2zUmOdol9e5uXphQXgQYI/yU=";
+      url = "${userSettings.githubProxy}/https://github.com/bigfish1913/pi-rust/releases/download/v${version}/rpi-v${version}-x86_64-unknown-linux-gnu.tar.gz";
+      hash = "sha256-dVOyEqTGlL9YySoGrPTRfyiqf0zLSPbvA305UpnCxg8=";
     };
 
     # tarball 里 rpi 直接放在顶层，没有版本目录。
@@ -59,7 +59,7 @@ let
     inherit version;
 
     src = pkgs.fetchurl {
-      url = "${userSettings.githubProxy}/github.com/pi-rust/rpi-extension/releases/download/${name}-v${version}/${name}-${version}-x86_64-unknown-linux-gnu.tar.gz";
+      url = "${userSettings.githubProxy}/https://github.com/pi-rust/rpi-extension/releases/download/${name}-v${version}/${name}-${version}-x86_64-unknown-linux-gnu.tar.gz";
       inherit hash;
     };
 

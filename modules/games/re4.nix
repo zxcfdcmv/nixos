@@ -14,7 +14,7 @@ let
   };
 
   reframework_mod = pkgs.fetchzip {
-    url = "https://github.com/zxcfdcmv/nixos/releases/download/re4/reframework_mod.zip";
+    url = "${userSettings.githubProxy}/https://github.com/zxcfdcmv/nixos/releases/download/re4/reframework_mod.zip";
     sha256 = "sha256-pQu+fErz/BcyPdkYIPzs9pS02YUBKZflqMV+OLzMU00=";
     stripRoot = false;
   };
@@ -23,7 +23,7 @@ let
   reframework = pkgs.runCommand "reframework-re4" {
     nativeBuildInputs = [ pkgs.unzip ];
     src = pkgs.fetchurl {
-      url = "https://github.com/zxcfdcmv/nixos/releases/download/re4/REFramework-12-Nightly01215-1770463547.zip";
+      url = "${userSettings.githubProxy}/https://github.com/zxcfdcmv/nixos/releases/download/re4/REFramework-12-Nightly01215-1770463547.zip";
       sha256 = "sha256-H7WpEIzN7gdWn4W31V/upK4ZKXhs/45+GvpCdIcG77I=";
     };
   } ''
@@ -43,25 +43,25 @@ let
   '';
 
   ada_swap_01 = pkgs.fetchzip {
-    url = "https://github.com/zxcfdcmv/nixos/releases/download/re4/ada_swap_01.zip";
+    url = "${userSettings.githubProxy}/https://github.com/zxcfdcmv/nixos/releases/download/re4/ada_swap_01.zip";
     sha256 = "sha256-zLQHr2GcQUHxNy23R3eG/v1+Ea/rfI8+WrJxu1k1PFw=";
     stripRoot = false;
   };
 
   classic_re4_laser = pkgs.fetchzip {
-    url = "https://github.com/zxcfdcmv/nixos/releases/download/re4/classic_re4_laser.zip";
+    url = "${userSettings.githubProxy}/https://github.com/zxcfdcmv/nixos/releases/download/re4/classic_re4_laser.zip";
     sha256 = "sha256-dd52DNKw8f2gtnQK5nNOPrZjt5x7KKnzmgtr6TdhLyg=";
     stripRoot = false;
   };
 
   rifles_ada_jiggle = pkgs.fetchzip {
-    url = "https://github.com/zxcfdcmv/nixos/releases/download/re4/3rd_rifles_ada_jiggle.zip";
+    url = "${userSettings.githubProxy}/https://github.com/zxcfdcmv/nixos/releases/download/re4/3rd_rifles_ada_jiggle.zip";
     sha256 = "sha256-qCLefrfHqz0EE982eGbt57aplbm2ZZokIyhMmD03db4=";
     stripRoot = false;
   };
 
   realistic_fire = pkgs.fetchzip {
-    url = "https://github.com/zxcfdcmv/nixos/releases/download/re4/realistic_fire.zip";
+    url = "${userSettings.githubProxy}/https://github.com/zxcfdcmv/nixos/releases/download/re4/realistic_fire.zip";
     sha256 = "sha256-LEyCncaGdw4isSXa2+e8UM77SSQuR/WFMBVtYgtYkGc=";
     stripRoot = false;
   };

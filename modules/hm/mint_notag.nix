@@ -4,7 +4,7 @@ let
   mint-notag-version = "0.3.4";
 
   mint-notag-src = pkgs.fetchzip {
-    url = "https://github.com/Strappazzon/drg-mint-notag/releases/download/v${mint-notag-version}/mint-x86_64-unknown-linux-gnu.zip";
+    url = "${userSettings.githubProxy}/https://github.com/Strappazzon/drg-mint-notag/releases/download/v${mint-notag-version}/mint-x86_64-unknown-linux-gnu.zip";
     sha256 = "sha256-ABdL2NTUBqbiLBJx/fi4nA97cuIjJdyuZURTDHGY6IE=";
     stripRoot = false;
   };

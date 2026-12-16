@@ -10,7 +10,7 @@
 { config, pkgs, lib, userSettings, ... }:
 
 let
-  version = "1.8.0";
+  version = "1.9.0";
 
   # jcode 不支持 `!command` 取 key，只能用 env_file。但 activation 无 tty/无
   # rbw 的 bin 在 PATH 时 `rbw get` 会失败（rbw 内部要 spawn rbw-agent），
@@ -43,8 +43,8 @@ let
     inherit version;
 
     src = pkgs.fetchurl {
-      url = "${userSettings.githubProxy}/github.com/1jehuang/jcode/releases/download/v${version}/jcode-linux-x86_64.tar.gz";
-      hash = "sha256-rjMdLwceCOwfwAQjdWxlI898hanFfwIgJeeoE+KVQEI=";
+      url = "${userSettings.githubProxy}/https://github.com/1jehuang/jcode/releases/download/v${version}/jcode-linux-x86_64.tar.gz";
+      hash = "sha256-KMjv/NP8KEfizP3XJ2twvt5obRrTdn+zk0w0tyjQD5s=";
     };
 
     sourceRoot = ".";
@@ -80,9 +80,9 @@ let
   sub2apiModels = import ./sub2api-models.nix;
   gatewayBase = "https://gateway.ai.cloudflare.com/v1/${userSettings.account_id}/${userSettings.gateway}";
 
-  # 动态 catalog 只对当前 active 的 provider 拉 /v1/models；非 active 的 provider
-  # 只展示静态 models + default_model。zen_fnos 不是默认 provider，不写静态
-  # 清单就只显示 big-pickle 一个。静态与动态并存不重复（实测 active 时动态覆盖）。
+  # 网关 /v1/models 把这个 free 模型的上限报成 200k，active 时动态 catalog
+  # 会覆盖下面的静态 context，所以 zen_local/zen_fnos 关掉 model_catalog，改用
+  # 这份静态清单。非 active 的 provider 本来也只展示静态 models + default_model。
   zenModels = [
     { id = "big-pickle"; context = 200000; input = [ "text" ]; }
     { id = "deepseek-v4.1-flash-free"; context = 786432; input = [ "text" "image" ]; }
@@ -142,7 +142,7 @@ let
     api_key_env = "JCODE_ZEN_FNOS_KEY"
     env_file = "providers.env"
     requires_api_key = true
-    model_catalog = true
+    model_catalog = false
     default_model = "big-pickle"
 
     ${zenToml "zen_fnos"}
@@ -154,7 +154,7 @@ let
     api_key_env = "JCODE_ZEN_LOCAL_KEY"
     env_file = "providers.env"
     requires_api_key = true
-    model_catalog = true
+    model_catalog = false
     default_model = "deepseek-v4.1-flash-free"
 
     ${zenToml "zen_local"}
@@ -225,6 +225,10 @@ in
     cur_model="$(${lib.getExe pkgs.gnugrep} -m1 '^default_model' "$config" 2>/dev/null | sed -n 's/^[^=]*= *"\([^"]*\)".*/\1/p' || true)"
 
     cp ${jcodeConfig} "$config"
+
+    # model_catalog=false 只停刷新，context_window 仍优先读已落盘的 /models
+    # 缓存（旧值 200K 会盖掉静态 context_window），必须清掉。
+    rm -f "$config_dir/cache/zen_local_models.json" "$config_dir/cache/zen_fnos_models.json"
     if [ -n "$cur_provider" ]; then
       sed -i "0,/^default_provider = .*/s/^default_provider = .*/default_provider = \"$cur_provider\"/" "$config"
     fi

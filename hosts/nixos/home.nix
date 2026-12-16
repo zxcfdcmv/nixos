@@ -1,5 +1,5 @@
 # home.nix
-{ config, pkgs, lib, inputs, userSettings, mark-shot, purple, ... }:
+{ config, pkgs, lib, inputs, userSettings, mark-shot, ... }:
 let
   # mark-shot 上游 packaging/nix/dependencies.nix 漏了 oniguruma（新版 onig_sys 需要），
   # 这里补上，否则 nixpkgs 一升级就报 "system library `oniguruma` not found"
@@ -10,40 +10,40 @@ let
 in
 {
   imports = [
-    ./modules/hm/bash.nix
-    ./modules/hm/terminal.nix
-    ./modules/hm/go.nix
-    ./modules/hm/fuzzel.nix
-    ./modules/hm/input.nix              # 框架
-    ./modules/hm/input-xiaohe.nix       # 输入方案
-    ./modules/ai/ai.nix
-    ./modules/ai/opencode.nix
-    ./modules/ai/opencode2api.nix
-    ./modules/ai/rpi.nix
-    ./modules/ai/jcode.nix
-    ./modules/ai/cf-routes.nix
-    ./modules/hm/proxy.nix
-    ./modules/games/cdda.nix
-    ./modules/hm/amethyst.nix          # 巫师3 mod 管理器
-    # ./modules/hm/qutebrowser.nix
-    ./modules/hm/email.nix
-    ./modules/hm/mint_notag.nix
-    ./modules/hm/fireaxe.nix
-    ./modules/hm/mpv.nix
-    ./modules/hm/crosshair.nix
-    ./modules/hm/gh.nix
-    ./modules/hm/obsidian.nix
-    ./modules/hm/pure_live.nix
-    ./modules/hm/onlyoffice.nix
-    # ./modules/hm/fresh-editor.nix
-    ./modules/hm/herdr.nix
-    ./modules/hm/aria2.nix
+    ./../../modules/hm/bash.nix
+    ./../../modules/hm/terminal.nix
+    ./../../modules/hm/go.nix
+    ./../../modules/hm/fuzzel.nix
+    ./../../modules/hm/input.nix              # 框架
+    ./../../modules/hm/input-xiaohe.nix       # 输入方案
+    ./../../modules/ai/ai.nix
+    ./../../modules/ai/opencode.nix
+    ./../../modules/ai/opencode2api.nix
+    ./../../modules/ai/rpi.nix
+    ./../../modules/ai/jcode.nix
+    ./../../modules/ai/cf-routes.nix
+    ./../../modules/hm/proxy.nix
+    ./../../modules/games/cdda.nix
+    ./../../modules/hm/amethyst.nix          # 巫师3 mod 管理器
+    # ./../../modules/hm/qutebrowser.nix
+    ./../../modules/hm/email.nix
+    ./../../modules/hm/mint_notag.nix
+    ./../../modules/hm/fireaxe.nix
+    ./../../modules/hm/mpv.nix
+    ./../../modules/hm/crosshair.nix
+    ./../../modules/hm/gh.nix
+    ./../../modules/hm/obsidian.nix
+    ./../../modules/hm/pure_live.nix
+    ./../../modules/hm/onlyoffice.nix
+    # ./../../modules/hm/fresh-editor.nix
+    ./../../modules/hm/herdr.nix
+    ./../../modules/hm/aria2.nix
 
     # scripts
-    ./modules/scripts/scripts.nix
-    ./modules/scripts/sts.nix
-    ./modules/scripts/jts.nix
-    ./modules/scripts/k9.nix
+    ./../../modules/scripts/scripts.nix
+    ./../../modules/scripts/sts.nix
+    ./../../modules/scripts/jts.nix
+    ./../../modules/scripts/k9.nix
   ];
 
   home = {
@@ -73,6 +73,7 @@ in
       xwayland-satellite
       wl-clipboard-rs
       nvd nix-output-monitor
+      vkmark
       nil nixd
       openssl
       xdg-user-dirs

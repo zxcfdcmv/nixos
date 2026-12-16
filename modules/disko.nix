@@ -43,15 +43,15 @@
             subvolumes = {
               "/root" = {
                 mountpoint = "/";
-                mountOptions = [ "compress=zstd" ];
+                mountOptions = [ "noatime" "compress=zstd" ];
               };
               "/home" = {
                 mountpoint = "/home";
-                mountOptions = [ "compress=zstd" ];
+                mountOptions = [ "noatime" "compress=zstd" ];
               };
               "/nix" = {
                 mountpoint = "/nix";
-                mountOptions = [ "noatime" "compress=zstd" ];
+                mountOptions = [ "noatime" "compress=zstd:1" ];
               };
             };
           };

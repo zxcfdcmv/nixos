@@ -2,7 +2,7 @@
 
 let
   witchfire = pkgs.fetchzip {
-    url = "https://github.com/zxcfdcmv/nixos/releases/download/re4/witchfire.zip";
+    url = "${userSettings.githubProxy}/https://github.com/zxcfdcmv/nixos/releases/download/re4/witchfire.zip";
     sha256 = "sha256-PFzk9O5AZyGfLLIY8wpiXJ0iqLwz0KWndHt61FM+y6s=";
     stripRoot = false;
   };
@@ -20,9 +20,14 @@ in
     };
     gamescope = {
       enable = true;
-      capSysNice = false;
+      capSysNice = true;
     };
     gamemode.enable = true;
+    gamemode.settings = {
+      general = {
+        renice = 10;
+      };
+    };
   };
 
   home-manager.users.${userSettings.username} = { config, steam-config-nix, ...}: {
@@ -100,6 +105,8 @@ in
           name = "Counter-Strike 2";
           env = {
             "SDL_VIDEO_DRIVER" = "wayland";
+            "vblank_mode" = "0";
+            "__GL_SYNC_TO_VBLANK" = "0";
           };
           args = [
             "-novid"
@@ -107,7 +114,6 @@ in
             "-console"
             "-high"
             "-vulkan"
-            "-vblank_mode" "0"
             "+fps_max" "300"
             "+engine_low_latency_sleep_after_client_tick" "true"
             "+exec" "autoexec.cfg"

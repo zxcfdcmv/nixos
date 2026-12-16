@@ -39,7 +39,7 @@ let
     PIXEL_MINIMAP_SCALE_TO_FIT = "true";
   };  
 
-  cdda-url = "https://github.com/CleverRaven/Cataclysm-DDA/releases/download/cdda-experimental-${cdda-version}/cdda-linux-with-graphics-and-sounds-x64-${cdda-version}.tar.gz";
+  cdda-url = "${userSettings.githubProxy}/https://github.com/CleverRaven/Cataclysm-DDA/releases/download/cdda-experimental-${cdda-version}/cdda-linux-with-graphics-and-sounds-x64-${cdda-version}.tar.gz";
 
   cdda-bin = pkgs.stdenv.mkDerivation {
     pname = "cataclysm-dda-experimental";
@@ -70,7 +70,7 @@ let
 
   # 音效包
   cc-sounds = pkgs.fetchzip {
-    url = "${userSettings.githubProxy}/github.com/Fris0uman/CDDA-Soundpacks/releases/download/2025-11-15/CC-Sounds.zip";
+    url = "${userSettings.githubProxy}/https://github.com/Fris0uman/CDDA-Soundpacks/releases/download/2025-11-15/CC-Sounds.zip";
     hash = "sha256-qzD4T/Xg4y6+cix7W1by86xMC/1Oy2I7NECylDVFBHo=";
     stripRoot = false;
   };

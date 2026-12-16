@@ -129,11 +129,8 @@
       GDK_BACKEND = "wayland,x11";
       # Qt6 的 platform fallback 列表用分号分隔，逗号会被当成插件名
       QT_QPA_PLATFORM = "wayland;xcb";
-      __GL_MaxFramesAllowed = "1";
       NIXOS_OZONE_WL = "1";
-      __GL_SYNC_TO_VBLANK = "0";
-      __GL_GSYNC_ALLOWED = "0";
-      __GL_VRR_ALLOWED = "0";
+      __GL_VRR_ALLOWED = "1";
       EDITOR = "hx";
       VISUAL = "hx";
       GTK_CSD = "0";

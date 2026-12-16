@@ -6,7 +6,7 @@
 
 | 层级 | 工具选型 |
 |------|---------|
-| linux内核 | CachyOS |
+| linux内核 | CachyOS BORE |
 | 系统管理 | Nix Flakes + Home Manager |
 | 显示协议 | Wayland + x11 |
 | 合成器/窗口管理 | driftwm (Wayland) / vxwm (x11) |
@@ -19,15 +19,30 @@
 
 - **模块化架构**：系统配置按功能拆分（硬件、网络、桌面环境、用户配置），通过 `imports` 组合复用
 - **声明式管理**：完整系统状态版本化，环境重建可 100% 复现
-- **一键切换显示协议**：支持根据`tty`一键切换`Wayland(river+kwm)`/`x11(vxwm)`环境
+- **一键切换显示协议**：支持根据`tty`一键切换`Wayland(driftwm)`/`x11(vxwm)`环境
 - **Steam配置**: 使用nix工具声明式配置Steam
 - **Nix化管理**: Nix化管理 drg的`mint`、l4d2的配置/`fireaxe`、tf2的配置/mod、CDDA
 - **邮箱客户端**: 使用`rbw+aerc`，换环境也可直接查看邮件
 
+## 目录
+
+- `hosts/<name>/`：每台机器一个目录，包含 `default.nix`、`home.nix`、`hardware-configuration.nix`
+- `modules/`：共享的系统与 Home Manager 模块
+- `flake.nix` 自动发现 `hosts/` 下的主机，新增主机无需改 `flake.nix`
+
+## 镜像与代理
+
+- Nix 二进制缓存：USTC 优先，NJU/BFSU/TUNA/cache.nixos.org/lantian 兜底
+- GitHub：`gh.wha1e.dpdns.org` 主用，`gh-proxy.org` 备用
+- 检查可用性：`bash scripts/check-mirrors.sh`
+
 ## 快速开始
 
 ```bash
-# 日常更新
+# 日常更新（推荐 nh）
+nh os switch
+
+# 或
 sudo nixos-rebuild switch --flake .#nixos
 ```
 
@@ -67,7 +82,7 @@ git clone https://github.com/zxcfdcmv/nixos /tmp/nixos && cd /tmp/nixos
 
 # 3. 生成这台机器的硬件配置（--no-filesystems 不能省，否则和 disko.nix 冲突）
 nixos-generate-config --no-filesystems --root /tmp/gen
-cp /tmp/gen/etc/nixos/hardware-configuration.nix .
+cp /tmp/gen/etc/nixos/hardware-configuration.nix hosts/nixos/
 
 # 4. 分区 + 安装 + 写启动项
 nix run 'github:nix-community/disko/latest#disko-install' -- \
@@ -84,7 +99,7 @@ nix run 'github:nix-community/disko/latest#disko-install' -- \
 passwd
 git clone https://github.com/zxcfdcmv/nixos ~/nixos && cd ~/nixos
 sudo nixos-generate-config --no-filesystems --root /tmp/gen
-cp /tmp/gen/etc/nixos/hardware-configuration.nix .
+cp /tmp/gen/etc/nixos/hardware-configuration.nix hosts/nixos/
 sudo nixos-rebuild switch --flake .#nixos
 ```
 
@@ -99,7 +114,7 @@ nix run github:nix-community/nixos-anywhere -- --vm-test --flake .#nixos --disk 
 # 生成硬件配置并安装（阶段：kexec → disko → install → reboot）
 nix run github:nix-community/nixos-anywhere -- \
   --flake .#nixos --disk main /dev/nvme0n1 \
-  --generate-hardware-config nixos-generate-config ./hardware-configuration.nix \
+  --generate-hardware-config nixos-generate-config ./hosts/nixos/hardware-configuration.nix \
   root@<IP>
 ```
 
@@ -107,8 +122,8 @@ nix run github:nix-community/nixos-anywhere -- \
 
 ### 换机器后还要看
 
-- `hardware-configuration.nix` 的 `kvm-amd` / `kvm-intel` 和 `hardware.cpu.amd.updateMicrocode`
+- `hosts/nixos/hardware-configuration.nix` 的 `kvm-amd` / `kvm-intel` 和 `hardware.cpu.amd.updateMicrocode`
 - `modules/nixos/amd_nvidia.nix` 是 AMD + NVIDIA 专用，纯 Intel 核显要注释掉
-- `hostName` 固定为 `nixos`，整个 flake 只输出一个 `nixosConfigurations.nixos`；新旧两台同时用需要拆成 `hosts/`
-- `flake.lock` 在 `.gitignore` 里，新机器会重新解析依赖
+- 新增机器：复制 `hosts/nixos/` 为 `hosts/<name>/`，改目录名即可
+- `flake.lock` 已跟踪，装机和日常更新使用同一套输入版本
 - `disko-install` / `disko` / `nixos-anywhere` 都会**清空目标磁盘**，回车前确认设备名

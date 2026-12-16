@@ -1,0 +1,22 @@
+name: check
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 3 * * 1"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+      - name: Strip GitHub proxy for runner
+        run: |
+          sed -i 's#gh\.wha1e\.dpdns\.org/https://github\.com/#github.com/#g' flake.nix flake.lock
+      - run: nix flake check --no-build
+      - run: bash scripts/check-mirrors.sh

@@ -1,5 +1,5 @@
 # modules/hm/pure_live.nix
-{ pkgs, lib, ... }:
+{ pkgs, lib, userSettings, ... }:
 
 let
   pure-live = pkgs.stdenv.mkDerivation rec {
@@ -7,7 +7,7 @@ let
     version = "3.1.19-4108";
 
     src = pkgs.fetchurl {
-      url = "https://github.com/liuchuancong/pure_live/releases/download/v3.1.19/PureLive-3.1.19-4108-linux-x64.tar.gz";
+      url = "${userSettings.githubProxy}/https://github.com/liuchuancong/pure_live/releases/download/v3.1.19/PureLive-3.1.19-4108-linux-x64.tar.gz";
       hash = "sha256-i2S28YaS9Sh6i7iprGj7eYqfODcooKEo9TiSyuzpdPk=";
     };
 

@@ -6,7 +6,7 @@ let
     version = "main";
 
     src = pkgs.fetchurl {
-      url = "${userSettings.githubProxy}/github.com/MatheusLasserre/gocrosshair/archive/refs/heads/main.tar.gz";
+      url = "${userSettings.githubProxy}/https://github.com/MatheusLasserre/gocrosshair/archive/refs/heads/main.tar.gz";
       sha256 = "sha256-/L3TGJ4NXSSbkguBHEjDVQfME8KsFcReWjuIDuc/I3M=";
     };
 
@@ -32,7 +32,7 @@ let
     version = "master";
 
     src = pkgs.fetchurl {
-      url = "https://github.com/Divvv/wayland-crosshair/archive/refs/heads/master.zip";
+      url = "${userSettings.githubProxy}/https://github.com/Divvv/wayland-crosshair/archive/refs/heads/master.zip";
       sha256 = "sha256-ZghgGY5vSnjxr9StQxn/VqPOaEnHn9AONHSmyXt+gdk="; 
     };
 

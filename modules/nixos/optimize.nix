@@ -2,11 +2,10 @@
 {
   nixpkgs.overlays = [ nix-cachyos-kernel.overlays.pinned ];
 
-  # TODO: 7.3.4 内核在 BH workqueue (bh_worker) 有回归，开机 ~1.5s 直接 panic。
-  # 等 7.3.5+ 修复后改回 pkgs.linuxPackages_zen。
+  # 回退 6.18：7.3.8 CachyOS 内核的 modules/nvidia 模块无缓存，会触发本机编译。
   boot.kernelPackages = pkgs.linuxPackages_6_18;
-  # boot.kernelPackages = pkgs.linuxPackages_zen;
   # boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore;
+  boot.kernelParams = [ "preempt=full" ];
 
   services = {
     # ananicy = {
@@ -53,18 +52,21 @@
 
   zramSwap = {
     enable = true;
-    algorithm = "lz4";      # 速度快、CPU 占用低
-    memoryPercent = 50;     # 最多用 50% RAM 做压缩 swap
-    priority = 100;         # 优先使用 zram，其次才是磁盘 swap
+    algorithm = "zstd";     # 比 lz4 压缩率高，16 线程下开销可接受
+    memoryPercent = 50;
+    priority = 100;
   };
 
-  # 原生保持 performance 并开机开 turbo（acpi-cpufreq 下 boost 开关控制睿频）。
-  # 关掉 auto-cpufreq 后无人再把它写回 0。
-  powerManagement.cpuFreqGovernor = "performance";
+  # 桌面用 schedutil 省电降温，gamemode 启动游戏时自动切 performance 再恢复，
+  # 避免长时间锁 performance 触发过热降频反而掉帧。
+  powerManagement.cpuFreqGovernor = "schedutil";
   systemd.tmpfiles.rules = [
     "w /sys/devices/system/cpu/cpufreq/boost - - - - 1"
   ];
 
-  # 降低 SMT 跨核 split-lock 的检测罚；gamemode 试图用 pkexec 改它但无权限，这里直接设 0。
-  boot.kernel.sysctl."kernel.split_lock_mitigate" = 0;
+  boot.kernel.sysctl = {
+    "kernel.split_lock_mitigate" = 0;
+    "vm.swappiness" = 150;
+    "vm.page-cluster" = 0;
+  };
 }

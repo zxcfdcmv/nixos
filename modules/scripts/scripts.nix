@@ -130,7 +130,7 @@ in
     '')
 
     # 只让"配置"生效：软件版本严格跟随 git 里已提交的 flake.lock
-    # 用法：改完 configuration.nix / home.nix / modules/* 后直接跑
+    # 用法：改完 hosts/<name>/default.nix / home.nix / modules/* 后直接跑
     (writeShellScriptBin "my-switch" ''
       set -euo pipefail
       cd ${userSettings.dotfilesDir}

@@ -29,14 +29,14 @@
   };
 
   environment.etc = {
-    "nvidia/nvidia-application-profiles-rc.d/50-niri-fix.json" = {
+    "nvidia/nvidia-application-profiles-rc.d/50-driftwm-fix.json" = {
       text = ''
         {
           "rules": [
             {
               "pattern": {
                 "feature": "procname",
-                "matches": "niri"
+                "matches": "driftwm"
               },
               "profile": "Limit Free Buffer Pool On Wayland Compositors"
             }

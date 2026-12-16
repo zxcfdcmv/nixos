@@ -1,7 +1,7 @@
 # OpenCode Zen 本地网关。rpi 等客户端只连 127.0.0.1:8080，不直接处理
 # OpenCode 免费层的客户端签名/TLS 指纹。密钥在服务启动时从 rbw 读入
 # runtime 目录，不进入 Nix store。
-{ pkgs, lib, ... }:
+{ pkgs, lib, userSettings, ... }:
 
 let
   # 上游是静态 Go 二进制；源码构建要下载一堆 Go modules，当前网络下不稳定，
@@ -11,7 +11,7 @@ let
     version = "1.5.2";
 
     src = pkgs.fetchurl {
-      url = "https://gh-proxy.org/https://github.com/jasonxu114514/opencode2api/releases/download/v${version}/opencode2api_v${version}_linux_amd64.tar.gz";
+      url = "${userSettings.githubProxy}/https://github.com/jasonxu114514/opencode2api/releases/download/v${version}/opencode2api_v${version}_linux_amd64.tar.gz";
       hash = "sha256-89e9bMGmIIFLHEZv94+07Rc8tLnN2sUhbhz7xblsF0Q=";
     };
 

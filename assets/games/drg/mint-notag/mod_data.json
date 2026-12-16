@@ -2276,7 +2276,7 @@
             "url": "https://mod.io/g/drg/m/proficiency-fusion#6571189"
           },
           "required": false,
-          "enabled": true
+          "enabled": false
         },
         {
           "spec": {
@@ -3504,7 +3504,7 @@
             "url": "https://mod.io/g/drg/m/damage-meter-friendlyfire-meter#4099368"
           },
           "required": false,
-          "enabled": false
+          "enabled": true
         },
         {
           "spec": {

@@ -3,23 +3,23 @@
   imports =
     [
       ./hardware-configuration.nix
-      ./modules/disko.nix
-      ./modules/nixos/optimize.nix
-      ./modules/nixos/amd_nvidia.nix
-      ./modules/nixos/default.nix
-      ./modules/nixos/driftwm.nix
-      ./modules/nixos/vxwm.nix
-      # ./modules/nixos/sunshine.nix
-      ./modules/nixos/proxy.nix
-      ./modules/nixos/tailscale.nix
-      ./modules/nixos/stylix.nix
-      ./modules/nixos/steam.nix
-      # ./modules/nixos/flatpak.nix
-      ./modules/nixos/k3s.nix
-      ./modules/nixos/nh.nix
-      ./modules/nixos/edge.nix
-      ./modules/nixos/todesk.nix
-      ./modules/nixos/easytier.nix
+      ./../../modules/disko.nix
+      ./../../modules/nixos/optimize.nix
+      ./../../modules/nixos/amd_nvidia.nix
+      ./../../modules/nixos/default.nix
+      ./../../modules/nixos/driftwm.nix
+      ./../../modules/nixos/vxwm.nix
+      # ./../../modules/nixos/sunshine.nix
+      ./../../modules/nixos/proxy.nix
+      ./../../modules/nixos/tailscale.nix
+      ./../../modules/nixos/stylix.nix
+      ./../../modules/nixos/steam.nix
+      # ./../../modules/nixos/flatpak.nix
+      ./../../modules/nixos/k3s.nix
+      ./../../modules/nixos/nh.nix
+      ./../../modules/nixos/edge.nix
+      ./../../modules/nixos/todesk.nix
+      ./../../modules/nixos/easytier.nix
     ];
 
   nixpkgs = {
@@ -39,7 +39,14 @@
     loader = {
       systemd-boot.enable = true;
       efi.canTouchEfiVariables = true;
+      timeout = 1;
     };
+  };
+
+  systemd.services.NetworkManager-wait-online.enable = false;
+  services = {
+    btrfs.autoScrub.enable = true;
+    fstrim.enable = true;
   };
 
   time.timeZone = "Asia/Shanghai";
@@ -79,30 +86,33 @@
         "nix-command"
         "flakes"
       ];
-      auto-optimise-store = true;
+      auto-optimise-store = false;
+      download-buffer-size = 67108864;
+      http-connections = 16;
+      connect-timeout = 5;
+      stalled-download-timeout = 30;
+      max-substitution-jobs = 16;
+      fallback = true;
+      narinfo-cache-negative-ttl = 3600;
       substituters = [
+        "https://mirror.nju.edu.cn/nix-channels/store"
         "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store"
+        "https://mirrors.bfsu.edu.cn/nix-channels/store"
+        "https://mirrors.ustc.edu.cn/nix-channels/store"
         "https://cache.nixos.org"
-        "https://attic.xuyh0120.win/lantian"
-        # "https://cache.garnix.io"
+        "https://cache.lantian.pub/lantian"
       ];
-      # helix 主干的预编译产物；输入的 nixConfig 会被 Nix 忽略，只能在这里声明
       extra-substituters = [ "https://helix.cachix.org" ];
       trusted-public-keys = [
-        "lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc="
-        # "cache.garnix.io:CTFPyKSLcx5RMJKfLo5EEPUObbA78b0YQ2DTCJXqr9g="
+        "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+        "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
       ];
       extra-trusted-public-keys = [
         "helix.cachix.org-1:ejp9KQpR1FBI2onstMQ34yogDm4OgU2ru6lIwPvuCVs="
       ];
-      # sandbox = false;
-      # extra-sandbox-paths = [ "/etc/resolv.conf" ];
     };
-    # gc = {
-    #   automatic    = true;
-    #   dates        = "weekly";
-    #   options      = "--delete-older-than 7d";
-    # };
+    extraOptions = "";
+    optimise.automatic = true;
   };
 
   security = {
