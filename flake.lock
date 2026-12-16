@@ -9,12 +9,12 @@
         "rev": "d0f06133e8e30f699c6ac7d435e4dd04c899beea",
         "shallow": true,
         "type": "git",
-        "url": "https://gh.wha1e.dpdns.org/github.com/vercel-labs/agent-browser"
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/vercel-labs/agent-browser"
       },
       "original": {
         "shallow": true,
         "type": "git",
-        "url": "https://gh.wha1e.dpdns.org/github.com/vercel-labs/agent-browser"
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/vercel-labs/agent-browser"
       }
     },
     "agent-skills": {
@@ -30,12 +30,12 @@
         "rev": "6286dc27cb0dc3eb8eb3eea50d750efd54bdfc07",
         "shallow": true,
         "type": "git",
-        "url": "https://gh.wha1e.dpdns.org/github.com/Kyure-A/agent-skills-nix"
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/Kyure-A/agent-skills-nix"
       },
       "original": {
         "shallow": true,
         "type": "git",
-        "url": "https://gh.wha1e.dpdns.org/github.com/Kyure-A/agent-skills-nix"
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/Kyure-A/agent-skills-nix"
       }
     },
     "amethyst": {
@@ -51,12 +51,12 @@
         "rev": "51b876ad8b8a884b5dc395ba09d51b42399ab438",
         "shallow": true,
         "type": "git",
-        "url": "https://gh-9pj.pages.dev/github.com/ChrisDKN/Amethyst-Mod-Manager"
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/ChrisDKN/Amethyst-Mod-Manager"
       },
       "original": {
         "shallow": true,
         "type": "git",
-        "url": "https://gh-9pj.pages.dev/github.com/ChrisDKN/Amethyst-Mod-Manager"
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/ChrisDKN/Amethyst-Mod-Manager"
       }
     },
     "anthropic-skills": {
@@ -68,12 +68,12 @@
         "rev": "c82f95bc9d46711013adb11f692bcd915f559ce0",
         "shallow": true,
         "type": "git",
-        "url": "https://gh.wha1e.dpdns.org/github.com/anthropics/skills"
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/anthropics/skills"
       },
       "original": {
         "shallow": true,
         "type": "git",
-        "url": "https://gh.wha1e.dpdns.org/github.com/anthropics/skills"
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/anthropics/skills"
       }
     },
     "base16": {
@@ -144,21 +144,6 @@
         "type": "github"
       }
     },
-    "crane": {
-      "locked": {
-        "lastModified": 1779130139,
-        "narHash": "sha256-BLrtr42azquO7MdGFU5a7KiMl3YpFlTeIXqy1fT5GlQ=",
-        "owner": "ipetkov",
-        "repo": "crane",
-        "rev": "edb38893982a3338972bb4a2ec7ce7c29ba10fd9",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ipetkov",
-        "repo": "crane",
-        "type": "github"
-      }
-    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -172,12 +157,12 @@
         "rev": "6a4d8dfe4ae5803b9a16c7312cd37376afe2cdcb",
         "shallow": true,
         "type": "git",
-        "url": "https://gh-9pj.pages.dev/github.com/nix-community/disko"
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/nix-community/disko"
       },
       "original": {
         "shallow": true,
         "type": "git",
-        "url": "https://gh-9pj.pages.dev/github.com/nix-community/disko"
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/nix-community/disko"
       }
     },
     "driftwm": {
@@ -187,35 +172,35 @@
         ]
       },
       "locked": {
-        "lastModified": 1797288793,
-        "narHash": "sha256-+zznD4d7cKLH6axHcRD+Kd5ajXiI3zHrMll7TefnJ58=",
+        "lastModified": 1797367318,
+        "narHash": "sha256-ysjW/wvxHx9aSMZ17Th7n30JxtixjVQ3tPScF0dqAxU=",
         "ref": "refs/heads/main",
-        "rev": "37ba7a49c25831d47fed581c679febd36c3aa44f",
+        "rev": "a4f4e9c0b3b77c9aab3e092fda50807feaa6f411",
         "shallow": true,
         "type": "git",
-        "url": "https://gh-9pj.pages.dev/github.com/malbiruk/driftwm"
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/malbiruk/driftwm"
       },
       "original": {
         "shallow": true,
         "type": "git",
-        "url": "https://gh-9pj.pages.dev/github.com/malbiruk/driftwm"
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/malbiruk/driftwm"
       }
     },
     "find-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1797305169,
-        "narHash": "sha256-UCIG0m8Bfa6399RZ64uhC+Q/EMe37D7p7ihG6uZ1XzU=",
+        "lastModified": 1797396243,
+        "narHash": "sha256-wnoAUTvN/0h9M6hHdcv4Oq4uuER4YFK7S5kkB5itOgQ=",
         "ref": "refs/heads/main",
-        "rev": "589a5553fa12fdb489a2b551c3a289f4db7ad4c4",
+        "rev": "aa68c188ed117887708f51c7cc051a837e2f955f",
         "shallow": true,
         "type": "git",
-        "url": "https://gh.wha1e.dpdns.org/github.com/vercel-labs/skills"
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/vercel-labs/skills"
       },
       "original": {
         "shallow": true,
         "type": "git",
-        "url": "https://gh.wha1e.dpdns.org/github.com/vercel-labs/skills"
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/vercel-labs/skills"
       }
     },
     "firefox-gnome-theme": {
@@ -375,12 +360,12 @@
         "rev": "ffcec2edeb996a0169ca50e5d3e707cf1a1fb4b4",
         "shallow": true,
         "type": "git",
-        "url": "https://gh-9pj.pages.dev/github.com/helix-editor/helix"
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/helix-editor/helix"
       },
       "original": {
         "shallow": true,
         "type": "git",
-        "url": "https://gh-9pj.pages.dev/github.com/helix-editor/helix"
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/helix-editor/helix"
       }
     },
     "home-manager": {
@@ -396,12 +381,13 @@
         "rev": "e2161c597c8ffcb518c28dd47bbd16db28a7cc9c",
         "shallow": true,
         "type": "git",
-        "url": "https://gh-9pj.pages.dev/github.com/nix-community/home-manager/"
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/nix-community/home-manager/"
       },
       "original": {
+        "rev": "e2161c597c8ffcb518c28dd47bbd16db28a7cc9c",
         "shallow": true,
         "type": "git",
-        "url": "https://gh-9pj.pages.dev/github.com/nix-community/home-manager/"
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/nix-community/home-manager/"
       }
     },
     "mark-shot": {
@@ -419,29 +405,30 @@
         "rev": "d127e1c800e6d54379a7ed1511efd8e5bb159273",
         "shallow": true,
         "type": "git",
-        "url": "https://gh-9pj.pages.dev/github.com/jswysnemc/mark-shot"
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/jswysnemc/mark-shot"
       },
       "original": {
+        "rev": "d127e1c800e6d54379a7ed1511efd8e5bb159273",
         "shallow": true,
         "type": "git",
-        "url": "https://gh-9pj.pages.dev/github.com/jswysnemc/mark-shot"
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/jswysnemc/mark-shot"
       }
     },
     "mattpocock-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1797336643,
-        "narHash": "sha256-RnswR7dGj+dhw03kHQPl9uui7PN6b7phwArxdFLxOe4=",
+        "lastModified": 1797408440,
+        "narHash": "sha256-V1gRjNynwS7h9vvNZFKvV4q9OqxQ4WM87QyYiLeGOP8=",
         "ref": "refs/heads/main",
-        "rev": "4cf254eb8ad1036500595515332f8b3030c25cce",
+        "rev": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
         "shallow": true,
         "type": "git",
-        "url": "https://gh.wha1e.dpdns.org/github.com/mattpocock/skills"
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/mattpocock/skills"
       },
       "original": {
         "shallow": true,
         "type": "git",
-        "url": "https://gh.wha1e.dpdns.org/github.com/mattpocock/skills"
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/mattpocock/skills"
       }
     },
     "nix-cachyos-kernel": {
@@ -453,17 +440,17 @@
       "locked": {
         "lastModified": 1797232957,
         "narHash": "sha256-aVvBHSNFqc5Ggk5usLnYr8c6/yUx3BW1ckhZNSoGUcs=",
-        "ref": "release",
+        "ref": "refs/heads/master",
         "rev": "bd6bee82c917133a4992ed83e11306806a46a274",
         "shallow": true,
         "type": "git",
-        "url": "https://gh-9pj.pages.dev/github.com/xddxdd/nix-cachyos-kernel.git"
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/xddxdd/nix-cachyos-kernel.git"
       },
       "original": {
-        "ref": "release",
+        "rev": "bd6bee82c917133a4992ed83e11306806a46a274",
         "shallow": true,
         "type": "git",
-        "url": "https://gh-9pj.pages.dev/github.com/xddxdd/nix-cachyos-kernel.git"
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/xddxdd/nix-cachyos-kernel.git"
       }
     },
     "nix-flatpak": {
@@ -474,12 +461,12 @@
         "rev": "02656785ab214fa1c9655f1beaaf0269eeeec2ca",
         "shallow": true,
         "type": "git",
-        "url": "https://gh-9pj.pages.dev/github.com/gmodena/nix-flatpak"
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/gmodena/nix-flatpak"
       },
       "original": {
         "shallow": true,
         "type": "git",
-        "url": "https://gh-9pj.pages.dev/github.com/gmodena/nix-flatpak"
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/gmodena/nix-flatpak"
       }
     },
     "nixpkgs": {
@@ -517,16 +504,12 @@
       "locked": {
         "lastModified": 1797167217,
         "narHash": "sha256-SLqFLjIXIVGZqYQIufJX9RZ37xT6YQOW2HhmAkyE2RE=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "3584e7fe41e00d8de92772dde2fd18ea69eb3696",
-        "type": "github"
+        "type": "tarball",
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/NixOS/nixpkgs/archive/3584e7fe41e00d8de92772dde2fd18ea69eb3696.tar.gz"
       },
       "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable-small",
-        "repo": "nixpkgs",
-        "type": "github"
+        "type": "tarball",
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/NixOS/nixpkgs/archive/3584e7fe41e00d8de92772dde2fd18ea69eb3696.tar.gz"
       }
     },
     "nixpkgs_3": {
@@ -579,41 +562,18 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1797284659,
-        "narHash": "sha256-3vY+w6jL6vqZftdCEqGVT5wXFOEhVWPubnWVFNo4npI=",
+        "lastModified": 1797382634,
+        "narHash": "sha256-2fpcs6bpUfgJ9UdlgEH5WA2hztZvOvwI1iWoS1TF06s=",
         "ref": "refs/heads/main",
-        "rev": "b145ae18ed6dc882c74e1c813aa724f6b6c80776",
+        "rev": "e1df56cef60d8ea012f930ae9710d479980a75a6",
         "shallow": true,
         "type": "git",
-        "url": "https://gh-9pj.pages.dev/github.com/karaolidis/nix-obsidian-extensions"
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/karaolidis/nix-obsidian-extensions"
       },
       "original": {
         "shallow": true,
         "type": "git",
-        "url": "https://gh-9pj.pages.dev/github.com/karaolidis/nix-obsidian-extensions"
-      }
-    },
-    "purple": {
-      "inputs": {
-        "crane": "crane",
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "rust-overlay": "rust-overlay_3"
-      },
-      "locked": {
-        "lastModified": 1796751567,
-        "narHash": "sha256-Sbi1hmpVf+M6zwb5hFSVlK9qbuJehcckJHN4pBin2ks=",
-        "ref": "refs/heads/master",
-        "rev": "96edabfdf7d243fb7155d757836de0651e7bfca8",
-        "shallow": true,
-        "type": "git",
-        "url": "https://gh-9pj.pages.dev/github.com/erickochen/purple"
-      },
-      "original": {
-        "shallow": true,
-        "type": "git",
-        "url": "https://gh-9pj.pages.dev/github.com/erickochen/purple"
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/karaolidis/nix-obsidian-extensions"
       }
     },
     "root": {
@@ -633,7 +593,6 @@
         "nix-flatpak": "nix-flatpak",
         "nixpkgs": "nixpkgs_3",
         "obsidian-extensions": "obsidian-extensions",
-        "purple": "purple",
         "steam-config-nix": "steam-config-nix",
         "stylix": "stylix"
       }
@@ -680,27 +639,6 @@
         "type": "github"
       }
     },
-    "rust-overlay_3": {
-      "inputs": {
-        "nixpkgs": [
-          "purple",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1777864665,
-        "narHash": "sha256-oE4lnjiBa3uE+dP9jM0jFzofP1xYIlK6IQBjLfWjH04=",
-        "owner": "oxalica",
-        "repo": "rust-overlay",
-        "rev": "669151bbc7f2416b622af2f48e9136e2c9da5530",
-        "type": "github"
-      },
-      "original": {
-        "owner": "oxalica",
-        "repo": "rust-overlay",
-        "type": "github"
-      }
-    },
     "steam-config-nix": {
       "inputs": {
         "flake-parts": "flake-parts_2",
@@ -716,12 +654,12 @@
         "rev": "64ed84993738d84cf10dfe6011bc85177414ac2d",
         "shallow": true,
         "type": "git",
-        "url": "https://gh-9pj.pages.dev/github.com/different-name/steam-config-nix"
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/different-name/steam-config-nix"
       },
       "original": {
         "shallow": true,
         "type": "git",
-        "url": "https://gh-9pj.pages.dev/github.com/different-name/steam-config-nix"
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/different-name/steam-config-nix"
       }
     },
     "stylix": {
@@ -750,12 +688,12 @@
         "rev": "e58bc9045048a20e8e69198b698924c3eac045e5",
         "shallow": true,
         "type": "git",
-        "url": "https://gh-9pj.pages.dev/github.com/danth/stylix/"
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/danth/stylix/"
       },
       "original": {
         "shallow": true,
         "type": "git",
-        "url": "https://gh-9pj.pages.dev/github.com/danth/stylix/"
+        "url": "https://gh.wha1e.dpdns.org/https://github.com/danth/stylix/"
       }
     },
     "systems": {
