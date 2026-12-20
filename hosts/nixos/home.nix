@@ -19,6 +19,7 @@ in
     ./../../modules/ai/ai.nix
     ./../../modules/ai/opencode.nix
     ./../../modules/ai/opencode2api.nix
+    ./../../modules/ai/cliproxyapi.nix
     ./../../modules/ai/rpi.nix
     ./../../modules/ai/jcode.nix
     ./../../modules/ai/cf-routes.nix

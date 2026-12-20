@@ -5,12 +5,12 @@
 # 任何插件（包括 rpi install 装的）都加载不了。
 # GitHub release 直连超时，下载必须走代理。
 #
-# OpenCode Zen 的 provider 指向本机 opencode2api 服务，网关本身见
-# modules/ai/opencode2api.nix；这里只声明 rpi 侧的模型入口。
+# 本地 OpenCode Zen 已聚合进 cliproxyapi 网关，见 modules/ai/cliproxyapi.nix；
+# 这里只声明 rpi 侧的模型入口。
 { config, pkgs, lib, userSettings, ... }:
 
 let
-  version = "1.2.1";
+  version = "1.3.0";
 
   # 升级：改 version，再让 nix 报出新的哈希填回 hash。
   rpi = pkgs.stdenv.mkDerivation {
@@ -19,7 +19,7 @@ let
 
     src = pkgs.fetchurl {
       url = "${userSettings.githubProxy}/https://github.com/bigfish1913/pi-rust/releases/download/v${version}/rpi-v${version}-x86_64-unknown-linux-gnu.tar.gz";
-      hash = "sha256-dVOyEqTGlL9YySoGrPTRfyiqf0zLSPbvA305UpnCxg8=";
+      hash = "sha256-yh7iUDvykEszfkN/aUnTIJSJqRSMenI9qHO55J8ACH0=";
     };
 
     # tarball 里 rpi 直接放在顶层，没有版本目录。
@@ -81,6 +81,13 @@ let
     passthru = { inherit library; };
   };
 
+  tuiPlugin = mkPlugin {
+    name = "rpi-tui";
+    version = "0.24.4";
+    hash = "sha256-jjO/78ZT+v52/ntwn+SXyUOhRMFB9vmZoW5vKczk/uM=";
+    library = "librpi_tui_extension.so";
+  };
+
   plugins = [
     (mkPlugin {
       name = "rpi-plan-mode";
@@ -124,6 +131,7 @@ let
       hash = "sha256-oP0OBOgQBW9CwYEf0ReSFm0MQYikuCyA5LX1oSbcteQ=";
       library = "librpi_edit_diagnostics.so";
     })
+    tuiPlugin
   ];
 
   extensions = lib.listToAttrs (map (plugin: {
@@ -133,6 +141,16 @@ let
 
   cf = import ./cf-models.nix { inherit lib; };
   sub2apiModels = import ./sub2api-models.nix;
+  zenModels = import ./zen-models.nix;
+  mkZenModel = model: {
+    inherit (model) id name input;
+    contextWindow = model.context;
+    maxTokens = model.output;
+    inherit compat;
+  } // lib.optionalAttrs (model.reasoning or false) {
+    reasoning = true;
+    supportedThinkingLevels = model.thinkingLevels;
+  };
   gatewayBase = "https://gateway.ai.cloudflare.com/v1/${userSettings.account_id}/${userSettings.gateway}";
 
   # 这些中转/网关后面的模型按 max_tokens 收输出上限，不认 max_completion_tokens。
@@ -198,180 +216,18 @@ let
       api = "openai-completions";
       baseUrl = "http://10.144.0.1:10086/v1";
       apiKey = "!${lib.getExe pkgs.rbw} get fnos-gateway";
-      models = [
-        {
-          id = "big-pickle";
-          name = "Big Pickle";
-          contextWindow = 200000;
-          maxTokens = 32000;
-          input = [ "text" ];
-          inherit compat;
-        }
-        {
-          id = "deepseek-v4.1-flash-free";
-          name = "DeepSeek V4.1 Flash Free";
-          contextWindow = 786432;
-          maxTokens = 32000;
-          input = [ "text" "image" ];
-          inherit compat;
-        }
-        {
-          id = "flint-v1.1-free";
-          name = "Flint V1.1 Free";
-          contextWindow = 262144;
-          maxTokens = 262144;
-          input = [ "text" ];
-          inherit compat;
-        }
-        {
-          id = "hy4-flash-free";
-          name = "HY4 Flash Free";
-          contextWindow = 1048576;
-          maxTokens = 65536;
-          input = [ "text" "image" ];
-          inherit compat;
-        }
-        {
-          id = "iceman-free";
-          name = "Iceman Free";
-          contextWindow = 262144;
-          maxTokens = 131072;
-          input = [ "text" ];
-          inherit compat;
-        }
-        {
-          id = "mimo-v2.6-flash-free";
-          name = "MiMo V2.6 Flash Free";
-          contextWindow = 200000;
-          maxTokens = 32000;
-          input = [ "text" "image" ];
-          inherit compat;
-        }
-        {
-          id = "muse-ember-1.1-free";
-          name = "Muse Ember 1.1 Free";
-          contextWindow = 1048576;
-          maxTokens = 270000;
-          input = [ "text" "image" ];
-          inherit compat;
-        }
-        {
-          id = "nemotron-3.5-lightning-free";
-          name = "Nemotron 3.5 Lightning Free";
-          contextWindow = 262144;
-          maxTokens = 262144;
-          input = [ "text" ];
-          inherit compat;
-        }
-        {
-          id = "nemotron-3.5-super-vl-free";
-          name = "Nemotron 3.5 Super VL Free";
-          contextWindow = 1048576;
-          maxTokens = 131072;
-          input = [ "text" "image" ];
-          inherit compat;
-        }
-        {
-          id = "subq-savant-1.4-free";
-          name = "SubQ Savant 1.4 Free";
-          contextWindow = 4194304;
-          maxTokens = 4194304;
-          input = [ "text" "image" ];
-          inherit compat;
-        }
-      ];
+      models = map mkZenModel zenModels;
     };
-    # 本机 opencode2api 把 OpenCode Zen 免费层转成 OpenAI 兼容接口。
-    # 模型清单与 zen_fnos 保持一致：都以网关 /v1/models 实际暴露的可路由
+    # 本机 cliproxyapi 聚合了 OpenCode Zen 免费层等上游。
+    # 模型清单与 zen_fnos 保持一致：都以网关实际暴露的可路由
     # 免费模型为准，官方目录里标零成本但上游已不路由的不列。元数据只影响
     # rpi 的上下文/输出预算，实际可用性由网关决定。
     zen = {
-      name = "OpenCode Zen (local)";
+      name = "CLIProxyAPI (local)";
       api = "openai-completions";
-      baseUrl = "http://127.0.0.1:8080/v1";
-      apiKey = "local-key";
-      models = [
-        {
-          id = "big-pickle";
-          name = "Big Pickle";
-          contextWindow = 200000;
-          maxTokens = 32000;
-          input = [ "text" ];
-          inherit compat;
-        }
-        {
-          id = "deepseek-v4.1-flash-free";
-          name = "DeepSeek V4.1 Flash Free";
-          contextWindow = 786432;
-          maxTokens = 32000;
-          input = [ "text" "image" ];
-          inherit compat;
-        }
-        {
-          id = "flint-v1.1-free";
-          name = "Flint V1.1 Free";
-          contextWindow = 262144;
-          maxTokens = 262144;
-          input = [ "text" ];
-          inherit compat;
-        }
-        {
-          id = "hy4-flash-free";
-          name = "HY4 Flash Free";
-          contextWindow = 1048576;
-          maxTokens = 65536;
-          input = [ "text" "image" ];
-          inherit compat;
-        }
-        {
-          id = "iceman-free";
-          name = "Iceman Free";
-          contextWindow = 262144;
-          maxTokens = 131072;
-          input = [ "text" ];
-          inherit compat;
-        }
-        {
-          id = "mimo-v2.6-flash-free";
-          name = "MiMo V2.6 Flash Free";
-          contextWindow = 200000;
-          maxTokens = 32000;
-          input = [ "text" "image" ];
-          inherit compat;
-        }
-        {
-          id = "muse-ember-1.1-free";
-          name = "Muse Ember 1.1 Free";
-          contextWindow = 1048576;
-          maxTokens = 270000;
-          input = [ "text" "image" ];
-          inherit compat;
-        }
-        {
-          id = "nemotron-3.5-lightning-free";
-          name = "Nemotron 3.5 Lightning Free";
-          contextWindow = 262144;
-          maxTokens = 262144;
-          input = [ "text" ];
-          inherit compat;
-        }
-        {
-          id = "nemotron-3.5-super-vl-free";
-          name = "Nemotron 3.5 Super VL Free";
-          contextWindow = 1048576;
-          maxTokens = 131072;
-          input = [ "text" "image" ];
-          inherit compat;
-        }
-        {
-          id = "subq-savant-1.4-free";
-          name = "SubQ Savant 1.4 Free";
-          contextWindow = 4194304;
-          maxTokens = 4194304;
-          input = [ "text" "image" ];
-          inherit compat;
-        }
-      ];
+      baseUrl = "http://127.0.0.1:8317/v1";
+      apiKey = "!${lib.getExe' pkgs.coreutils "cat"} ${config.xdg.stateHome}/cliproxyapi/secrets/client-key";
+      models = map mkZenModel zenModels;
     };
   };
 
@@ -424,6 +280,17 @@ in
       fi
       rm -f "$tmp"
     fi
+  '';
+  home.activation.rpiTuiRegistry = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    registry="$HOME/.rpi/agent/native-packages.json"
+    tmp="$(mktemp)"
+    base="$(cat "$registry" 2>/dev/null || echo '[]')"
+    printf '%s' "$base" | ${lib.getExe pkgs.jq} --arg version "${tuiPlugin.version}" --arg artifact "${tuiPlugin.library}" '
+      (if type == "array" then . else [] end)
+      | map(select(.name != "rpi-tui"))
+      + [{"name": "rpi-tui", "version": $version, "artifacts": [$artifact]}]
+    ' > "$tmp" 2>/dev/null && cat "$tmp" > "$registry"
+    rm -f "$tmp"
   '';
 
 }

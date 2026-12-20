@@ -148,7 +148,7 @@
 
   users.users.${userSettings.username} = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "networkmanager" "video" "input" "docker"];
+    extraGroups = [ "wheel" "networkmanager" "video" "input" "docker" "gamemode"];
   };
 
   fonts = {

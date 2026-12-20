@@ -27,17 +27,13 @@ subscription {
 
 dns {
   upstream {
-    alidns: 'udp://223.5.5.5:53'
-    googledns: 'tcp+udp://8.8.8.8:53'
+    alidns: 'https://223.5.5.5/dns-query'
   }
   routing {
     request {
-      qname(geosite:cn) -> alidns
-      qname(geosite:google,geosite:telegram,geosite:github) -> googledns
       fallback: alidns
     }
     response {
-      upstream(alidns) && !ip(geoip:cn) -> googledns
       fallback: accept
     }
   }
@@ -50,7 +46,8 @@ group {
 }
 
 routing {
-  pname(dae, cloudflare-warp) -> must_direct
+  pname(dae, opencode2api, cloudflare-warp) -> must_direct
+  dip(223.5.5.5) -> direct
 
   pname(NetworkManager, systemd, dhclient) -> direct
 
@@ -62,14 +59,35 @@ routing {
   domain(cn.bing.com) -> direct
   domain(pages.dev) -> direct
   domain(suffix:wha1e.dpdns.org) -> direct
+  domain(suffix:nvidia.com) -> direct
+  domain(suffix:microsoft.com) -> direct
+  domain(suffix:live.com) -> direct
+  domain(suffix:outlook.com) -> direct
+  domain(suffix:office.com) -> direct
+  domain(suffix:microsoftonline.com) -> direct
+  domain(suffix:cloudflare.com) -> direct
+  domain(suffix:cloudflare-dns.com) -> direct
+  domain(suffix:cloudflare.net) -> direct
+  domain(suffix:cloudflareinsights.com) -> direct
+  domain(suffix:workers.dev) -> direct
+  domain(suffix:trycloudflare.com) -> direct
 
   domain(geosite:cn) -> direct
   domain(keyword:gh-proxy) -> direct
   domain(keyword:steamstatic) -> direct
   dip(geoip:cn) -> direct
 
-  domain(keyword:steamcommunity,steampowered) -> proxy
-  domain(geosite:telegram,geosite:google,geosite:github) -> proxy
+  domain(suffix:googleapis.com) -> proxy
+  domain(suffix:google.com) -> proxy
+  domain(accounts.google.com) -> proxy
+  domain(suffix:antigravity.google) -> proxy
+  domain(suffix:googleusercontent.com) -> proxy
+  domain(geosite:google) -> proxy
+
+  domain(suffix:mod.io) -> proxy
+  domain(keyword:steamcommunity) -> proxy
+  domain(keyword:steampowered) -> proxy
+  domain(geosite:telegram,geosite:github) -> proxy
 
   fallback: proxy
 }

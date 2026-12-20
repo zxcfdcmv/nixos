@@ -9,6 +9,7 @@ let
   # 模型 / 动态路由的单一事实来源，和 ai.nix、rpi.nix 共用。
   cf = import ./cf-models.nix { inherit lib; };
   sub2apiModels = import ./sub2api-models.nix;
+  zenModels = import ./zen-models.nix;
   gatewayBase = "https://gateway.ai.cloudflare.com/v1/${userSettings.account_id}/${userSettings.gateway}";
 
   # Zed 的 max_tokens 是上下文窗口，这里对应 OpenCode 的 limit.context。
@@ -40,6 +41,28 @@ let
       modelID = "openrouter/free";
     };
   };
+
+  mkZenModel = model: {
+    inherit (model) name;
+    limit = {
+      inherit (model) context output;
+    };
+    capabilities = {
+      tools = true;
+      inherit (model) input;
+      output = [ "text" ];
+    } // lib.optionalAttrs (model.reasoning or false) {
+      reasoning = {
+        supported = true;
+        effort = model.thinkingLevels;
+      };
+    };
+  };
+
+  zenModelSet = builtins.listToAttrs (map (model: {
+    name = model.id;
+    value = mkZenModel model;
+  }) zenModels);
 
   # OpenCode 2 的模型声明格式：能力/推理写在 capabilities 里，
   # reasoning.effort 会自动生成对应的 #variant（low/high/max 等）。
@@ -77,6 +100,15 @@ let
       export SUB2API_API_KEY="$sub2apiKey"
     fi
 
+    cliproxyKey="$(${lib.getExe' pkgs.coreutils "cat"} ${config.xdg.stateHome}/cliproxyapi/secrets/client-key 2>/dev/null || true)"
+    if [ -n "$cliproxyKey" ]; then
+      export CLIPROXYAPI_API_KEY="$cliproxyKey"
+    fi
+    fnosGatewayKey="$(${lib.getExe pkgs.rbw} get fnos-gateway 2>/dev/null || true)"
+    if [ -n "$fnosGatewayKey" ]; then
+      export FNOS_GATEWAY_API_KEY="$fnosGatewayKey"
+    fi
+
     restart=0
     syncServiceEnv() {
       name="$1"
@@ -92,6 +124,8 @@ let
     syncServiceEnv CF_GATEWAY_API_KEY "''${CF_GATEWAY_API_KEY:-}"
     syncServiceEnv OPENROUTER_API_KEY "''${OPENROUTER_API_KEY:-}"
     syncServiceEnv SUB2API_API_KEY "''${SUB2API_API_KEY:-}"
+    syncServiceEnv CLIPROXYAPI_API_KEY "''${CLIPROXYAPI_API_KEY:-}"
+    syncServiceEnv FNOS_GATEWAY_API_KEY "''${FNOS_GATEWAY_API_KEY:-}"
     syncServiceEnv OPENCODE_CONFIG "''${OPENCODE_CONFIG:-}"
 
     # 和 OPENCODE_CONFIG 同理：CLI 层直接读 home-manager 生成的文件，不依赖
@@ -109,6 +143,65 @@ let
     fi
 
     :
+  '';
+
+  idleStopScript = pkgs.writeShellScript "opencode-idle-stop" ''
+    set -u
+    export PATH="${lib.makeBinPath [ pkgs.coreutils ]}:$PATH"
+
+    stateDir="${config.xdg.stateHome}/opencode"
+    stamp="$stateDir/idle-stop.stamp"
+    mkdir -p "$stateDir"
+
+    server=0
+    client=0
+    for proc in /proc/[0-9]*; do
+      [ -r "$proc/cmdline" ] || continue
+      argv0=""
+      cmd=""
+      while IFS= read -r -d $'\0' arg; do
+        if [ -z "$argv0" ]; then
+          argv0="$arg"
+        fi
+        cmd="$cmd $arg"
+      done < "$proc/cmdline" 2>/dev/null || true
+      case "$cmd" in
+        *"/.opencode-wrapped serve --service"*|*"/opencode serve --service"*) server=1 ;;
+      esac
+      case "$argv0" in
+        opencode|*/opencode|ocd|*/ocd)
+          case "$cmd" in
+            *" serve --service"*) ;;
+            *) client=1 ;;
+          esac
+          ;;
+      esac
+    done
+
+    if [ "$client" = 1 ]; then
+      touch "$stamp"
+      exit 0
+    fi
+
+    if [ "$server" = 0 ]; then
+      rm -f "$stamp"
+      exit 0
+    fi
+
+    if [ ! -e "$stamp" ]; then
+      touch "$stamp"
+      exit 0
+    fi
+
+    now="$(date +%s)"
+    updated="$(stat -c %Y "$stamp")"
+    if [ "$((now - updated))" -lt 1800 ]; then
+      exit 0
+    fi
+
+    ${lib.getExe pkgs.opencode} service stop >/dev/null 2>&1 || true
+    rm -f "$stamp"
+    echo "stopped idle opencode service"
   '';
 
   # 保留原包的版本和 passthru，避免 programs.opencode 把它当成 OpenCode 1。
@@ -134,7 +227,8 @@ in
       ast-grep 做结构搜索要写全名（sg 被 setgroups 占了）。
     - 网页：agent-browser read <url> 直接取正文；要点击、登录态、截图用
       open <url> + snapshot（Edge）。直连被墙的站点用 wfetch <url>。
-    - 搜索：opencode 用自带网页检索；rpi 用 wsearch <问题>（加 --deep 走 exa）。
+    - 搜索：opencode 用自带网页检索；rpi 没有 websearch/webfetch 工具，用 bash 跑
+      wsearch <问题>（加 --deep 走 exa）搜、wfetch <url> 取正文。
       plan 模式只有 read/bash/docs，rpi 联网靠 wsearch / wfetch / agent-browser。
     - 文档：markitdown 读 docx/xlsx/pptx/pdf；pandoc 把 Markdown 转
       docx/pptx（--reference-doc 套模板）；xlsx 用 uvx --with openpyxl
@@ -180,9 +274,9 @@ in
         # 2.3.0 起原生默认就是 low（整段工具调用收成一行）；
         # 显式写出来，避免以后升级改动默认值。
         verbosity = "low";
+        sidebar = "hide";
       };
       plugins = [
-        "@madsoftwaredev/opencode-sidebar-resize"
         {
           package = "@cardinal4/opencode-fold-diffs";
           options = {
@@ -201,8 +295,6 @@ in
       plugin = [
         "@tarquinen/opencode-dcp"
         "opencode-snip"
-        "opencode-footprints"
-        "@bojackduy/opencode-telescope"
       ];
       providers = {
         cf_gateway = {
@@ -254,7 +346,54 @@ in
             value = mkSub2apiModel model;
           }) sub2apiModels);
         };
+
+        zen = {
+          name = "CLIProxyAPI (local)";
+          env = [ "CLIPROXYAPI_API_KEY" ];
+          package = "@opencode/ai/providers/openai-compatible";
+          compatibility = {
+            maxTokensField = "max_tokens";
+          };
+          settings = {
+            baseURL = "http://127.0.0.1:8317/v1";
+            apiKey = "{env:CLIPROXYAPI_API_KEY}";
+          };
+          models = zenModelSet;
+        };
+
+        zen_fnos = {
+          name = "OpenCode Zen (fnOS)";
+          env = [ "FNOS_GATEWAY_API_KEY" ];
+          package = "@opencode/ai/providers/openai-compatible";
+          compatibility = {
+            maxTokensField = "max_tokens";
+          };
+          settings = {
+            baseURL = "http://10.144.0.1:10086/v1";
+            apiKey = "{env:FNOS_GATEWAY_API_KEY}";
+          };
+          models = zenModelSet;
+        };
       };
     };
+  };
+
+  systemd.user.services."opencode-idle-stop" = {
+    Unit.Description = "Stop idle OpenCode shared server";
+    Service = {
+      Type = "oneshot";
+      ExecStart = idleStopScript;
+    };
+  };
+
+  systemd.user.timers."opencode-idle-stop" = {
+    Unit.Description = "Check for idle OpenCode shared server";
+    Timer = {
+      OnBootSec = "5min";
+      OnUnitActiveSec = "10min";
+      Persistent = true;
+      Unit = "opencode-idle-stop.service";
+    };
+    Install.WantedBy = [ "timers.target" ];
   };
 }

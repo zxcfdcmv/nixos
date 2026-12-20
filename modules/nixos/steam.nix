@@ -30,11 +30,18 @@ in
     };
   };
 
-  home-manager.users.${userSettings.username} = { config, steam-config-nix, ...}: {
+  # DRG 插帧依赖 Steam 里 Lossless Scaling 的 lsfg-vk 分支（lsfg-vk.dll）。
+  environment.systemPackages = with pkgs; [
+    lsfg-vk
+    lsfg-vk-ui
+  ];
+
+  home-manager.users.${userSettings.username} = { config, lib, steam-config-nix, ...}: {
     imports = [
       steam-config-nix.homeModules.default
       ../games/tf2.nix
       ../games/re4.nix
+      ../games/pzopt.nix
     ];
 
     programs.steam.config = {
@@ -45,15 +52,28 @@ in
       apps =
         let
           gamemode = lib.getExe' pkgs.gamemode "gamemoderun";
+          drgTaskset = pkgs.writeShellScriptBin "drg-taskset" ''
+            exec ${pkgs.util-linux}/bin/taskset -c 0,2,4,6,8,10,12,14 "$@"
+          '';
         in
         lib.mapAttrs (_: app: app // {
           wrappers = (app.wrappers or [ ]) ++ [ gamemode ];
         }) {
         "548430" = {
           name = "deep-rock-galactic";
+          env = {
+            "PROTON_ENABLE_WAYLAND" = "1";
+            # 4800H 两个 CCX 各 4 核；屏蔽 SMT 与跨 CCX 调度，避免 UE4 按 16 线程狂开 worker。
+            "WINE_CPU_TOPOLOGY" = "8:0,2,4,6,8,10,12,14";
+            "DISABLE_LSFGVK" = "1";
+          };
           args = [
             "-disablemodding"
+            "-dx12"
+            "-nojoy"
+            "-notexturestreaming"
           ];
+          wrappers = [ drgTaskset ];
         };
         "108600" = {
           name = "project-zomboid";
@@ -68,7 +88,7 @@ in
             "LANG" = "zh_CN.UTF-8";
           };
           args = [
-            # pzopt（GitHub 版）靠 javaagent 注入，装在 pzopt/agent/；两个 -javaagent 都须在 `--` 前才进 JVM。
+            # 两个 -javaagent 都须在 `--` 前才进 JVM。
             "-javaagent:pzopt/agent/pzopt-agent.jar"
             "-javaagent:ZombieBuddy.jar"
             "--"
@@ -137,6 +157,32 @@ in
       ".local/share/Steam/steamapps/common/Counter-Strike Global Offensive/game/csgo/cfg/practicemode.cfg".source = ../../assets/games/cs2/practicemode.cfg;
       ".local/share/Steam/steamapps/common/Counter-Strike Global Offensive/game/csgo/cfg/practicemode_off.cfg".source = ../../assets/games/cs2/practicemode_off.cfg;
       ".local/share/Steam/steamapps/common/Counter-Strike Global Offensive/game/csgo/cfg/jumpthrow.cfg".source = ../../assets/games/cs2/jumpthrow.cfg;
+
+      # Proton 容器只挂载 HOME，隐式层放这里容器内 Vulkan loader 才看得到。
+      ".local/share/vulkan/implicit_layer.d/VkLayer_LSFGVK_frame_generation.json".source =
+        "${pkgs.lsfg-vk}/share/vulkan/implicit_layer.d/VkLayer_LSFGVK_frame_generation.json";
     };
+
+    # 首次生成默认配置，之后由 lsfg-vk-ui 接管调参，Nix 不覆盖。
+    home.activation.lsfgVkConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      conf="$HOME/.config/lsfg-vk/conf.toml"
+      if [ ! -f "$conf" ]; then
+        mkdir -p "$(dirname "$conf")"
+        cat > "$conf" <<'EOF'
+version = 2
+
+[global]
+log_level = "info"
+
+[[profile]]
+name = "DRG"
+active_in = ["548430", "FSD-Win64-Shipping.exe"]
+multiplier = 2
+flow_scale = 0.85
+performance_mode = true
+pacing = "vsync"
+EOF
+      fi
+    '';
   };
 }

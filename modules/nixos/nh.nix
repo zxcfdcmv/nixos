@@ -5,7 +5,7 @@
     flake = "${userSettings.dotfilesDir}";
     clean = {
       enable = true;
-      dates = "weekly";
+      dates = "daily";
       extraArgs = "--keep 3";
     };
   };

@@ -1797,6 +1797,84 @@
       "mods": [
         {
           "spec": {
+            "url": "https://mod.io/g/drg/m/doom-music-pack#6483636"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/azukisan-lootbug#4035170"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/crossbow-bolt-icon#6606361"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/recharge-indicators#6606726"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/m1000-full-auto-default-b#6603283"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/collision-trigger-thin-containment-field#6601235"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/better-lok-indicator#4012965"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/lok1-super-explosive-chemical-rounds#4390290"
+          },
+          "required": false,
+          "enabled": true,
+          "priority": 40
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/double-overclock-for-warthog-auto-210#6577135"
+          },
+          "required": true,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/specific-music-framework#2597332"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/exit-drop-pod-marker-bell#6598784"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
             "url": "https://mod.io/g/drg/m/highlight-pumpjacks-while-building#6589711"
           },
           "required": false,
@@ -2199,7 +2277,7 @@
             "url": "https://mod.io/g/drg/m/all-perks#6435862"
           },
           "required": false,
-          "enabled": true
+          "enabled": false
         },
         {
           "spec": {
@@ -2332,7 +2410,7 @@
             "url": "https://mod.io/g/drg/m/lok-1-smtos-by-stark12#4375643"
           },
           "required": false,
-          "enabled": true,
+          "enabled": false,
           "priority": 100
         },
         {

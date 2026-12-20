@@ -5,7 +5,27 @@
   # 回退 6.18：7.3.8 CachyOS 内核的 modules/nvidia 模块无缓存，会触发本机编译。
   boot.kernelPackages = pkgs.linuxPackages_6_18;
   # boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore;
-  boot.kernelParams = [ "preempt=full" ];
+  boot.kernelParams = [
+    "preempt=full"
+    "mitigations=off"
+    "nowatchdog"
+    "nmi_watchdog=0"
+    "transparent_hugepage=always"
+  ];
+  boot.kernelModules = [ "ntsync" ];
+
+  security.polkit.extraConfig = ''
+    polkit.addRule(function(action, subject) {
+      if (action.id.indexOf("com.feralinteractive.GameMode.") === 0 &&
+          subject.isInGroup("gamemode")) {
+        return polkit.Result.YES;
+      }
+    });
+  '';
+
+  services.udev.extraRules = ''
+    KERNEL=="ntsync", GROUP="video", MODE="0660"
+  '';
 
   services = {
     # ananicy = {

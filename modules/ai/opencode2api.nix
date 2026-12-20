@@ -40,7 +40,7 @@ let
 
   # 免费层按 key 限流，匿名池在部分出口会直接 429；这里用现有 Zen key。
   # 多个 key 就往列表里加 rbw 条目名，脚本会生成 zen_keys 数组。
-  zenKeyNames = [ "oc_foxmail" "oc_outlook"  "oc_google" ];
+  zenKeyNames = [ "oc_foxmail" "oc_outlook"  "oc_google" "oc_163" "oc_cfapi1" "oc_cfapi2" "oc_cfapi3" "oc_cfapi4" "oc_cfapi5" "oc_cfapi6"];
 
   # 配置里有密钥，只能运行时生成；systemd 的 RuntimeDirectory 随服务销毁。
   # 本机到 opencode.ai 的 IPv6 路由不可达，双栈解析拿到 AAAA 时连接直接
@@ -55,12 +55,14 @@ let
   gatewayConfig = pkgs.writeShellScript "opencode2api-config" ''
     set -eu
     out="$1"
+    warp=false
+    [ -e /sys/class/net/CloudflareWARP ] && warp=true
     keys="$(
       for name in ${lib.escapeShellArgs zenKeyNames}; do
         ${lib.getExe pkgs.rbw} get "$name"
       done | ${lib.getExe pkgs.jq} -R . | ${lib.getExe pkgs.jq} -s .
     )"
-    ${lib.getExe pkgs.jq} -n --argjson keys "$keys" '{
+    ${lib.getExe pkgs.jq} -n --argjson keys "$keys" --argjson warp "$warp" '{
       listen: "127.0.0.1:8080",
       server_keys: ["local-key"],
       zen_keys: $keys,
@@ -69,8 +71,8 @@ let
       prefer: "zen",
       proxies: ["direct4"],
       warp: {
-        enabled: true,
-        pool_size: 4,
+        enabled: ($warp | not),
+        pool_size: 8,
         stack: "ipv6",
         proxy_fallback: false
       },

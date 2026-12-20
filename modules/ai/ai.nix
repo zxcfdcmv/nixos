@@ -11,11 +11,10 @@ let
     max_tokens = model.context;
   }) cf.models;
 
-  # rpi 自带的 rpi-websearch 只查 DuckDuckGo 摘要和 GitHub API，两个地址在本机都不通。
-  # mwmbl 是免密钥的开源搜索，直连可用；--deep 走 opencode 本地 service（exa 后端，质量更好）。
+  # exa MCP 免密钥、直连稳定；mwmbl 解析不稳，仅作兜底。
   wsearch = pkgs.writeShellApplication {
     name = "wsearch";
-    runtimeInputs = with pkgs; [ curl jq coreutils opencode ];
+    runtimeInputs = with pkgs; [ curl jq coreutils gawk ];
     text = ''
       deep=0
       if [[ ''${1:-} == "--deep" ]]; then
@@ -27,46 +26,43 @@ let
         exit 2
       fi
       query="$*"
-      encoded=$(jq -rn --arg s "$query" '$s|@uri')
 
-      if [[ $deep -eq 0 ]]; then
-        body=$(curl -fsS -m 20 "https://api.mwmbl.org/api/v1/search/?s=$encoded")
+      exa_search() {
+        local n="$1" chars="$2" body
+        body=$(jq -nc --arg q "$query" --argjson n "$n" '{jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"web_search_exa",arguments:{query:$q,objective:"find relevant pages answering the query",numResults:$n}}}')
+        curl -fsS -m 25 -X POST https://mcp.exa.ai/mcp \
+          -H 'content-type: application/json' \
+          -H 'accept: application/json, text/event-stream' -d "$body" |
+          sed -n 's/^data: //p' |
+          jq -r 'select(.result != null) | .result.content[0].text' |
+          awk -v max="$n" -v chars="$chars" -F: '
+            /^Title: /{t=substr($0,8); next}
+            /^URL: /{u=substr($0,6); next}
+            /^Highlights:/{inhl=1; next}
+            /^---$/{ if(t!="") printf "%s\n%s\n%s\n\n", t, u, snip; t="";u="";snip="";inhl=0; c++; if(c>=max) exit; next}
+            inhl { line=$0; gsub(/[[:space:]]+/," ",line); if(length(snip)<chars) snip=snip line }
+            END { if(t!="" && c<max) printf "%s\n%s\n%s\n", t, u, snip }
+          '
+      }
+
+      mwmbl_search() {
+        local encoded body
+        encoded=$(jq -rn --arg s "$query" '$s|@uri')
+        body=$(curl -fsS -m 20 "https://api.mwmbl.org/api/v1/search/?s=$encoded") || return 1
         printf '%s' "$body" | jq -r '
           .[:8][]
           | "\(.title | map(.value) | join(""))\n\(.url)\n\(.extract | map(.value) | join("") | gsub("\\s+"; " "))\n"
         '
-        exit 0
+      }
+
+      if [[ $deep -eq 1 ]]; then
+        if exa_search 15 500; then exit 0; fi
+      else
+        if exa_search 8 240; then exit 0; fi
       fi
-
-      # 复用正在运行的 service；没有就临时起一个隔离实例，查完销毁。
-      state="''${XDG_STATE_HOME:-$HOME/.local/state}/opencode/service.json"
-      tmp=""
-      if ! { [[ -f $state ]] && kill -0 "$(jq -r .pid "$state" 2>/dev/null)" 2>/dev/null; }; then
-        tmp=$(mktemp -d)
-        XDG_STATE_HOME=$tmp setsid opencode serve --service --port 0 >/dev/null 2>&1 &
-        pid=$!
-        state="$tmp/opencode/service.json"
-        # timeout 之类的外部信号不会触发 EXIT，显式转一次，避免留下临时 service。
-        cleanup() {
-          kill "$pid" 2>/dev/null || true
-          rm -rf "$tmp"
-        }
-        trap cleanup EXIT
-        trap 'exit 130' INT TERM
-      fi
-
-      for _ in $(seq 1 20); do
-        [[ -f $state ]] || { sleep 1; continue; }
-        url=$(jq -r .url "$state")
-        pw=$(jq -r .password "$state")
-        # provider 目录是异步拉的，早问会报 provider not found。
-        [[ $(curl -s -m 3 -u "opencode:$pw" "$url/api/websearch/provider" | jq -r '.data | length' 2>/dev/null) -gt 0 ]] && break
-        sleep 1
-      done
-
-      payload=$(jq -nc --arg q "$query" '{query: $q, providerID: "exa"}')
-      curl -fsS -m 60 -u "opencode:$pw" -H 'content-type: application/json' -d "$payload" "$url/api/websearch" |
-        jq -r '.data.results[:8][] | "\(.title)\n\(.url)\n\(.content // "" | gsub("\\s+"; " ") | .[0:300])\n"'
+      echo "exa MCP failed, falling back to mwmbl" >&2
+      mwmbl_search || { echo "all search backends failed" >&2; exit 1; }
+      exit 0
     '';
   };
 
