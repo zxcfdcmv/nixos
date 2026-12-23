@@ -5,7 +5,7 @@ let
 
   # 覆盖类按游戏 revision 编译；升级游戏后改 revision 并更新 hash。
   revision = "bda9fe80f6";
-  hash = "sha256-8EF0qcBPrapEWvQVpa6mLLwwfm3dxn4Ro5DHm/pEDCo=";
+  hash = "sha256-cV9TVHkiirfC7T/9cUZmB3D18bHf33Oxk33eL/Z/Jdo=";
 
   pzopt =
     let

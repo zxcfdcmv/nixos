@@ -28,6 +28,7 @@ in
     ./../../modules/hm/amethyst.nix          # 巫师3 mod 管理器
     # ./../../modules/hm/qutebrowser.nix
     ./../../modules/hm/email.nix
+    ./../../modules/hm/mail-ntfy.nix
     ./../../modules/hm/mint_notag.nix
     ./../../modules/hm/fireaxe.nix
     ./../../modules/hm/mpv.nix

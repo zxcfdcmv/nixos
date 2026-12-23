@@ -3,37 +3,25 @@
 # 所以直接用官方 release 预编译二进制。
 #
 # 实测约定：config.toml 在 ~/.jcode/；key 走 api_key_env + env_file（相对
-# ~/.config/jcode/），不支持 rpi 的 `!命令`。activation 无 tty、PATH 里也没有
-# rbw-agent，预写 key 会拿到空值，所以用 wrapper 在每次启动时从 rbw 刷新。
-# 名字 zen/openrouter 会撞内置 provider，改叫 zen_local/cf_openrouter；
-# type="openrouter" 会破坏默认解析，CF 的 OpenRouter 入口也用 openai-compatible。
+# ~/.config/jcode/），不支持 rpi 的 `!命令`，所以用 wrapper 每次启动时从
+# CLIProxyAPI 状态目录刷新客户端密钥。
 { config, pkgs, lib, userSettings, ... }:
 
 let
-  version = "1.9.0";
+  version = "1.11.7";
 
-  # jcode 不支持 `!command` 取 key，只能用 env_file。但 activation 无 tty/无
-  # rbw 的 bin 在 PATH 时 `rbw get` 会失败（rbw 内部要 spawn rbw-agent），
-  # 写空 key。改成每次启动 jcode 前刷新：此时用户在场、rbw agent 已解锁。
-  # 取不到就保留旧文件，不写空值。
+  # jcode 不支持 `!command` 取 key，只能用 env_file。每次启动时读取
+  # CLIProxyAPI 的 client-key；取不到就保留旧文件，不写空值。
   jcodeEnvRefresh = pkgs.writeShellScript "jcode-refresh-env" ''
     set -u
     env_dir="''${XDG_CONFIG_HOME:-$HOME/.config}/jcode"
     env_file="$env_dir/providers.env"
-    get_k() { rbw get "$1" 2>/dev/null | tr -d '\n\r' || true; }
-    fnos=$(get_k fnos-gateway)
-    sub=$(get_k sub2api)
-    cf=$(get_k cloudflare-aig)
-    [ -n "$fnos$sub$cf" ] || exit 0
+    state_dir="''${XDG_STATE_HOME:-$HOME/.local/state}/cliproxyapi"
+    client_key="$(cat "$state_dir/secrets/client-key" 2>/dev/null || true)"
+    [ -n "$client_key" ] || exit 0
     mkdir -p "$env_dir"
     tmp=$(mktemp)
-    {
-      printf 'JCODE_ZEN_LOCAL_KEY=local-key\n'
-      printf 'JCODE_ZEN_FNOS_KEY=%s\n' "$fnos"
-      printf 'JCODE_SUB2API_KEY=%s\n' "$sub"
-      printf 'JCODE_CF_GATEWAY_KEY=%s\n' "$cf"
-      printf 'JCODE_CF_OPENROUTER_KEY=%s\n' "$cf"
-    } > "$tmp"
+    printf 'JCODE_CLIPROXYAPI_KEY=%s\n' "$client_key" > "$tmp"
     chmod 600 "$tmp"
     mv "$tmp" "$env_file"
   '';
@@ -44,7 +32,7 @@ let
 
     src = pkgs.fetchurl {
       url = "${userSettings.githubProxy}/https://github.com/1jehuang/jcode/releases/download/v${version}/jcode-linux-x86_64.tar.gz";
-      hash = "sha256-KMjv/NP8KEfizP3XJ2twvt5obRrTdn+zk0w0tyjQD5s=";
+      hash = "sha256-uBiN639lsSl1cL//IT6OiRU4iV7PdxkBjomBATLHNy8=";
     };
 
     sourceRoot = ".";
@@ -62,7 +50,7 @@ let
 
     postFixup = ''
       makeWrapper $out/bin/.jcode-unwrapped $out/bin/jcode \
-        --prefix PATH : ${lib.makeBinPath [ pkgs.rbw pkgs.coreutils ]} \
+        --prefix PATH : ${lib.makeBinPath [ pkgs.coreutils ]} \
         --run ${jcodeEnvRefresh}
     '';
 
@@ -78,11 +66,18 @@ let
 
   cf = import ./cf-models.nix { inherit lib; };
   sub2apiModels = import ./sub2api-models.nix;
-  gatewayBase = "https://gateway.ai.cloudflare.com/v1/${userSettings.account_id}/${userSettings.gateway}";
+  oauthModels = import ./oauth-models.nix;
+  prefixes = import ./cliproxy-prefixes.nix;
+
+  # 模型 ID 带供应商前缀，避免不同上游同名模型在 provider 下互相覆盖。
+  labelModels = label: models: map (model: model // {
+    id = "${label}/${model.id}";
+    name = "${label} · ${model.name or model.id}";
+  }) models;
 
   # 网关 /v1/models 把这个 free 模型的上限报成 200k，active 时动态 catalog
-  # 会覆盖下面的静态 context，所以 zen_local/zen_fnos 关掉 model_catalog，改用
-  # 这份静态清单。非 active 的 provider 本来也只展示静态 models + default_model。
+  # 会覆盖下面的静态 context，所以 cliproxyapi 关掉 model_catalog，改用
+  # 这份静态清单。
   zenModels = [
     { id = "big-pickle"; context = 200000; input = [ "text" ]; }
     { id = "deepseek-v4.1-flash-free"; context = 200000; input = [ "text" "image" ]; }
@@ -103,28 +98,36 @@ let
     context_window = ${toString m.context}
     input = [ ${lib.concatMapStringsSep ", " (i: ''"${i}"'') (builtins.filter (i: i == "text" || i == "image") m.input)} ]'';
 
-  cfToml = lib.concatMapStringsSep "\n" (m:
-    mkModelBlock "cf_gateway" {
-      inherit (m) id context;
-      input = if m.vision then [ "text" "image" ] else [ "text" ];
-    }) cf.models;
+  cfModels = map (m: {
+    inherit (m) id context;
+    input = if m.vision then [ "text" "image" ] else [ "text" ];
+  }) (labelModels prefixes.cf cf.models);
 
-  sub2apiToml = lib.concatMapStringsSep "\n" (mkModelBlock "sub2api") sub2apiModels;
+  sub2apiModelsForClient = map (m: { inherit (m) id context input; }) (labelModels prefixes.sub2api sub2apiModels);
 
-  zenToml = provider: lib.concatMapStringsSep "\n" (mkModelBlock provider) zenModels;
+  openrouterModels = [
+    { id = "${prefixes.openrouter}/free"; context = 131072; input = [ "text" ]; }
+  ];
 
+  zenClientModels = labelModels prefixes.zen zenModels;
+  fnosClientModels = labelModels prefixes.fnos zenModels;
+  oauthClientModels = labelModels prefixes.oauth oauthModels;
+
+  cliproxyModels = cfModels ++ sub2apiModelsForClient ++ openrouterModels ++ zenClientModels ++ fnosClientModels ++ oauthClientModels;
+
+  cliproxyToml = lib.concatMapStringsSep "\n" (mkModelBlock "cliproxyapi") cliproxyModels;
 
   providerConfig = ''
     [provider]
-    default_provider = "zen_local"
-    default_model = "deepseek-v4.1-flash-free"
+    default_provider = "cliproxyapi"
+    default_model = "${prefixes.zen}/deepseek-v4.1-flash-free"
 
     # 默认 countdown 会自动跨 provider 重发，遇 free 限额 429（网关拖 50s+）时
     # 还会转到同样用尽的 free 路由，必须手动切。
     cross_provider_failover = "manual"
 
     # TUI /model 的 provider allowlist（issue #460）；CLI `model list` 不过滤。
-    model_picker_providers = [ "zen_local", "zen_fnos", "sub2api", "cf_gateway", "cf_openrouter" ]
+    model_picker_providers = [ "cliproxyapi" ]
 
     [display]
     show_thinking = false
@@ -135,65 +138,17 @@ let
     fallback_engines = []
     bing_market = "zh-CN"
 
-    [providers.zen_fnos]
+    [providers.cliproxyapi]
     type = "openai-compatible"
-    base_url = "http://10.144.0.1:10086/v1"
+    base_url = "http://127.0.0.1:8317/v1"
     auth = "bearer"
-    api_key_env = "JCODE_ZEN_FNOS_KEY"
+    api_key_env = "JCODE_CLIPROXYAPI_KEY"
     env_file = "providers.env"
     requires_api_key = true
     model_catalog = false
-    default_model = "big-pickle"
+    default_model = "${prefixes.zen}/deepseek-v4.1-flash-free"
 
-    ${zenToml "zen_fnos"}
-
-    [providers.zen_local]
-    type = "openai-compatible"
-    base_url = "http://127.0.0.1:8080/v1"
-    auth = "bearer"
-    api_key_env = "JCODE_ZEN_LOCAL_KEY"
-    env_file = "providers.env"
-    requires_api_key = true
-    model_catalog = false
-    default_model = "deepseek-v4.1-flash-free"
-
-    ${zenToml "zen_local"}
-
-    [providers.sub2api]
-    type = "openai-compatible"
-    base_url = "https://sub2api.tail09f287.ts.net/v1"
-    auth = "bearer"
-    api_key_env = "JCODE_SUB2API_KEY"
-    env_file = "providers.env"
-    requires_api_key = true
-    default_model = "deepseek-v4.1-flash"
-
-    ${sub2apiToml}
-
-    [providers.cf_gateway]
-    type = "openai-compatible"
-    base_url = "${gatewayBase}/compat"
-    auth = "bearer"
-    api_key_env = "JCODE_CF_GATEWAY_KEY"
-    env_file = "providers.env"
-    requires_api_key = true
-    default_model = "dynamic/free"
-
-    ${cfToml}
-
-    [providers.cf_openrouter]
-    type = "openai-compatible"
-    base_url = "${gatewayBase}/openrouter"
-    auth = "bearer"
-    api_key_env = "JCODE_CF_OPENROUTER_KEY"
-    env_file = "providers.env"
-    requires_api_key = true
-    default_model = "openrouter/free"
-
-    [[providers.cf_openrouter.models]]
-    id = "openrouter/free"
-    context_window = 131072
-    input = [ "text" ]
+    ${cliproxyToml}
   '';
 
   jcodeConfig = pkgs.writeText "jcode-config.toml" providerConfig;
@@ -228,12 +183,27 @@ in
 
     # model_catalog=false 只停刷新，context_window 仍优先读已落盘的 /models
     # 缓存（旧值 200K 会盖掉静态 context_window），必须清掉。
-    rm -f "$config_dir/cache/zen_local_models.json" "$config_dir/cache/zen_fnos_models.json"
+    rm -f "$config_dir/cache/zen_local_models.json" "$config_dir/cache/zen_fnos_models.json" "$config_dir/cache/cliproxyapi_models.json"
+    case "$cur_provider" in
+      zen_local) cur_provider="cliproxyapi"; cur_model="zen/$cur_model" ;;
+      zen_fnos) cur_provider="cliproxyapi"; cur_model="fnos/$cur_model" ;;
+      sub2api) cur_provider="cliproxyapi"; cur_model="sub2api/$cur_model" ;;
+      cf_gateway) cur_provider="cliproxyapi"; cur_model="cf/$cur_model" ;;
+      cf_openrouter) cur_provider="cliproxyapi"; cur_model="cf-openrouter/free" ;;
+      worker) cur_provider="cliproxyapi"; cur_model="${prefixes.oauth}/''${cur_model#worker/}" ;;
+      oauth) cur_provider="cliproxyapi"; cur_model="${prefixes.oauth}/''${cur_model#oauth/}" ;;
+      cliproxyapi)
+        case "$cur_model" in
+          ""|*/*) ;;
+          *) cur_model="zen/$cur_model" ;;
+        esac
+        ;;
+    esac
     if [ -n "$cur_provider" ]; then
-      sed -i "0,/^default_provider = .*/s/^default_provider = .*/default_provider = \"$cur_provider\"/" "$config"
+      sed -i "0,/^default_provider = .*/s|^default_provider = .*|default_provider = \"$cur_provider\"|" "$config"
     fi
     if [ -n "$cur_model" ]; then
-      sed -i "0,/^default_model = .*/s/^default_model = .*/default_model = \"$cur_model\"/" "$config"
+      sed -i "0,/^default_model = .*/s|^default_model = .*|default_model = \"$cur_model\"|" "$config"
     fi
     chmod 644 "$config"
   '';

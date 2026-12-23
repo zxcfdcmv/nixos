@@ -72,6 +72,13 @@
       url = "git+https://gh.wha1e.dpdns.org/https://github.com/vercel-labs/agent-browser?shallow=1";
       flake = false;
     };
+    himalaya-tui = {
+      url = "git+https://gh.wha1e.dpdns.org/https://github.com/pimalaya/himalaya-tui?shallow=1";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.fenix.url = "git+https://gh.wha1e.dpdns.org/https://github.com/nix-community/fenix?ref=monthly&shallow=1";
+      inputs.fenix.inputs.nixpkgs.follows = "nixpkgs";
+      inputs.pimalaya.url = "git+https://gh.wha1e.dpdns.org/https://github.com/pimalaya/nix?shallow=1";
+    };
   };
 
   outputs = inputs@{ self, nixpkgs, home-manager, ... }:

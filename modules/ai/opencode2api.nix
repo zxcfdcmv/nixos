@@ -73,7 +73,7 @@ let
       warp: {
         enabled: ($warp | not),
         pool_size: 8,
-        stack: "ipv6",
+        stack: "ipv4",
         proxy_fallback: false
       },
       models: { free_only: true },

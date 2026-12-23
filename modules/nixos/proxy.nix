@@ -10,7 +10,7 @@ let
     [ -n "$uid" ] || exit 0
     ${lib.getExe' pkgs.util-linux "runuser"} -u ${userSettings.username} -- \
       env XDG_RUNTIME_DIR="/run/user/$uid" DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus" \
-      ${lib.getExe' pkgs.systemd "systemctl"} --user restart opencode2api || true
+      ${lib.getExe' pkgs.systemd "systemctl"} --user restart --no-block opencode2api || true
   '';
 
   warpSetup = pkgs.writeShellScript "warp-proxy-setup" ''
@@ -23,6 +23,10 @@ let
     if ${warpCli} registration show 2>&1 | grep -qi "not registered"; then
       ${warpCli} registration new || true
     fi
+
+    # 清掉历史遗留的 endpoint override；之前它被钉死在一个 IPv6 地址，而本机
+    # 没有 IPv6 默认路由，导致整条隧道 NetworkUnreachable。
+    ${warpCli} tunnel endpoint reset || true
 
     ${warpCli} mode warp+doh || true
     ${warpCli} connect          || true

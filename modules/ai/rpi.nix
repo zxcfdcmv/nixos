@@ -5,8 +5,7 @@
 # 任何插件（包括 rpi install 装的）都加载不了。
 # GitHub release 直连超时，下载必须走代理。
 #
-# 本地 OpenCode Zen 已聚合进 cliproxyapi 网关，见 modules/ai/cliproxyapi.nix；
-# 这里只声明 rpi 侧的模型入口。
+# 这里只声明 rpi 侧的 CLIProxyAPI 模型入口。
 { config, pkgs, lib, userSettings, ... }:
 
 let
@@ -142,6 +141,15 @@ let
   cf = import ./cf-models.nix { inherit lib; };
   sub2apiModels = import ./sub2api-models.nix;
   zenModels = import ./zen-models.nix;
+  oauthModels = import ./oauth-models.nix;
+  prefixes = import ./cliproxy-prefixes.nix;
+
+  # 模型 ID 带供应商前缀，避免不同上游同名模型在 provider 下互相覆盖。
+  labelModels = label: models: map (model: model // {
+    id = "${label}/${model.id}";
+    name = "${label} · ${model.name}";
+  }) models;
+
   mkZenModel = model: {
     inherit (model) id name input;
     contextWindow = model.context;
@@ -151,7 +159,6 @@ let
     reasoning = true;
     supportedThinkingLevels = model.thinkingLevels;
   };
-  gatewayBase = "https://gateway.ai.cloudflare.com/v1/${userSettings.account_id}/${userSettings.gateway}";
 
   # 这些中转/网关后面的模型按 max_tokens 收输出上限，不认 max_completion_tokens。
   compat = { maxTokensField = "max_tokens"; };
@@ -159,87 +166,49 @@ let
   # rpi 只认 text / image；audio、video、pdf 声明了也没用。
   rpiInput = input: builtins.filter (x: x == "text" || x == "image") input;
 
+  sub2apiList = map (model: {
+    inherit (model) id name;
+    contextWindow = model.context;
+    maxTokens = model.output;
+    input = rpiInput model.input;
+    inherit compat;
+  }) (labelModels prefixes.sub2api sub2apiModels);
+
+  cfList = map (model: {
+    inherit (model) id name;
+    contextWindow = model.context;
+    maxTokens = 32768;
+    input = if model.vision then [ "text" "image" ] else [ "text" ];
+    inherit compat;
+  }) (labelModels prefixes.cf cf.models);
+
+  openrouterList = [
+    {
+      id = "${prefixes.openrouter}/free";
+      name = "${prefixes.openrouter} · OpenRouter Free Router";
+      contextWindow = 131072;
+      maxTokens = 32768;
+      input = [ "text" ];
+      inherit compat;
+    }
+  ];
+
+  zenList = map mkZenModel (labelModels prefixes.zen zenModels);
+  fnosList = map mkZenModel (labelModels prefixes.fnos zenModels);
+  oauthList = map mkZenModel (labelModels prefixes.oauth oauthModels);
+  cliproxyModels = sub2apiList ++ cfList ++ openrouterList ++ zenList ++ fnosList ++ oauthList;
+
   models = {
-    # sub2api 必须排在第一位：v1 的 defaultProvider 只认已配置的 models.json key，
-    # 没传 --model 时按 providers 声明顺序取第一个可用模型。
-    sub2api = {
-      name = "sub2api";
-      api = "openai-completions";
-      baseUrl = "https://sub2api.tail09f287.ts.net/v1";
-      apiKey = "!${lib.getExe pkgs.rbw} get sub2api";
-      models = map (model: {
-        inherit (model) id name;
-        contextWindow = model.context;
-        maxTokens = model.output;
-        input = rpiInput model.input;
-        inherit compat;
-      }) sub2apiModels;
-    };
-
-    cf_gateway = {
-      name = "Cloudflare AI Gateway";
-      api = "openai-completions";
-      baseUrl = "${gatewayBase}/compat";
-      apiKey = "!${lib.getExe pkgs.rbw} get cloudflare-aig";
-      models = map (model: {
-        inherit (model) id name;
-        contextWindow = model.context;
-        maxTokens = 32768;
-        input = if model.vision then [ "text" "image" ] else [ "text" ];
-        inherit compat;
-      }) cf.models;
-    };
-
-    openrouter = {
-      name = "OpenRouter (Cloudflare AI Gateway)";
-      api = "openai-completions";
-      baseUrl = "${gatewayBase}/openrouter";
-      apiKey = "!${lib.getExe pkgs.rbw} get cloudflare-aig";
-      models = [
-        {
-          id = "openrouter/free";
-          name = "OpenRouter Free Router";
-          contextWindow = 131072;
-          maxTokens = 32768;
-          input = [ "text" ];
-          compat = compat;
-        }
-      ];
-    };
-
-    # 飞牛上的 opencode2api 网关。免费模型清单以网关 /v1/models 为准，
-    # 这里的元数据只影响 rpi 的上下文/输出预算，实际可用性由网关决定。
-    # apiKey 从 rbw 的 fnos-gateway 条目读，值和网关 config.json 的
-    # server_keys 一致。
-    zen_fnos = {
-      name = "OpenCode Zen (fnOS)";
-      api = "openai-completions";
-      baseUrl = "http://10.144.0.1:10086/v1";
-      apiKey = "!${lib.getExe pkgs.rbw} get fnos-gateway";
-      models = map mkZenModel zenModels;
-    };
-    # 本机 cliproxyapi 聚合了 OpenCode Zen 免费层等上游。
-    # 模型清单与 zen_fnos 保持一致：都以网关实际暴露的可路由
-    # 免费模型为准，官方目录里标零成本但上游已不路由的不列。元数据只影响
-    # rpi 的上下文/输出预算，实际可用性由网关决定。
-    zen = {
-      name = "CLIProxyAPI (local)";
+    cliproxyapi = {
+      name = "CLIProxyAPI";
       api = "openai-completions";
       baseUrl = "http://127.0.0.1:8317/v1";
       apiKey = "!${lib.getExe' pkgs.coreutils "cat"} ${config.xdg.stateHome}/cliproxyapi/secrets/client-key";
-      models = map mkZenModel zenModels;
+      models = cliproxyModels;
     };
   };
 
-  # Nix 的 attrset 会按键名排序，但 rpi 依赖 providers 的声明顺序挑默认模型，
-  # 所以这里按列表手工拼 JSON，保证 sub2api 在第一。
-  providerOrder = [
-    "sub2api"
-    "cf_gateway"
-    "openrouter"
-    "zen"
-    "zen_fnos"
-  ];
+  providerOrder = [ "cliproxyapi" ];
   modelsJson =
     "{\"providers\":{"
     + lib.concatMapStringsSep "," (name: "\"${name}\":" + builtins.toJSON models.${name}) providerOrder
@@ -267,14 +236,31 @@ in
     settings="$HOME/.rpi/agent/settings.json"
     session_dir="$HOME/.local/state/rpi/sessions"
     if [ ! -f "$settings" ]; then
-      printf '{\n  "hideThinkingBlock": true,\n  "sessionDir": "%s",\n  "defaultProvider": "zen",\n  "defaultModel": "deepseek-v4.1-flash-free"\n}\n' "$session_dir" > "$settings"
+      printf '{\n  "hideThinkingBlock": true,\n  "sessionDir": "%s",\n  "defaultProvider": "cliproxyapi",\n  "defaultModel": "${prefixes.zen}/deepseek-v4.1-flash-free"\n}\n' "$session_dir" > "$settings"
     else
       tmp="$(mktemp)"
-      if ${lib.getExe pkgs.jq} --arg dir "$session_dir" --arg provider "zen" --arg model "deepseek-v4.1-flash-free" '
+      if ${lib.getExe pkgs.jq} --arg dir "$session_dir" --arg provider "cliproxyapi" --arg model "${prefixes.zen}/deepseek-v4.1-flash-free" '
         (if has("hideThinkingBlock") then . else .hideThinkingBlock = true end)
         | (if has("sessionDir") then . else .sessionDir = $dir end)
-        | (if has("defaultProvider") then . else .defaultProvider = $provider end)
         | (if has("defaultModel") then . else .defaultModel = $model end)
+        | (.defaultProvider as $p | .defaultModel as $m
+           | if $p == null then .
+             elif (["sub2api", "cf_gateway", "openrouter", "zen", "zen_fnos", "worker", "oauth"] | index($p)) != null then
+               .defaultProvider = $provider
+               | .defaultModel = (
+                   if $p == "sub2api" then "sub2api/" + $m
+                   elif $p == "cf_gateway" then "cf/" + $m
+                   elif $p == "openrouter" then "cf-openrouter/free"
+                   elif $p == "zen" then "zen/" + $m
+                   elif $p == "zen_fnos" then "fnos/" + $m
+                   elif $p == "oauth" then "oauth/" + ($m | sub("^oauth/"; ""))
+                   elif $p == "worker" then "oauth/" + ($m | sub("^worker/"; ""))
+                   else "oauth/" + $m
+                   end)
+             elif ($p == "cliproxyapi") and (($m | contains("/")) | not) then
+               .defaultModel = "zen/" + $m
+             else .
+             end)
       ' "$settings" > "$tmp" 2>/dev/null; then
         cat "$tmp" > "$settings"
       fi

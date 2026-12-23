@@ -13,16 +13,15 @@ global {
   tcp_check_http_method: HEAD
   udp_check_dns: 'dns.google:53,8.8.8.8,2001:4860:4860::8888'
 
-  disable_waiting_network: false
+  disable_waiting_network: true
 }
 
 subscription {
   # 'https://d.zrfme.com/vless-base64'
-  sub1: 'https-file://d.zrfme.com/vless-base64'
-  # 'https://cdn.jsdelivr.net/gh/chengaopan/AutoMergePublicNodes@master/list.txt'
   # 'https://gh-proxy.org/https://raw.githubusercontent.com/free-nodes/v2rayfree/main/sub'
+  # 'https://cdn.jsdelivr.net/gh/chengaopan/AutoMergePublicNodes@master/list.txt'
   # 'https://gh-proxy.org/raw.githubusercontent.com/free18/v2ray/refs/heads/main/v.txt'
-  # 'https://gh-proxy.org/raw.githubusercontent.com/snakem982/proxypool/main/source/v2ray-2.txt'
+  sub1: 'https://gh-proxy.org/raw.githubusercontent.com/snakem982/proxypool/main/source/v2ray-2.txt'
 }
 
 dns {
@@ -41,6 +40,8 @@ dns {
 
 group {
   proxy {
+    filter: name(regex: 'CAN')
+    filter: name(regex: 'DEU.7')
     policy: min_moving_avg
   }
 }

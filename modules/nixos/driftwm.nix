@@ -74,8 +74,9 @@ in {
         icons = true;
         max-icon-size = 48;
     
-        on-button-left = "dismiss";
-        on-button-right = "dismiss-all";
+        on-button-left = "invoke-action";
+        on-button-middle = "dismiss";
+        on-button-right = "exec ${config.home.profileDirectory}/bin/mail-ntfy history";
       };
     };
 

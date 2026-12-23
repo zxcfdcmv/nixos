@@ -19,4 +19,3 @@ jobs:
         run: |
           sed -i 's#gh\.wha1e\.dpdns\.org/https://github\.com/#github.com/#g' flake.nix flake.lock
       - run: nix flake check --no-build
-      - run: bash scripts/check-mirrors.sh

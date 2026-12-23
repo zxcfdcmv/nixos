@@ -1797,6 +1797,34 @@
       "mods": [
         {
           "spec": {
+            "url": "https://mod.io/g/drg/m/quick-return#6534116"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/instant-defrosting-and-infection-cleansing#5097191"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/colette-shooting-heat-reduction#4706558"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
+            "url": "https://mod.io/g/drg/m/cooldown-buff-timers-hud-hud#6607656"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "spec": {
             "url": "https://mod.io/g/drg/m/doom-music-pack#6483636"
           },
           "required": false,
@@ -1828,7 +1856,8 @@
             "url": "https://mod.io/g/drg/m/m1000-full-auto-default-b#6603283"
           },
           "required": false,
-          "enabled": true
+          "enabled": true,
+          "priority": 10
         },
         {
           "spec": {

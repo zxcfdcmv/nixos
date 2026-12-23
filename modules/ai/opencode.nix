@@ -1,16 +1,21 @@
 # OpenCode 提供商配置。
 #
-# 模型列表与 modules/ai/ai.nix 里 Zed 的 language_models 保持一致：
-# 都走 Cloudflare AI Gateway，分别是 OpenAI 兼容入口和 OpenRouter 入口。
-# 密钥从 rbw 读取后在启动时注入。
-{ config, pkgs, lib, userSettings, ... }:
+# 所有上游统一走本机 CLIProxyAPI；客户端密钥在启动时从 CLIProxyAPI 状态目录读取。
+{ config, pkgs, lib, ... }:
 
 let
   # 模型 / 动态路由的单一事实来源，和 ai.nix、rpi.nix 共用。
   cf = import ./cf-models.nix { inherit lib; };
   sub2apiModels = import ./sub2api-models.nix;
   zenModels = import ./zen-models.nix;
-  gatewayBase = "https://gateway.ai.cloudflare.com/v1/${userSettings.account_id}/${userSettings.gateway}";
+  oauthModels = import ./oauth-models.nix;
+  prefixes = import ./cliproxy-prefixes.nix;
+
+  # 模型 ID 带供应商前缀，避免不同上游同名模型在 provider 下互相覆盖。
+  labelModels = label: models: map (model: model // {
+    id = "${label}/${model.id}";
+    name = "${label} · ${model.name}";
+  }) models;
 
   # Zed 的 max_tokens 是上下文窗口，这里对应 OpenCode 的 limit.context。
   # 输出上限 Zed 没有逐模型配置，统一用 32768 兜底。
@@ -33,13 +38,14 @@ let
   cfModelSet = builtins.listToAttrs (map (model: {
     name = model.id;
     value = (mkModel model) // { modelID = model.id; };
-  }) cfModels);
+  }) (labelModels prefixes.cf cfModels));
 
+  openrouterId = "${prefixes.openrouter}/free";
   openrouterModelSet = {
-    # 选择器是 openrouter/free，发给网关的模型名仍是 openrouter/free。
-    free = (mkModel { name = "OpenRouter Free Router"; context = 131072; }) // {
-      modelID = "openrouter/free";
-    };
+    ${openrouterId} = (mkModel {
+      name = "${prefixes.openrouter} · OpenRouter Free Router";
+      context = 131072;
+    }) // { modelID = openrouterId; };
   };
 
   mkZenModel = model: {
@@ -59,10 +65,18 @@ let
     };
   };
 
-  zenModelSet = builtins.listToAttrs (map (model: {
+  mkZenModelSet = prefix: builtins.listToAttrs (map (model: {
     name = model.id;
     value = mkZenModel model;
-  }) zenModels);
+  }) (labelModels prefix zenModels));
+
+  zenModelSet = mkZenModelSet prefixes.zen;
+  fnosModelSet = mkZenModelSet prefixes.fnos;
+
+  oauthModelSet = builtins.listToAttrs (map (model: {
+    name = model.id;
+    value = mkZenModel model;
+  }) (labelModels prefixes.oauth oauthModels));
 
   # OpenCode 2 的模型声明格式：能力/推理写在 capabilities 里，
   # reasoning.effort 会自动生成对应的 #variant（low/high/max 等）。
@@ -82,6 +96,19 @@ let
       };
     };
 
+  sub2apiModelSet = builtins.listToAttrs (map (model: {
+    name = model.id;
+    value = mkSub2apiModel model;
+  }) (labelModels prefixes.sub2api sub2apiModels));
+
+  cliproxyModelSet =
+    cfModelSet
+    // openrouterModelSet
+    // sub2apiModelSet
+    // zenModelSet
+    // fnosModelSet
+    // oauthModelSet;
+
   # OpenCode 2 的模型请求由后台 service 执行，CLI 里 export 的变量到不了
   # service。这里在密钥或 home-manager 配置层变化时同步进 service 并重启。
   opencodeEnv = pkgs.writeShellScript "opencode-env" ''
@@ -89,24 +116,9 @@ let
     # home-manager 生成的声明式配置层，保证模型列表总能被加载。
     export OPENCODE_CONFIG="${config.xdg.configHome}/opencode/home-manager.json"
 
-    gatewayKey="$(${lib.getExe pkgs.rbw} get cloudflare-aig 2>/dev/null || true)"
-    if [ -n "$gatewayKey" ]; then
-      export CF_GATEWAY_API_KEY="$gatewayKey"
-      export OPENROUTER_API_KEY="$gatewayKey"
-    fi
-
-    sub2apiKey="$(${lib.getExe pkgs.rbw} get sub2api 2>/dev/null || true)"
-    if [ -n "$sub2apiKey" ]; then
-      export SUB2API_API_KEY="$sub2apiKey"
-    fi
-
-    cliproxyKey="$(${lib.getExe' pkgs.coreutils "cat"} ${config.xdg.stateHome}/cliproxyapi/secrets/client-key 2>/dev/null || true)"
-    if [ -n "$cliproxyKey" ]; then
-      export CLIPROXYAPI_API_KEY="$cliproxyKey"
-    fi
-    fnosGatewayKey="$(${lib.getExe pkgs.rbw} get fnos-gateway 2>/dev/null || true)"
-    if [ -n "$fnosGatewayKey" ]; then
-      export FNOS_GATEWAY_API_KEY="$fnosGatewayKey"
+    clientKey="$(cat "''${XDG_STATE_HOME:-$HOME/.local/state}/cliproxyapi/secrets/client-key" 2>/dev/null || true)"
+    if [ -n "$clientKey" ]; then
+      export CLIPROXYAPI_API_KEY="$clientKey"
     fi
 
     restart=0
@@ -121,11 +133,7 @@ let
       fi
     }
 
-    syncServiceEnv CF_GATEWAY_API_KEY "''${CF_GATEWAY_API_KEY:-}"
-    syncServiceEnv OPENROUTER_API_KEY "''${OPENROUTER_API_KEY:-}"
-    syncServiceEnv SUB2API_API_KEY "''${SUB2API_API_KEY:-}"
     syncServiceEnv CLIPROXYAPI_API_KEY "''${CLIPROXYAPI_API_KEY:-}"
-    syncServiceEnv FNOS_GATEWAY_API_KEY "''${FNOS_GATEWAY_API_KEY:-}"
     syncServiceEnv OPENCODE_CONFIG "''${OPENCODE_CONFIG:-}"
 
     # 和 OPENCODE_CONFIG 同理：CLI 层直接读 home-manager 生成的文件，不依赖
@@ -297,58 +305,8 @@ in
         "opencode-snip"
       ];
       providers = {
-        cf_gateway = {
-          name = "Cloudflare AI Gateway";
-          env = [ "CF_GATEWAY_API_KEY" ];
-          package = "@opencode/ai/providers/openai-compatible";
-          # 网关后面的模型大多是 DeepSeek/GLM 一类，统一按 max_tokens 发送。
-          compatibility = {
-            maxTokensField = "max_tokens";
-          };
-          settings = {
-            baseURL = "${gatewayBase}/compat";
-            apiKey = "{env:CF_GATEWAY_API_KEY}";
-          };
-          models = cfModelSet;
-        };
-
-        openrouter = {
-          name = "OpenRouter (Cloudflare AI Gateway)";
-          env = [ "OPENROUTER_API_KEY" ];
-          # 走 OpenRouter 网关时保留原生 OpenRouter 运行时。
-          package = "@opencode/ai/providers/openrouter";
-          compatibility = {
-            maxTokensField = "max_tokens";
-          };
-          settings = {
-            baseURL = "${gatewayBase}/openrouter";
-            apiKey = "{env:OPENROUTER_API_KEY}";
-          };
-          models = openrouterModelSet;
-        };
-
-        # 方案 B：非官方订阅专线（sub2api），独立于 Cloudflare AI Gateway。
-        # API Key 从 rbw 条目 "sub2api" 读取并注入为 SUB2API_API_KEY。
-        sub2api = {
-          name = "sub2api";
-          env = [ "SUB2API_API_KEY" ];
-          package = "@opencode/ai/providers/openai-compatible";
-          # 中转站后面的模型以 DeepSeek/GLM 一类为主，统一按 max_tokens 发送。
-          compatibility = {
-            maxTokensField = "max_tokens";
-          };
-          settings = {
-            baseURL = "https://sub2api.tail09f287.ts.net/v1";
-            apiKey = "{env:SUB2API_API_KEY}";
-          };
-          models = builtins.listToAttrs (map (model: {
-            name = model.id;
-            value = mkSub2apiModel model;
-          }) sub2apiModels);
-        };
-
-        zen = {
-          name = "CLIProxyAPI (local)";
+        cliproxyapi = {
+          name = "CLIProxyAPI";
           env = [ "CLIPROXYAPI_API_KEY" ];
           package = "@opencode/ai/providers/openai-compatible";
           compatibility = {
@@ -358,21 +316,7 @@ in
             baseURL = "http://127.0.0.1:8317/v1";
             apiKey = "{env:CLIPROXYAPI_API_KEY}";
           };
-          models = zenModelSet;
-        };
-
-        zen_fnos = {
-          name = "OpenCode Zen (fnOS)";
-          env = [ "FNOS_GATEWAY_API_KEY" ];
-          package = "@opencode/ai/providers/openai-compatible";
-          compatibility = {
-            maxTokensField = "max_tokens";
-          };
-          settings = {
-            baseURL = "http://10.144.0.1:10086/v1";
-            apiKey = "{env:FNOS_GATEWAY_API_KEY}";
-          };
-          models = zenModelSet;
+          models = cliproxyModelSet;
         };
       };
     };

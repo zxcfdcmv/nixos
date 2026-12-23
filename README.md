@@ -34,7 +34,6 @@
 
 - Nix 二进制缓存：USTC 优先，NJU/BFSU/TUNA/cache.nixos.org/lantian 兜底
 - GitHub：`gh.wha1e.dpdns.org` 主用，`gh-proxy.org` 备用
-- 检查可用性：`bash scripts/check-mirrors.sh`
 
 ## 快速开始
 
