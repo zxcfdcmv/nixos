@@ -6,6 +6,13 @@ result*
 .verify-nixos
 assets/config/dae/persist.d/
 # MINT 的 mod.io OAuth token，不能提交
-assets/games/drg/mint-notag/config.json
+assets/games/drg/mint/config.json
+assets/games/drg/mint/mintfixed-config.json
+assets/games/drg/mint/mod_data.json
+assets/games/drg/mint/mintfixed-compatibility-backups/
 # rpi 会在项目根建 .rpi/.resource-lease，my-switch 的 git add -A 会把它提交
 .rpi/
+# 模组从 mod.io 下载，放仓库外；这里只是防止误提交
+assets/games/drg/**/*.dll
+assets/games/drg/**/*.pak
+assets/games/drg/__pycache__/

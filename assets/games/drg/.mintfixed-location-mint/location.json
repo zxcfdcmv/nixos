@@ -1,0 +1,11 @@
+{
+  "default_paths": [
+    "/home/zxcfdcmv/nixos/assets/games/drg/mint",
+    "/home/zxcfdcmv/.cache/mint",
+    "/home/zxcfdcmv/.local/share/mint"
+  ],
+  "active": null,
+  "pending": null,
+  "last_error": null,
+  "transaction": null
+}

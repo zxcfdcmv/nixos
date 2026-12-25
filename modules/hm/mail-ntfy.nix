@@ -27,9 +27,21 @@ let
     export MAIL_NTFY_PYTHON="${pkgs.python3}/bin/python3"
     exec ${script}/bin/mail-ntfy-raw "$@"
   '';
+
+  makoDetailScript = pkgs.writers.writePython3Bin "mako-detail-raw" {
+    doCheck = false;
+  } (builtins.readFile ../../assets/scripts/mako-detail.py);
+
+  makoDetail = pkgs.writeShellScriptBin "mako-detail" ''
+    export MAKO_DETAIL_MAKOCTL="${pkgs.mako}/bin/makoctl"
+    export MAKO_DETAIL_FOOTCLIENT="${pkgs.foot}/bin/footclient"
+    export MAKO_DETAIL_PYTHON="${pkgs.python3}/bin/python3"
+    export MAKO_DETAIL_HX="${config.home.profileDirectory}/bin/hx"
+    exec ${makoDetailScript}/bin/mako-detail-raw "$@"
+  '';
 in
 {
-  home.packages = [ mailNtfy ];
+  home.packages = [ mailNtfy makoDetail ];
 
   systemd.user.services.mail-ntfy = {
     Unit = {

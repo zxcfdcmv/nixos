@@ -3,9 +3,9 @@
 # 所以直接用官方 release 预编译二进制。
 #
 # 实测约定：config.toml 在 ~/.jcode/；key 走 api_key_env + env_file（相对
-# ~/.config/jcode/），不支持 rpi 的 `!命令`，所以用 wrapper 每次启动时从
+# ~/.config/jcode/），不支持 `!命令` 取 key，所以用 wrapper 每次启动时从
 # CLIProxyAPI 状态目录刷新客户端密钥。
-{ config, pkgs, lib, userSettings, ... }:
+{ pkgs, lib, userSettings, ... }:
 
 let
   version = "1.11.7";
@@ -64,34 +64,21 @@ let
     };
   };
 
-  cf = import ./cf-models.nix { inherit lib; };
-  sub2apiModels = import ./sub2api-models.nix;
-  oauthModels = import ./oauth-models.nix;
-  prefixes = import ./cliproxy-prefixes.nix;
-
-  # 模型 ID 带供应商前缀，避免不同上游同名模型在 provider 下互相覆盖。
-  labelModels = label: models: map (model: model // {
-    id = "${label}/${model.id}";
-    name = "${label} · ${model.name or model.id}";
-  }) models;
+  aiLib = import ../lib.nix { inherit lib; };
+  cf = import ../models/cf.nix { inherit lib; };
+  nimModels = import ../models/nim.nix;
+  sub2apiModels = import ../models/sub2api.nix;
+  oauthModels = import ../models/oauth.nix;
+  prefixes = import ../models/prefixes.nix;
 
   # 网关 /v1/models 把这个 free 模型的上限报成 200k，active 时动态 catalog
-  # 会覆盖下面的静态 context，所以 cliproxyapi 关掉 model_catalog，改用
-  # 这份静态清单。
-  zenModels = [
-    { id = "big-pickle"; context = 200000; input = [ "text" ]; }
-    { id = "deepseek-v4.1-flash-free"; context = 200000; input = [ "text" "image" ]; }
-    { id = "flint-v1.1-free"; context = 262144; input = [ "text" ]; }
-    { id = "hy4-flash-free"; context = 1048576; input = [ "text" "image" ]; }
-    { id = "iceman-free"; context = 262144; input = [ "text" ]; }
-    { id = "mimo-v2.6-flash-free"; context = 200000; input = [ "text" "image" ]; }
-    { id = "muse-ember-1.1-free"; context = 1048576; input = [ "text" "image" ]; }
-    { id = "nemotron-3.5-lightning-free"; context = 262144; input = [ "text" ]; }
-    { id = "nemotron-3.5-super-vl-free"; context = 1048576; input = [ "text" "image" ]; }
-    { id = "subq-savant-1.4-free"; context = 4194304; input = [ "text" "image" ]; }
-  ];
+  # 会覆盖静态 context，所以 cliproxyapi 关掉 model_catalog，改用 models/zen.nix。
+  zenModels = import ../models/zen.nix;
 
-  # rpi 的 maxTokens/effort 在 jcode 无对应字段，只迁移 id/context_window/input。
+  # 模型 ID 带供应商前缀，避免不同上游同名模型在 provider 下互相覆盖。
+  inherit (aiLib) labelModels;
+
+  # jcode 的 maxTokens/effort 无对应字段，只迁移 id/context_window/input。
   mkModelBlock = provider: m: ''
     [[providers.${provider}.models]]
     id = "${m.id}"
@@ -103,6 +90,7 @@ let
     input = if m.vision then [ "text" "image" ] else [ "text" ];
   }) (labelModels prefixes.cf cf.models);
 
+  nimModelsForClient = map (m: { inherit (m) id context input; }) (labelModels prefixes.nim nimModels);
   sub2apiModelsForClient = map (m: { inherit (m) id context input; }) (labelModels prefixes.sub2api sub2apiModels);
 
   openrouterModels = [
@@ -113,7 +101,7 @@ let
   fnosClientModels = labelModels prefixes.fnos zenModels;
   oauthClientModels = labelModels prefixes.oauth oauthModels;
 
-  cliproxyModels = cfModels ++ sub2apiModelsForClient ++ openrouterModels ++ zenClientModels ++ fnosClientModels ++ oauthClientModels;
+  cliproxyModels = cfModels ++ nimModelsForClient ++ sub2apiModelsForClient ++ openrouterModels ++ zenClientModels ++ fnosClientModels ++ oauthClientModels;
 
   cliproxyToml = lib.concatMapStringsSep "\n" (mkModelBlock "cliproxyapi") cliproxyModels;
 
@@ -156,10 +144,10 @@ in
 {
   home.packages = [ jcode ];
 
-  # 全局指令沿用 opencode 那份，避免多处规则漂移。
-  home.file."AGENTS.md".text = config.xdg.configFile."opencode/AGENTS.md".text;
+  # 全局指令，避免多处规则漂移。
+  home.file."AGENTS.md".source = ../AGENTS.md;
 
-  # AGENTS.md 是三方共用的，不能为 jcode 删条目；偏置写进 jcode 独有文件。
+  # AGENTS.md 是共用文件，不能为 jcode 删条目；偏置写进 jcode 独有文件。
   home.file.".jcode/preferred-tools.md".text = ''
     # jcode 工具偏置
     - 搜代码用自带 agentgrep（内嵌 ripgrep，grep/find/outline/trace 四种模式），

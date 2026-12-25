@@ -1,4 +1,4 @@
-# OpenCode Zen 免费层模型清单，opencode.nix 和 rpi.nix 共用。
+# OpenCode Zen 免费层模型清单，opencode.nix 和 jcode.nix 共用。
 #
 # context / output 是网关声明的上下文窗口和最大输出 token 数；input 列出
 # 模型接受的模态。清单与网关 /v1/models 实际暴露的可路由免费模型保持一致。

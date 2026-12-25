@@ -1,7 +1,7 @@
-# sub2api 中转站可用的模型清单，opencode.nix 和 rpi.nix 共用。
+# sub2api 中转站可用的模型清单，opencode.nix 和 jcode.nix 共用。
 #
 # context / output 是站点声明的上下文窗口和最大输出 token 数，
-# input 列出该模型接受的模态（rpi 只认 text / image，其余会过滤）。
+# input 列出该模型接受的模态。
 [
   {
     id = "deepseek-v4.1-flash";

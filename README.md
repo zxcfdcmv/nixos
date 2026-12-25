@@ -12,7 +12,7 @@
 | 合成器/窗口管理 | driftwm (Wayland) / vxwm (x11) |
 | 代理工具 | dae |
 | 邮箱客户端 | rbw + aerc |
-| 编辑 | helix / Zed |
+| 编辑 | helix |
 | 输入法 | fcitx5 (小鹤音形) |
 
 ## 特点

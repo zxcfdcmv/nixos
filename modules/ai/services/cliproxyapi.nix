@@ -3,62 +3,18 @@
 let
   rbw = lib.getExe pkgs.rbw;
   jq = lib.getExe pkgs.jq;
+  yq = lib.getExe pkgs.yq-go;
   stateDir = "${config.xdg.stateHome}/cliproxyapi";
   configPath = "${stateDir}/config.yaml";
-  cf = import ./cf-models.nix { inherit lib; };
-  sub2apiModels = import ./sub2api-models.nix;
-  oauthModels = import ./oauth-models.nix;
-  prefixes = import ./cliproxy-prefixes.nix;
+  cf = import ../models/cf.nix { inherit lib; };
+  nimModels = import ../models/nim.nix;
+  sub2apiModels = import ../models/sub2api.nix;
+  oauthModels = import ../models/oauth.nix;
+  zenModels = import ../models/zen.nix;
+  prefixes = import ../models/prefixes.nix;
   gatewayBase = "https://gateway.ai.cloudflare.com/v1/${userSettings.account_id}/${userSettings.gateway}";
 
-  nimModels = [
-    "bigcode/starcoder2-15b"
-    "fastino/gliner2-pii"
-    "google/gemma-3-12b-it"
-    "google/gemma-3-4b-it"
-    "minimaxai/minimax-m3.1-flash"
-    "moonshotai/kimi-k3.1-pro"
-    "nvidia/ai-synthetic-video-detector"
-    "nvidia/cosmos-reason2-8b"
-    "nvidia/embed-qa-4"
-    "nvidia/ising-calibration-1.5-31b"
-    "nvidia/llama-3.1-nemoguard-8b-topic-control"
-    "nvidia/llama-3.1-nemotron-safety-guard-8b-v3"
-    "nvidia/llama-3.2-nemoretriever-1b-vlm-embed-v1"
-    "nvidia/llama-3.2-nv-embedqa-1b-v1"
-    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
-    "nvidia/nemotron-3-ultra-550b-a55b"
-    "nvidia/nemotron-3.5-bolt-e4b"
-    "nvidia/nemotron-3.5-decision-8b"
-    "nvidia/nemotron-3.5-embed-1b"
-    "nvidia/nemotron-3.5-embed-8b"
-    "nvidia/nemotron-3.5-lightning-30b-a3b"
-    "nvidia/nemotron-3.5-super-vl-120b-a12b"
-    "nvidia/nv-embedqa-mistral-7b-v2"
-    "nvidia/nvclip"
-    "nvidia/riva-translate-4b-instruct-v2"
-    "perplexity-ai/pplx-decider-v1.3"
-    "poolside/laguna-xs-2.1"
-    "qwen/qwen4-35b-a3b"
-    "snowflake/arctic-embed-l"
-    "stepfun-ai/step-5-preview"
-    "thinkingmachines/inkling-2-mini"
-    "thinkingmachines/inkling-2-small"
-    "z-ai/glm-5.3-flash"
-  ];
-
-  oc2Models = [
-    "big-pickle"
-    "deepseek-v4.1-flash-free"
-    "flint-v1.1-free"
-    "hy4-flash-free"
-    "iceman-free"
-    "mimo-v2.6-flash-free"
-    "muse-ember-1.1-free"
-    "nemotron-3.5-lightning-free"
-    "nemotron-3.5-super-vl-free"
-    "subq-savant-1.4-free"
-  ];
+  oc2Models = map (model: model.id) zenModels;
 
   amdModels = [
     "deepseek-v4-flash-0731"
@@ -150,11 +106,15 @@ let
     cf_gateway_keys="$(${jq} -nc --arg k "$cf_gateway_key" 'if $k == "" then [] else [{"api-key": $k}] end')"
     oauth_keys="$(${jq} -nc --arg k "$oauth_key" 'if $k == "" then [] else [{"api-key": $k}] end')"
 
+    old_json=""
     old_server_id=""
     old_mgmt=""
-    if [ -f "$out" ] && ${jq} -e . "$out" >/dev/null 2>&1; then
-      old_server_id="$(${jq} -r '.server["server-id"] // ""' "$out")"
-      old_mgmt="$(${jq} -r '.management["secret-key"] // ""' "$out")"
+    if [ -f "$out" ]; then
+      old_json="$(${yq} -o=json '.' "$out" 2>/dev/null || true)"
+    fi
+    if [ -n "$old_json" ]; then
+      old_server_id="$(printf '%s' "$old_json" | ${jq} -r '.server["server-id"] // ""')"
+      old_mgmt="$(printf '%s' "$old_json" | ${jq} -r '.management["secret-key"] // ""')"
     fi
     case "$old_mgmt" in
       \$2*) mgmt_key="$old_mgmt" ;;
@@ -175,7 +135,7 @@ let
       --argjson sub2api "$sub2api_keys" \
       --argjson cf_gateway "$cf_gateway_keys" \
       --argjson gemini_oauth "$oauth_keys" \
-      --argjson nim_models '${builtins.toJSON nimModels}' \
+      --argjson nim_models '${builtins.toJSON (map (m: m.id) nimModels)}' \
       --argjson oc2_models '${builtins.toJSON oc2Models}' \
       --argjson amd_models '${builtins.toJSON amdModels}' \
       --argjson cf_models '${builtins.toJSON (map (m: m.id) cf.models)}' \
@@ -184,8 +144,17 @@ let
       '
       {
         "config-version": 8,
-        server: { host: "127.0.0.1", port: 8317 },
-        management: { "secret-key": $mgmt },
+        server: {
+          host: "127.0.0.1",
+          port: 8317,
+          "commercial-mode": true,
+          "response-compression": { enabled: false }
+        },
+        management: {
+          "secret-key": $mgmt,
+          "disable-control-panel": true,
+          "disable-auto-update-panel": true
+        },
         access: { "api-keys": [ $client ] },
         oauth: { "auth-dir": $authdir }
       }
@@ -269,7 +238,11 @@ let
       | (if $server_id == "" then . else .server["server-id"] = $server_id end)
       ' > "$tmp"
     chmod 600 "$tmp"
-    if [ -f "$out" ] && [ "$(${jq} -S . "$out" 2>/dev/null || true)" = "$(${jq} -S . "$tmp")" ]; then
+    old_norm=""
+    if [ -n "$old_json" ]; then
+      old_norm="$(printf '%s' "$old_json" | ${jq} -S . 2>/dev/null || true)"
+    fi
+    if [ -n "$old_norm" ] && [ "$old_norm" = "$(${jq} -S . "$tmp")" ]; then
       rm -f "$tmp"
     else
       mv "$tmp" "$out"
@@ -289,6 +262,7 @@ in
       Type = "simple";
       ExecStartPre = "${configGen} ${configPath}";
       ExecStart = "${lib.getExe pkgs.cliproxyapi} -config ${configPath}";
+      Environment = [ "GOMEMLIMIT=64MiB" "GOGC=50" ];
       Restart = "on-failure";
       RestartSec = 10;
     };

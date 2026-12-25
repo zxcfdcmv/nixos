@@ -1,4 +1,4 @@
-# OpenCode Zen 本地网关。rpi 等客户端只连 127.0.0.1:8080，不直接处理
+# OpenCode Zen 本地网关。CLIProxyAPI 等客户端只连 127.0.0.1:8080，不直接处理
 # OpenCode 免费层的客户端签名/TLS 指纹。密钥在服务启动时从 rbw 读入
 # runtime 目录，不进入 Nix store。
 { pkgs, lib, userSettings, ... }:

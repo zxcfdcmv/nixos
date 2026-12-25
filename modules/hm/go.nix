@@ -15,7 +15,7 @@ in
     # --- Go 工具链 ---
     go              # go build / run / test / mod
     gcc             # cgo 需要（`go test -race` 必须有 C 编译器）
-    gopls           # 语言服务器，Zed 直接指向这个二进制
+    gopls           # 语言服务器
     gotools         # goimports / godoc / gorename
     gomodifytags    # 快速改 struct tag（json/yaml）
     gotestsum       # 比原生 go test 好读的输出

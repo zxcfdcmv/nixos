@@ -1000,6 +1000,12 @@ fullscreen = true     # 让 WM 知道这是全屏，挂起所有的画布拖拽�
 opacity = 1.0
 
 [[window_rules]]
+app_id = "mako-detail"
+size = [800, 500]
+pinned_to_screen = true
+position = [0, 0]
+
+[[window_rules]]
 app_id = "herdr-ai"
 size = [1920, 1080]
 

@@ -74,10 +74,14 @@ in {
         icons = true;
         max-icon-size = 48;
     
-        on-button-left = "invoke-action";
+        on-button-left = "exec ${config.home.profileDirectory}/bin/mako-detail \"$id\"";
         on-button-middle = "dismiss";
-        on-button-right = "exec ${config.home.profileDirectory}/bin/mail-ntfy history";
+        on-button-right = "dismiss";
       };
+      extraConfig = ''
+        [app-name=mail-ntfy]
+        on-button-right=exec ${config.home.profileDirectory}/bin/mail-ntfy history
+      '';
     };
 
     xdg.configFile."driftwm/config.toml".source = finalDriftConfig;

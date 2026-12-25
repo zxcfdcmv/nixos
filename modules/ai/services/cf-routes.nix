@@ -1,13 +1,13 @@
 # cf-ai-routes：用 Cloudflare REST API 管理 AI Gateway 动态路由。
 #
 # 仪表板的可视化构建器不支持直接编辑 JSON，所以路由定义放在
-# modules/ai/cf-models.nix 里，由本脚本生成请求体并应用。
+# modules/ai/models/cf.nix 里，由本脚本生成请求体并应用。
 #
 # token：优先 $CLOUDFLARE_API_TOKEN，否则从 rbw 的 cloudflare-aig 读取
 # （该条目同时具备 AI Gateway 调用和 AI Gateway Write 权限）。
 { config, pkgs, lib, userSettings, ... }:
 let
-  cf = import ./cf-models.nix { inherit lib; };
+  cf = import ../models/cf.nix { inherit lib; };
   routesFile = pkgs.writeText "cf-ai-gateway-routes.json" (builtins.toJSON cf.routeDefinitions);
   defaultRoutes = lib.concatStringsSep " " (builtins.attrNames cf.routeDefinitions);
 
@@ -37,7 +37,7 @@ let
         list            列出远端路由
         show <路由>     查看远端某条路由的 JSON
         diff [路由...]  比较本地定义与远端，打印漂移
-        apply [路由...] 创建或更新路由（存在则 PATCH，PATCH 不可用时删除重建）
+        apply [路由...] 创建或更新路由（存在则创建新版本并部署）
         test [路由...]  发一条最小请求，打印 cf-aig-step / cf-aig-model
         env             打印账号、网关和本地路由文件位置
 
@@ -114,20 +114,30 @@ let
         check_response "$response" "创建路由"
       }
 
-      patch_route() {
+      create_version() {
         local id="$1"
         local body="$2"
         local response
-        response="$(curl -sS -X PATCH "$API/$id" "''${AUTH[@]}" \
-          -H "Content-Type: application/json" --data "$body")" \
-          || return 1
-        check_response "$response" "更新路由"
+        response="$(curl -sS -X POST "$API/$id/versions" "''${AUTH[@]}" \
+          -H "Content-Type: application/json" --data "$body")" || return 1
+        check_response "$response" "创建路由版本" || return 1
+        printf '%s' "$response" | jq -r '.result.version_id'
+      }
+
+      deploy_version() {
+        local id="$1"
+        local version_id="$2"
+        local response
+        response="$(curl -sS -X POST "$API/$id/deployments" "''${AUTH[@]}" \
+          -H "Content-Type: application/json" --data "{\"version_id\":\"$version_id\"}")" || return 1
+        check_response "$response" "部署路由版本"
       }
 
       apply_route() {
         local name="$1"
         local body
         local id
+        local version_id
         body="$(jq -c --arg n "$name" \
           '.[$n] | {name: .name, elements: .elements}' "$ROUTES_JSON")"
         [ "$body" != "null" ] || die "未知路由: $name（可选: ''${DEFAULT_ROUTES[*]}）"
@@ -136,14 +146,13 @@ let
         if [ -z "$id" ]; then
           post_route "$body"
           echo "已创建 dynamic/$name"
-        elif patch_route "$id" "$body"; then
-          echo "已更新 dynamic/$name"
         else
-          echo "PATCH 不可用，改为删除后重建 dynamic/$name" >&2
-          curl -sS -X DELETE "$API/$id" "''${AUTH[@]}" >/dev/null \
-            || die "删除旧路由失败"
-          post_route "$body"
-          echo "已重建 dynamic/$name"
+          body="$(printf '%s' "$body" | jq -c '{elements: .elements}')"
+          version_id="$(create_version "$id" "$body")" \
+            || die "创建 dynamic/$name 新版本失败"
+          deploy_version "$id" "$version_id" \
+            || die "部署 dynamic/$name 新版本失败"
+          echo "已更新 dynamic/$name"
         fi
       }
 
@@ -250,7 +259,7 @@ let
           ;;
       esac
     '';
-    meta.description = "管理 Cloudflare AI Gateway 动态路由（定义来自 modules/ai/cf-models.nix）";
+    meta.description = "管理 Cloudflare AI Gateway 动态路由（定义来自 modules/ai/models/cf.nix）";
   };
 in
 {

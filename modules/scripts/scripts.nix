@@ -12,7 +12,6 @@ let
     "game-high"
     "steam-fast"
     "cdda"
-    "zed_nixos"
   ];
 
   mkDesktop = cmd: pkgs.makeDesktopItem {
@@ -214,10 +213,6 @@ in
       fi
     '')
 
-    (writeShellScriptBin "zed_nixos" ''
-      zeditor -n ${userSettings.dotfilesDir}
-    '')
-
     (writeShellScriptBin "cowyo-up" ''
       TEXT=$(copyq clipboard)
       [ -z "$TEXT" ] && exit 1
@@ -337,12 +332,6 @@ in
       if [[ "$URL" == http* ]]; then
          mpv --force-window=yes --terminal=no "$URL" &
       fi
-    '')
-
-    (writeShellScriptBin "zed-ai" ''
-      export CF_GATEWAY_API_KEY="$(rbw get cloudflare-aig)"
-      export OPENROUTER_API_KEY="$(rbw get cloudflare-aig)" 
-      exec ${pkgs.zed-editor}/bin/zeditor "$@"
     '')
   ])
   ++ builtins.map mkDesktop customCommands;  

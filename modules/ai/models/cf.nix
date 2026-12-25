@@ -1,11 +1,11 @@
 # Cloudflare AI Gateway 模型 / 动态路由的单一事实来源。
 #
-# ai.nix（Zed）、opencode.nix、rpi.nix 都从这里取模型，避免多份列表各改各的；
+# common.nix、opencode.nix、jcode.nix 都从这里取模型，避免多份列表各改各的；
 # cf-routes.nix 用 routeDefinitions 生成 REST API 请求体。
 #
 # 选型原则：只保留 2026-12-10 实测可用的模型，按“角色”而不是“跑分”排：
-#   1. 快且常在线（NVIDIA NIM：custom-nv 直连 + custom-kilo 免费镜像，分属不同限流池）
-#   2. 质量 / 长上下文（Gemini Flash-Lite、GLM-5.3）
+#   1. 快且常在线（custom-kilo 免费镜像）
+#   2. 质量 / 长上下文（GLM-5.3）
 #   3. 跨供应商兜底（Requesty Gemma、SenseNova）
 #   4. 尾部（OpenRouter 自动免费路由器 openrouter/free，额度账号级共享，放最后）
 #
@@ -27,14 +27,6 @@ let
       context = 131072;
       vision = false;
       members = [
-        {
-          provider = "custom-nv";
-          model = "nvidia/nemotron-3.5-lightning-30b-a3b";
-        }
-        {
-          provider = "google-ai-studio";
-          model = "gemini-3.5-flash-lite";
-        }
         {
           provider = "custom-glm";
           model = "glm-5.3";
@@ -67,21 +59,12 @@ let
       vision = true;
       members = [
         {
-          provider = "custom-nv";
-          model = "nvidia/nemotron-3.5-super-vl-120b-a12b";
-          timeout = 20000;
-        }
-        {
           provider = "custom-kilo";
           model = "nvidia/nemotron-3.5-super-vl:free";
         }
         {
           provider = "custom-nov";
           model = "glm-4.1v-thinking-flash";
-        }
-        {
-          provider = "google-ai-studio";
-          model = "gemini-3.5-flash-lite";
         }
       ];
     };
@@ -93,10 +76,6 @@ let
       context = 1000000;
       vision = false;
       members = [
-        {
-          provider = "google-ai-studio";
-          model = "gemini-3.5-flash-lite";
-        }
         {
           provider = "custom-glm";
           model = "glm-5.3";
@@ -114,20 +93,8 @@ let
   };
 
   # 留给手动选择的“逃生舱”：路由整体抽风时可以直接点名。
-  # 每类保留少量：NV 快/大、GLM 长文、Kilo 免费、Requesty 视觉。
+  # 每类保留少量：GLM 长文、Kilo 免费、Requesty 视觉。
   named = [
-    {
-      id = "custom-nv/nvidia/nemotron-3.5-lightning-30b-a3b";
-      name = "Nemotron 3.5 Lightning 30B (fast)";
-      context = 131072;
-      vision = false;
-    }
-    {
-      id = "custom-nv/nvidia/nemotron-3-ultra-550b-a55b";
-      name = "Nemotron 3 Ultra 550B";
-      context = 131072;
-      vision = false;
-    }
     {
       id = "custom-glm/glm-5.3-flash";
       name = "GLM-5.3-Flash (1M)";

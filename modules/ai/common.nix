@@ -1,16 +1,5 @@
-{ config, pkgs, lib, inputs, userSettings, ... }:
+{ pkgs, lib, inputs, ... }:
 let
-  # CF AI Gateway 的模型 / 动态路由定义（ai.nix、opencode.nix、rpi.nix 共用）。
-  cf = import ./cf-models.nix { inherit lib; };
-  cfFavoriteModels =
-    map (model: { provider = "cf_gateway"; model = model.id; }) cf.models
-    ++ [ { provider = "openrouter"; model = "openrouter/free"; } ];
-  cfAvailableModels = map (model: {
-    name = model.id;
-    display_name = model.name;
-    max_tokens = model.context;
-  }) cf.models;
-
   # exa MCP 免密钥、直连稳定；mwmbl 解析不稳，仅作兜底。
   wsearch = pkgs.writeShellApplication {
     name = "wsearch";
@@ -182,96 +171,7 @@ in
       ];
       targets = {
         agents.enable = true;
-        # rpi 从 ~/.rpi/agent/skills 发现 skills
-        rpi = {
-          dest = "$HOME/.rpi/agent/skills";
-          enable = true;
-        };
       };
     };
-
-    zed-editor = {
-      enable = true;
-      enableMcpIntegration = false;
-      extensions = [
-        "nix"
-        "sql"
-        "html"
-        "toml"
-        "go"
-      ];
-      userSettings = {
-        # ui_font_family = "Maple Mono NF CN";
-        ui_font_size = lib.mkForce 16;
-        # buffer_font_family = "Maple Mono NF CN";
-        buffer_font_size = lib.mkForce 16;
-        # theme = {
-        #   mode = "system";
-        #   dark = "one Dark";
-        #   light = "one Light";
-        # };
-        terminal = {
-          env = { TERM = "footclient"; };
-          # font_family = "Maple Mono NF CN";
-          # font_size = 16;
-          shell = "system";
-        };
-        autosave = "on_focus_change";
-        load_direnv = "shell_hook";
-        # Go：用 nixpkgs 里的 gopls，别让扩展自己下载一份
-        lsp = {
-          gopls = {
-            binary.path = "${pkgs.gopls}/bin/gopls";
-            initialization_options = {
-              usePlaceholders = true;
-              completeUnimported = true;
-              # staticcheck 已经由 golangci-lint 跑，gopls 这边开诊断即可
-              staticcheck = true;
-            };
-          };
-        };
-        languages = {
-          Go = {
-            format_on_save = "on";
-            formatter = "language_server";
-            hard_tabs = true;
-          };
-        };
-        telemetry = {
-          diagnostics = false;
-          metrics = false;
-        };
-        agent_servers = {
-          "OpenCode (Nix)" = {
-            command = "${config.programs.opencode.package}/bin/opencode";
-            args = [ "acp" ];
-            type = "custom";
-          };
-        };
-        agent = {
-          favorite_models = cfFavoriteModels;
-        };
-        language_models = {
-          openai_compatible = {
-            cf_gateway = {
-              api_url = "https://gateway.ai.cloudflare.com/v1/${userSettings.account_id}/${userSettings.gateway}/compat";
-              available_models = cfAvailableModels;
-            };
-          };
-          open_router = {
-            api_url = "https://gateway.ai.cloudflare.com/v1/${userSettings.account_id}/${userSettings.gateway}/openrouter";
-            available_models = [
-              {
-                name = "openrouter/free";
-                display_name = "OpenRouter Free Router";
-                max_tokens = 131072;
-              }
-            ];
-          };
-        };
-      };
-      mutableUserSettings = true;
-    };
-
   };
 }

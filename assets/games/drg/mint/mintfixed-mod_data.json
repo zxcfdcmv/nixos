@@ -1,10 +1,12 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "active_profile": "test_fps",
   "profiles": {
     "test_crash": {
+      "id": "8dab1832b71efc096a6ddae45174d2a3",
       "mods": [
         {
+          "id": "b331562d070f523e625e7906eb8d085f",
           "spec": {
             "url": "https://mod.io/g/drg/m/lootbug-mango-v2#6589937"
           },
@@ -12,6 +14,7 @@
           "enabled": true
         },
         {
+          "id": "ffad72913afd5a32f805cb1c1a13f084",
           "spec": {
             "url": "https://mod.io/g/drg/m/highlight-pumpjacks-while-building#6589711"
           },
@@ -19,6 +22,7 @@
           "enabled": true
         },
         {
+          "id": "f8e039b2af04ffabd2c1fe9fd98b7ef2",
           "spec": {
             "url": "https://mod.io/g/drg/m/satchel-qol#6582906"
           },
@@ -26,6 +30,7 @@
           "enabled": true
         },
         {
+          "id": "c875c225ba40cd60517e1c66d65852fa",
           "spec": {
             "url": "https://mod.io/g/drg/m/no-minigun-muzzle-flash#6587843"
           },
@@ -33,6 +38,7 @@
           "enabled": true
         },
         {
+          "id": "984ad757d041a095b1580478217f84ea",
           "spec": {
             "url": "https://mod.io/g/drg/m/no-ledge-grab-animation#6587692"
           },
@@ -40,6 +46,7 @@
           "enabled": true
         },
         {
+          "id": "e11990149240f4967b1226548a676c4c",
           "spec": {
             "url": "https://mod.io/g/drg/m/leech-underlight#6587181"
           },
@@ -47,6 +54,7 @@
           "enabled": true
         },
         {
+          "id": "f28ebe6c7b4dd6c27076d16581556131",
           "spec": {
             "url": "https://mod.io/g/drg/m/hazard-persistence-updated#6584526"
           },
@@ -54,6 +62,7 @@
           "enabled": true
         },
         {
+          "id": "e0a3df7a613e3620c3b6802453e1401e",
           "spec": {
             "url": "https://mod.io/g/drg/m/trick-shot-classic#6584545"
           },
@@ -61,6 +70,7 @@
           "enabled": true
         },
         {
+          "id": "95c1032faa911eebb067d6ed482cbb5f",
           "spec": {
             "url": "https://mod.io/g/drg/m/shield-lifecycle-hud#6584662"
           },
@@ -68,6 +78,7 @@
           "enabled": true
         },
         {
+          "id": "f7c5e40bdf3ae78a221b947d3a26544b",
           "spec": {
             "url": "https://mod.io/g/drg/m/molly-route-preview#6584855"
           },
@@ -75,6 +86,7 @@
           "enabled": true
         },
         {
+          "id": "1bd9be9203a71c435e455c8ab4bb8969",
           "spec": {
             "url": "https://mod.io/g/drg/m/buff-source-hud#6585199"
           },
@@ -82,6 +94,7 @@
           "enabled": true
         },
         {
+          "id": "ca798e67e446505c28d1e130ea186a4f",
           "spec": {
             "url": "https://mod.io/g/drg/m/fear-status-icons#6585513"
           },
@@ -89,6 +102,7 @@
           "enabled": true
         },
         {
+          "id": "429c74c872504d52ee14818ff37ca27c",
           "spec": {
             "url": "https://mod.io/g/drg/m/drill-no-overheat#4521883"
           },
@@ -96,6 +110,7 @@
           "enabled": true
         },
         {
+          "id": "0f06f6bb74791085c785acc7ba0bd15d",
           "spec": {
             "url": "https://mod.io/g/drg/m/more-fovfix#4398856"
           },
@@ -103,6 +118,7 @@
           "enabled": true
         },
         {
+          "id": "b397b9efb8859807cc20d5c9460d487a",
           "spec": {
             "url": "https://mod.io/g/drg/m/hurricanes-nitroglycerin-rounds-unnerfer#3212357"
           },
@@ -110,6 +126,7 @@
           "enabled": true
         },
         {
+          "id": "4ec83c883104defa02bfd47f1402625b",
           "spec": {
             "url": "https://mod.io/g/drg/m/artillery-academy#4936476"
           },
@@ -117,6 +134,7 @@
           "enabled": true
         },
         {
+          "id": "fb881af97fa9a26b06adf93564652084",
           "spec": {
             "url": "https://mod.io/g/drg/m/boss-bar-widgets#6519057"
           },
@@ -124,6 +142,7 @@
           "enabled": true
         },
         {
+          "id": "1909ec62678cb21e93bcb8d245dbe05b",
           "spec": {
             "url": "https://mod.io/g/drg/m/custom-boss-outlines#6582492"
           },
@@ -131,6 +150,7 @@
           "enabled": true
         },
         {
+          "id": "17462da6ec115f23430197b75b6290ea",
           "spec": {
             "url": "https://mod.io/g/drg/m/vanity-restriction-eraser#3937482"
           },
@@ -138,6 +158,7 @@
           "enabled": true
         },
         {
+          "id": "110452973538c3a05b0e632bce0c2a1f",
           "spec": {
             "url": "https://mod.io/g/drg/m/landing-countdown#6580645"
           },
@@ -145,6 +166,7 @@
           "enabled": true
         },
         {
+          "id": "d6b34bb9b2c34f08ad06d4f00ae00f4d",
           "spec": {
             "url": "https://mod.io/g/drg/m/defense-countdown#6580889"
           },
@@ -152,6 +174,7 @@
           "enabled": true
         },
         {
+          "id": "79fa9c3334d9a94fbdc2940a5d52be00",
           "spec": {
             "url": "https://mod.io/g/drg/m/revive-invulnerability-hud#6583494"
           },
@@ -159,6 +182,7 @@
           "enabled": true
         },
         {
+          "id": "d650e3e24801ff951f7261efcb9dc7ad",
           "spec": {
             "url": "https://mod.io/g/drg/m/e-countdown#6581811"
           },
@@ -166,6 +190,7 @@
           "enabled": true
         },
         {
+          "id": "d2ad526c91600aeb95121a45b3873c06",
           "spec": {
             "url": "https://mod.io/g/drg/m/rebindable-perks#6583624"
           },
@@ -173,6 +198,7 @@
           "enabled": true
         },
         {
+          "id": "ef8048e13c05463073a4e3ab61afe11e",
           "spec": {
             "url": "https://mod.io/g/drg/m/molly-ready-on-landing#6580913"
           },
@@ -180,6 +206,7 @@
           "enabled": true
         },
         {
+          "id": "9de226792b5426e519a3530dba59689f",
           "spec": {
             "url": "https://mod.io/g/drg/m/downed-mission-hud#6583653"
           },
@@ -187,6 +214,7 @@
           "enabled": true
         },
         {
+          "id": "b0bdac999cdce6fc5eb467ff6369c555",
           "spec": {
             "url": "https://mod.io/g/drg/m/deposit-to-moving-molly#6583833"
           },
@@ -194,6 +222,7 @@
           "enabled": true
         },
         {
+          "id": "ac337cc0c7c6b77d60533a227558a687",
           "spec": {
             "url": "https://mod.io/g/drg/m/better-build-inspector#6582497"
           },
@@ -201,6 +230,7 @@
           "enabled": true
         },
         {
+          "id": "bb5bc60d700c50abf24328b56aa0bad0",
           "spec": {
             "url": "https://mod.io/g/drg/m/flat-driller-flameicesludge#6578195"
           },
@@ -208,6 +238,7 @@
           "enabled": true
         },
         {
+          "id": "d22abb2deaa8c8e0e245c50e060b3eb2",
           "spec": {
             "url": "https://mod.io/g/drg/m/visible-inker#6578298"
           },
@@ -215,6 +246,7 @@
           "enabled": true
         },
         {
+          "id": "e50fa5b8f8510e966649fa014c00c852",
           "spec": {
             "url": "https://mod.io/g/drg/m/display-events-updated-sandbox#6579235"
           },
@@ -222,6 +254,7 @@
           "enabled": true
         },
         {
+          "id": "26a6dc932f00aab94c5d8c8eaae53750",
           "spec": {
             "url": "https://mod.io/g/drg/m/clutter-be-gone-continued#6579354"
           },
@@ -229,6 +262,7 @@
           "enabled": true
         },
         {
+          "id": "6ad12ee3bf8af0df267416f4ad3881fe",
           "spec": {
             "url": "https://mod.io/g/drg/m/scalebramble-group-ping#6579763"
           },
@@ -236,6 +270,7 @@
           "enabled": true
         },
         {
+          "id": "4adde8452967832493d714f54f915b5f",
           "spec": {
             "url": "https://mod.io/g/drg/m/better-pingtotext#6580511"
           },
@@ -243,6 +278,7 @@
           "enabled": true
         },
         {
+          "id": "5debdeb2c08a68ece62683deaa8e16e6",
           "spec": {
             "url": "https://mod.io/g/drg/m/salvage-objective-outline#6580581"
           },
@@ -250,6 +286,7 @@
           "enabled": true
         },
         {
+          "id": "07dbe0ab017c4cfae268403b6ac6fcf4",
           "spec": {
             "url": "https://mod.io/g/drg/m/no-shoutbox#3794772"
           },
@@ -257,6 +294,7 @@
           "enabled": true
         },
         {
+          "id": "d24454af36b185fb63712e8a6a490e37",
           "spec": {
             "url": "https://mod.io/g/drg/m/stay-in-my-hands#5902515"
           },
@@ -264,6 +302,7 @@
           "enabled": true
         },
         {
+          "id": "ec9e614e5337b0b1f15947ce391caf29",
           "spec": {
             "url": "https://mod.io/g/drg/m/no-more-subata-rsi#1146592"
           },
@@ -271,6 +310,7 @@
           "enabled": true
         },
         {
+          "id": "3838cc536ad20f7e565db5ba14997d3f",
           "spec": {
             "url": "https://mod.io/g/drg/m/autofire-boomstick#4159806"
           },
@@ -278,6 +318,7 @@
           "enabled": true
         },
         {
+          "id": "9f9900f4788ce0139b66b551e5b2c6c6",
           "spec": {
             "url": "https://mod.io/g/drg/m/autofire-burstpistol#4159797"
           },
@@ -285,6 +326,7 @@
           "enabled": true
         },
         {
+          "id": "377fe1e4fca22f6a267b28af626c8783",
           "spec": {
             "url": "https://mod.io/g/drg/m/autofire-revolver#4159793"
           },
@@ -292,6 +334,7 @@
           "enabled": true
         },
         {
+          "id": "0a3f2be3fbddbe78ebbf7b91f400b4ed",
           "spec": {
             "url": "https://mod.io/g/drg/m/autofire-breachcutter#4159784"
           },
@@ -299,6 +342,7 @@
           "enabled": true
         },
         {
+          "id": "6fcd86a9b0299d86dd49a3174cde1c9d",
           "spec": {
             "url": "https://mod.io/g/drg/m/autofire-warthog#4142581"
           },
@@ -306,6 +350,7 @@
           "enabled": true
         },
         {
+          "id": "54276e5470ddbefb9374da082e111d18",
           "spec": {
             "url": "https://mod.io/g/drg/m/smart-hurricane#4483171"
           },
@@ -313,6 +358,7 @@
           "enabled": true
         },
         {
+          "id": "cd82a82151ef40d7c9af816a95aa8a43",
           "spec": {
             "url": "https://mod.io/g/drg/m/double-minigun-ammo#6369738"
           },
@@ -320,6 +366,7 @@
           "enabled": true
         },
         {
+          "id": "f53f432e12cc77c1c48026ff5aca697b",
           "spec": {
             "url": "https://mod.io/g/drg/m/drak-no-overheat#4450173"
           },
@@ -327,6 +374,7 @@
           "enabled": true
         },
         {
+          "id": "cce3844f5900f5eeb57125bbc685e002",
           "spec": {
             "url": "https://mod.io/g/drg/m/brighter-emdmcao-indicators#4755799"
           },
@@ -334,6 +382,7 @@
           "enabled": true
         },
         {
+          "id": "18e0606cde0711c0b6c18fbb488a3545",
           "spec": {
             "url": "https://mod.io/g/drg/m/zoom-toggle#4752497"
           },
@@ -341,6 +390,7 @@
           "enabled": true
         },
         {
+          "id": "46b17e8258382ee1816a8b7fd519bb3f",
           "spec": {
             "url": "https://mod.io/g/drg/m/no-space-rig-doors#4786679"
           },
@@ -348,6 +398,7 @@
           "enabled": true
         },
         {
+          "id": "fc1d4c1c19cd6e17e01761139d5db681",
           "spec": {
             "url": "https://mod.io/g/drg/m/power-pickaxe-attack-animation-skipcancel#4937276"
           },
@@ -355,6 +406,7 @@
           "enabled": true
         },
         {
+          "id": "bfa6607522c13b74b72fe67ecbd2c81e",
           "spec": {
             "url": "https://mod.io/g/drg/m/wave-cooker-fps-optimization#6574551"
           },
@@ -362,6 +414,7 @@
           "enabled": true
         },
         {
+          "id": "c3a7382db1edc111e906da05fee88d57",
           "spec": {
             "url": "https://mod.io/g/drg/m/auto-jump#6573967"
           },
@@ -369,6 +422,7 @@
           "enabled": true
         },
         {
+          "id": "20f0ae30ad511201335491b113ea8577",
           "spec": {
             "url": "https://mod.io/g/drg/m/drill-engine-health#4227878"
           },
@@ -376,6 +430,7 @@
           "enabled": true
         },
         {
+          "id": "d3aef1a126d53cdb00fb6f4afa0cd2dd",
           "spec": {
             "url": "https://mod.io/g/drg/m/mits-mule-indicators#5037721"
           },
@@ -383,6 +438,7 @@
           "enabled": true
         },
         {
+          "id": "ca72d2e072c632c79203fd2dd7974f48",
           "spec": {
             "url": "https://mod.io/g/drg/m/mits-mod-manager#4986078"
           },
@@ -390,6 +446,7 @@
           "enabled": true
         },
         {
+          "id": "45ffd72d010646ff50a8e0d5f3b77638",
           "spec": {
             "url": "https://mod.io/g/drg/m/ranged-attack-indicator#4780137"
           },
@@ -397,6 +454,7 @@
           "enabled": true
         },
         {
+          "id": "6bcc3b782195b39cf6b615be13a27173",
           "spec": {
             "url": "https://mod.io/g/drg/m/quick-terminal-navigation#4443136"
           },
@@ -404,6 +462,7 @@
           "enabled": true
         },
         {
+          "id": "ee83d2434066c7976e102371d2691007",
           "spec": {
             "url": "https://mod.io/g/drg/m/killstreak-ggz2#4891393"
           },
@@ -411,6 +470,7 @@
           "enabled": true
         },
         {
+          "id": "69ee1424fb90dff24efc5916b77c9e6c",
           "spec": {
             "url": "https://mod.io/g/drg/m/player-vitals#6573600"
           },
@@ -418,6 +478,7 @@
           "enabled": true
         },
         {
+          "id": "ea164f0337a2cf0879ae245b9703f02e",
           "spec": {
             "url": "https://mod.io/g/drg/m/all-perks#6435862"
           },
@@ -425,6 +486,7 @@
           "enabled": true
         },
         {
+          "id": "78c7c02b6b2a7681f211afe8adee89ed",
           "spec": {
             "url": "https://mod.io/g/drg/m/objective-mineral-tracker#6386833"
           },
@@ -432,6 +494,7 @@
           "enabled": true
         },
         {
+          "id": "0c097ab243bf91f6b20e7174007d9e82",
           "spec": {
             "url": "https://mod.io/g/drg/m/liquid-courage-instant#6571747"
           },
@@ -439,6 +502,7 @@
           "enabled": true
         },
         {
+          "id": "19417232e5af7d34f42302c8eb10b49d",
           "spec": {
             "url": "https://mod.io/g/drg/m/axe-locator#4691697"
           },
@@ -446,6 +510,7 @@
           "enabled": true
         },
         {
+          "id": "454773538fb2ff6937df4b8f8821d72a",
           "spec": {
             "url": "https://mod.io/g/drg/m/sigs-gunner-tweaks#4131499"
           },
@@ -453,6 +518,7 @@
           "enabled": true
         },
         {
+          "id": "49fc24855fed0d1cc119fdbb87408290",
           "spec": {
             "url": "https://mod.io/g/drg/m/zipline-faster-acceleration#2947767"
           },
@@ -460,6 +526,7 @@
           "enabled": true
         },
         {
+          "id": "928ec4d3293e664a8869cf92c520bd97",
           "spec": {
             "url": "https://mod.io/g/drg/m/driller-vision-approved1#5079941"
           },
@@ -467,6 +534,7 @@
           "enabled": true
         },
         {
+          "id": "c9d88b8d0be85c73dcb65175c916c60b",
           "spec": {
             "url": "https://mod.io/g/drg/m/adjustable-arsenal#6408975"
           },
@@ -474,6 +542,7 @@
           "enabled": true
         },
         {
+          "id": "391f82d519b3739fec91cc78a29fc3e5",
           "spec": {
             "url": "https://mod.io/g/drg/m/overcharge-stack#6566415"
           },
@@ -481,6 +550,7 @@
           "enabled": true
         },
         {
+          "id": "12570059de382a9a35c5e0af7a31e083",
           "spec": {
             "url": "https://mod.io/g/drg/m/season-challenges-expanded#4102694"
           },
@@ -488,6 +558,7 @@
           "enabled": true
         },
         {
+          "id": "6f40c7ad248dece8700e88853cc9a5da",
           "spec": {
             "url": "https://mod.io/g/drg/m/always-sprint#6488376"
           },
@@ -495,6 +566,7 @@
           "enabled": true
         },
         {
+          "id": "9b319f02a28c86e70a4f8633f574cc21",
           "spec": {
             "url": "https://mod.io/g/drg/m/proficiency-fusion#6571189"
           },
@@ -502,6 +574,7 @@
           "enabled": true
         },
         {
+          "id": "90d4eefede2ca05f26807ac6ce761d03",
           "spec": {
             "url": "https://mod.io/g/drg/m/remove-liquid-courage-dizziness1#6571134"
           },
@@ -509,6 +582,7 @@
           "enabled": true
         },
         {
+          "id": "595aa29d5391a42e0e6b30d50da5c68d",
           "spec": {
             "url": "https://mod.io/g/drg/m/rig-board#6402495"
           },
@@ -516,6 +590,7 @@
           "enabled": true
         },
         {
+          "id": "9352a9ce9daf11527153efe04c142ea5",
           "spec": {
             "url": "https://mod.io/g/drg/m/mission-dispatch#6401025"
           },
@@ -523,6 +598,7 @@
           "enabled": true
         },
         {
+          "id": "34e9e32bb61e2f31c8e39c672eea18a6",
           "spec": {
             "url": "https://mod.io/g/drg/m/m10001#6571591"
           },
@@ -530,6 +606,7 @@
           "enabled": false
         },
         {
+          "id": "fe9e5daeec00fca7096f96fddac98382",
           "spec": {
             "url": "https://mod.io/g/drg/m/beard-sense#6548939"
           },
@@ -537,6 +614,7 @@
           "enabled": true
         },
         {
+          "id": "4c46e1bb17bb724afed156758c334614",
           "spec": {
             "url": "https://mod.io/g/drg/m/instant-enemy-health-bar#6571561"
           },
@@ -544,6 +622,7 @@
           "enabled": true
         },
         {
+          "id": "40ca7e74d5fdaa1fc685434e3b3046d5",
           "spec": {
             "url": "https://mod.io/g/drg/m/super-pickaxe#5639399"
           },
@@ -551,6 +630,7 @@
           "enabled": true
         },
         {
+          "id": "3e96fb21277928a5c279776a6cf09db9",
           "spec": {
             "url": "https://mod.io/g/drg/m/lok-1-smtos-by-stark12#4375643"
           },
@@ -559,6 +639,7 @@
           "priority": 100
         },
         {
+          "id": "60c219d48eb8cc8bef790f085a80396e",
           "spec": {
             "url": "https://mod.io/g/drg/m/minecraft-eating-sfx-for-supply-pod#2884000"
           },
@@ -566,6 +647,7 @@
           "enabled": true
         },
         {
+          "id": "11a130c8379117e1f2aac27166f503c2",
           "spec": {
             "url": "https://mod.io/g/drg/m/138minecraft-item-pickup-sfx#3193061"
           },
@@ -573,6 +655,7 @@
           "enabled": true
         },
         {
+          "id": "d8564bef548e12542a91b92f345c408d",
           "spec": {
             "url": "https://mod.io/g/drg/m/minecraft-terrain-destruction-sounds#1490420"
           },
@@ -580,6 +663,7 @@
           "enabled": true
         },
         {
+          "id": "48339e3f6294d6c2e29a37f9daa1cb81",
           "spec": {
             "url": "https://mod.io/g/drg/m/removed-terrain-destruction-particles-season-7#6559419"
           },
@@ -587,6 +671,7 @@
           "enabled": true
         },
         {
+          "id": "f2db4369664215e007b7e6dab9cb720c",
           "spec": {
             "url": "https://mod.io/g/drg/m/chat-head#6559295"
           },
@@ -594,6 +679,7 @@
           "enabled": true
         },
         {
+          "id": "6e57f9935a187e8f086d0004713ec5ee",
           "spec": {
             "url": "https://mod.io/g/drg/m/useful-waypoints#6559899"
           },
@@ -601,6 +687,7 @@
           "enabled": true
         },
         {
+          "id": "6e36e9394b276193387b8dbd2280564f",
           "spec": {
             "url": "https://mod.io/g/drg/m/heartstone-fight-tracker#6533290"
           },
@@ -608,6 +695,7 @@
           "enabled": true
         },
         {
+          "id": "6a2350d354b29b77354f996d2b8e7094",
           "spec": {
             "url": "https://mod.io/g/drg/m/caretaker-fight-tracker#6535226"
           },
@@ -615,6 +703,7 @@
           "enabled": true
         },
         {
+          "id": "0c0f53d641d23a92e81a67d3fae507c2",
           "spec": {
             "url": "https://mod.io/g/drg/m/improved-flares#6379325"
           },
@@ -622,6 +711,7 @@
           "enabled": true
         },
         {
+          "id": "7350635925edaf8f951b3acdbd9108fd",
           "spec": {
             "url": "https://mod.io/g/drg/m/ammo-indicator#4252331"
           },
@@ -630,6 +720,7 @@
           "priority": 10
         },
         {
+          "id": "6c9a88bcfc18a9869793f80a7a50ffe2",
           "spec": {
             "url": "https://mod.io/g/drg/m/auto-recall-sentry#3796501"
           },
@@ -637,6 +728,7 @@
           "enabled": true
         },
         {
+          "id": "8c6de1836b83ba60833fb5187b4f3b47",
           "spec": {
             "url": "https://mod.io/g/drg/m/adjustable-flashlight#6384874"
           },
@@ -644,6 +736,7 @@
           "enabled": true
         },
         {
+          "id": "865664021f7d9743bc6c5f55da015d51",
           "spec": {
             "url": "https://mod.io/g/drg/m/weapons-in-space-rig#1533287"
           },
@@ -651,6 +744,7 @@
           "enabled": false
         },
         {
+          "id": "5379b0b48f2a4d285974fcd7a73893ae",
           "spec": {
             "url": "https://mod.io/g/drg/m/na269951#6542690"
           },
@@ -658,6 +752,7 @@
           "enabled": true
         },
         {
+          "id": "3e42d0431fec445004e0e0dee093f68f",
           "spec": {
             "url": "https://mod.io/g/drg/m/flat-ores1#6520428"
           },
@@ -665,6 +760,7 @@
           "enabled": true
         },
         {
+          "id": "05301f267256bb782b9cd667acec3010",
           "spec": {
             "url": "https://mod.io/g/drg/m/basically-no-autocannon-recoil#6208634"
           },
@@ -672,6 +768,7 @@
           "enabled": true
         },
         {
+          "id": "842949c3b77b9cad1e8307ed1957af3b",
           "spec": {
             "url": "https://mod.io/g/drg/m/automatic-explosive-chemical-rounds#6334837"
           },
@@ -679,6 +776,7 @@
           "enabled": false
         },
         {
+          "id": "538d19db3219a85b105b99e430a51b45",
           "spec": {
             "url": "https://mod.io/g/drg/m/enemy-wave-indicator#6367789"
           },
@@ -686,6 +784,7 @@
           "enabled": true
         },
         {
+          "id": "50c7dca2879179020c172c68f418dac9",
           "spec": {
             "url": "https://mod.io/g/drg/m/heat-crosshair#6437540"
           },
@@ -693,6 +792,7 @@
           "enabled": true
         },
         {
+          "id": "1c7ad3f8c62457510a34086b93206693",
           "spec": {
             "url": "https://mod.io/g/drg/m/random-weapon-inspect#6462086"
           },
@@ -700,6 +800,7 @@
           "enabled": true
         },
         {
+          "id": "7964f123cdddfa4a87286676b18fba88",
           "spec": {
             "url": "https://mod.io/g/drg/m/fov-sensitivity-fix#6467719"
           },
@@ -707,6 +808,7 @@
           "enabled": true
         },
         {
+          "id": "5480039e1cc5e3af94ffd6a975dc5893",
           "spec": {
             "url": "https://mod.io/g/drg/m/target-outlines#6468779"
           },
@@ -714,6 +816,7 @@
           "enabled": true
         },
         {
+          "id": "1f1ec27d2272c2c676f4d23199b52d58",
           "spec": {
             "url": "https://mod.io/g/drg/m/low-poly-enemies-updated#6477428"
           },
@@ -721,6 +824,7 @@
           "enabled": true
         },
         {
+          "id": "260e056543d36a401dda38b7fb4f194f",
           "spec": {
             "url": "https://mod.io/g/drg/m/ultra-performance#6476415"
           },
@@ -728,6 +832,7 @@
           "enabled": true
         },
         {
+          "id": "188dc716117e9d6dabcfc5c3db5f246e",
           "spec": {
             "url": "https://mod.io/g/drg/m/squad-vitals-resources-hud1#6488331"
           },
@@ -735,6 +840,7 @@
           "enabled": true
         },
         {
+          "id": "aca866a29cf138575dca60e60c26e7e3",
           "spec": {
             "url": "https://mod.io/g/drg/m/can-look-away-while-holding-e#6502363"
           },
@@ -742,6 +848,7 @@
           "enabled": true
         },
         {
+          "id": "0c7529ab92d3d921c5b2fdd12869099f",
           "spec": {
             "url": "https://mod.io/g/drg/m/consumables-and-collectibles-on-terrain-scanner#4704425"
           },
@@ -749,6 +856,7 @@
           "enabled": true
         },
         {
+          "id": "35f275b9f1c3cd30b73ef88fbf75bcb4",
           "spec": {
             "url": "https://mod.io/g/drg/m/reduced-hold-for-hell#4056424"
           },
@@ -756,6 +864,7 @@
           "enabled": true
         },
         {
+          "id": "c0c38ea94cbbb8d902d32afa3ddb53c0",
           "spec": {
             "url": "https://mod.io/g/drg/m/weapon-skin-transfer#3418474"
           },
@@ -763,6 +872,7 @@
           "enabled": true
         },
         {
+          "id": "96b1d9de5d401481635eb432516b4625",
           "spec": {
             "url": "https://mod.io/g/drg/m/equippable-hospital-gown#2435073"
           },
@@ -770,6 +880,7 @@
           "enabled": true
         },
         {
+          "id": "af5b11127a00873fb2c5bdf732f4f3d9",
           "spec": {
             "url": "https://mod.io/g/drg/m/simple-circle-for-conductor-add-on#5292722"
           },
@@ -777,6 +888,7 @@
           "enabled": true
         },
         {
+          "id": "cfb74fb1579d4a36291698a1cd89e267",
           "spec": {
             "url": "https://mod.io/g/drg/m/rsh-12#5991956"
           },
@@ -784,6 +896,7 @@
           "enabled": true
         },
         {
+          "id": "e7768fe234fb7e2fbed73996f12d5b55",
           "spec": {
             "url": "https://mod.io/g/drg/m/electrics-hyper-weapon-skin-pack#5551759"
           },
@@ -791,6 +904,7 @@
           "enabled": true
         },
         {
+          "id": "c80ff3ac2f82c1f9150f294aa8763c3f",
           "spec": {
             "url": "https://mod.io/g/drg/m/heavy-object-throw-animation-skipcancel#4937311"
           },
@@ -798,6 +912,7 @@
           "enabled": true
         },
         {
+          "id": "5a98cdce1774fea5ee62516b4d4cc535",
           "spec": {
             "url": "https://mod.io/g/drg/m/beer-vip#5311493"
           },
@@ -805,6 +920,7 @@
           "enabled": true
         },
         {
+          "id": "9c9cd59b24b932ba600b3ac171422585",
           "spec": {
             "url": "https://mod.io/g/drg/m/no-gravity-of-scorching-tide#5206171"
           },
@@ -812,6 +928,7 @@
           "enabled": true
         },
         {
+          "id": "394428587c5c9a607ec8299196728453",
           "spec": {
             "url": "https://mod.io/g/drg/m/sightinformation#5835440"
           },
@@ -819,6 +936,7 @@
           "enabled": true
         },
         {
+          "id": "6af1ed735cee019d1c57c6908e2bb82e",
           "spec": {
             "url": "https://mod.io/g/drg/m/fixed-drop-pod-collision#5194088"
           },
@@ -826,6 +944,7 @@
           "enabled": true
         },
         {
+          "id": "34acf1b31a6295740bf46d12e05aebba",
           "spec": {
             "url": "https://mod.io/g/drg/m/resinite-locator#5746654"
           },
@@ -833,6 +952,7 @@
           "enabled": true
         },
         {
+          "id": "3ab3d2b46cd6b04d6faa3a9458603d8a",
           "spec": {
             "url": "https://mod.io/g/drg/m/overcharger-indicator#3513258"
           },
@@ -840,6 +960,7 @@
           "enabled": true
         },
         {
+          "id": "f450ccf4cf714195e68637817151f73d",
           "spec": {
             "url": "https://mod.io/g/drg/m/na89101#3993892"
           },
@@ -847,6 +968,7 @@
           "enabled": true
         },
         {
+          "id": "b783839f1d24b68a35c70b3346bc389d",
           "spec": {
             "url": "https://mod.io/g/drg/m/skin-transfer-to-grenades#4005366"
           },
@@ -854,6 +976,7 @@
           "enabled": true
         },
         {
+          "id": "82fff97e1746ca2be81e2961721eb7ea",
           "spec": {
             "url": "https://mod.io/g/drg/m/using-monitor#4291811"
           },
@@ -861,6 +984,7 @@
           "enabled": true
         },
         {
+          "id": "efe0cf2c6da819ca8c9ab49fb347c3cb",
           "spec": {
             "url": "https://mod.io/g/drg/m/deep-dive-information#4485354"
           },
@@ -868,6 +992,7 @@
           "enabled": true
         },
         {
+          "id": "401d92ad5836d36ffb0f5b912a6d1fb1",
           "spec": {
             "url": "https://mod.io/g/drg/m/skin-transfer-to-class-traversal-tools#3978099"
           },
@@ -875,6 +1000,7 @@
           "enabled": true
         },
         {
+          "id": "0da29c8e6478019fd73d9ed359f1b60c",
           "spec": {
             "url": "https://mod.io/g/drg/m/modified-gunner-shield-effect#3029397"
           },
@@ -882,6 +1008,7 @@
           "enabled": true
         },
         {
+          "id": "06fdeb94a4357e50ce818f1670018e49",
           "spec": {
             "url": "https://mod.io/g/drg/m/ghost-ship#1928574"
           },
@@ -889,6 +1016,7 @@
           "enabled": true
         },
         {
+          "id": "90a8f5b3b6f1b532813d748c53165ec1",
           "spec": {
             "url": "https://mod.io/g/drg/m/accurate-autocannon1#4112529"
           },
@@ -896,6 +1024,7 @@
           "enabled": true
         },
         {
+          "id": "ddeaae4166cedc644e613f919feb7bc4",
           "spec": {
             "url": "https://mod.io/g/drg/m/autocannon-neurotoxin-100-poisons100#4693724"
           },
@@ -903,6 +1032,7 @@
           "enabled": true
         },
         {
+          "id": "e18e05c70621d9a19351fd43ae3ec528",
           "spec": {
             "url": "https://mod.io/g/drg/m/mineral-radar#4879207"
           },
@@ -910,6 +1040,7 @@
           "enabled": true
         },
         {
+          "id": "f497285a7ea39424ea51cb4a6170d116",
           "spec": {
             "url": "https://mod.io/g/drg/m/mission-objective-marker#5182044"
           },
@@ -917,6 +1048,7 @@
           "enabled": true
         },
         {
+          "id": "c92e293a2443b33e61167a3e83c9a1a4",
           "spec": {
             "url": "https://mod.io/g/drg/m/shield-preview#4205463"
           },
@@ -924,6 +1056,7 @@
           "enabled": true
         },
         {
+          "id": "bf32d0c2492b887af923d84ce17effb8",
           "spec": {
             "url": "https://mod.io/g/drg/m/one-click-promotion#3831807"
           },
@@ -931,6 +1064,7 @@
           "enabled": true
         },
         {
+          "id": "344480d503d32052e1be5de274029759",
           "spec": {
             "url": "https://mod.io/g/drg/m/more-flares#1164708"
           },
@@ -938,6 +1072,7 @@
           "enabled": true
         },
         {
+          "id": "ffaff042dd4c24d91ff890249aac45d7",
           "spec": {
             "url": "https://mod.io/g/drg/m/simplemissiontimer#1605951"
           },
@@ -945,6 +1080,7 @@
           "enabled": true
         },
         {
+          "id": "8d5b9ad8bdc167eae24e5078bb1cc8d1",
           "spec": {
             "url": "https://mod.io/g/drg/m/clearer-laser-pointer#4141804"
           },
@@ -952,6 +1088,7 @@
           "enabled": true
         },
         {
+          "id": "b8bcfb9cd0a4da4173a068f0c8543bc2",
           "spec": {
             "url": "https://mod.io/g/drg/m/ping-longer#1146573"
           },
@@ -959,6 +1096,7 @@
           "enabled": true
         },
         {
+          "id": "827d3faad1bc798f9c1a08a33a9da32f",
           "spec": {
             "url": "https://mod.io/g/drg/m/visible-weapon-ranges#4190463"
           },
@@ -966,6 +1104,7 @@
           "enabled": true
         },
         {
+          "id": "deaa951e07aaf10ecc72f2b42035e116",
           "spec": {
             "url": "https://mod.io/g/drg/m/fat-boy-sphere#4704370"
           },
@@ -973,6 +1112,7 @@
           "enabled": true
         },
         {
+          "id": "a53b67a0482227a291f7eb40fbf338de",
           "spec": {
             "url": "https://mod.io/g/drg/m/power-attack-100-stun-chance#4525895"
           },
@@ -980,6 +1120,7 @@
           "enabled": true
         },
         {
+          "id": "c3796f4e462df8a616ac30064b31a6c4",
           "spec": {
             "url": "https://mod.io/g/drg/m/buy-oc#5783481"
           },
@@ -987,6 +1128,7 @@
           "enabled": true
         },
         {
+          "id": "b49aec044338dd15675ff9f252030c89",
           "spec": {
             "url": "https://mod.io/g/drg/m/no-cluster-munitions-carve#4078807"
           },
@@ -994,6 +1136,7 @@
           "enabled": true
         },
         {
+          "id": "24e68edc16ce49c87bc0bfc438f7b436",
           "spec": {
             "url": "https://mod.io/g/drg/m/minigun-rotary-overdrive-200-coolant#4704096"
           },
@@ -1001,6 +1144,7 @@
           "enabled": true
         },
         {
+          "id": "7e97cc1629af8470a4ba8c006c25f3cf",
           "spec": {
             "url": "https://mod.io/g/drg/m/minigun-rotary-overdrive-heats-up-fast#4738247"
           },
@@ -1008,6 +1152,7 @@
           "enabled": true
         },
         {
+          "id": "963f34d96d94270e94c44dffd8b8050c",
           "spec": {
             "url": "https://mod.io/g/drg/m/hook-ready#4968755"
           },
@@ -1015,6 +1160,7 @@
           "enabled": true
         },
         {
+          "id": "f254a90275f701f76b1d73ede19950d8",
           "spec": {
             "url": "https://mod.io/g/drg/m/recoilless-weapon#4203253"
           },
@@ -1022,6 +1168,7 @@
           "enabled": true
         },
         {
+          "id": "78e1b0f02c511f6cefc683de54b27da4",
           "spec": {
             "url": "https://mod.io/g/drg/m/the-third-eye#5777473"
           },
@@ -1029,6 +1176,7 @@
           "enabled": true
         },
         {
+          "id": "44a4690d7ab514b829d031a6c4ef6eea",
           "spec": {
             "url": "https://mod.io/g/drg/m/oc-rw#2916256"
           },
@@ -1036,6 +1184,7 @@
           "enabled": true
         },
         {
+          "id": "11be469c36d7c7f71af068bfc0184d72",
           "spec": {
             "url": "https://mod.io/g/drg/m/instant-equipment-switch#3484975"
           },
@@ -1043,6 +1192,7 @@
           "enabled": true
         },
         {
+          "id": "a765019bdc63c3d07707584b0df681ea",
           "spec": {
             "url": "https://mod.io/g/drg/m/let-there-be-light#1034830"
           },
@@ -1050,6 +1200,7 @@
           "enabled": true
         },
         {
+          "id": "758a05a3b586b69059c2c51a438f529c",
           "spec": {
             "url": "https://mod.io/g/drg/m/oc-reroll#4307350"
           },
@@ -1057,6 +1208,7 @@
           "enabled": true
         },
         {
+          "id": "383c03e33c468ff7a11197f0f8052519",
           "spec": {
             "url": "https://mod.io/g/drg/m/better-cracking-boots#3096163"
           },
@@ -1064,6 +1216,7 @@
           "enabled": true
         },
         {
+          "id": "05f5090cbbe072dc67c2b2659acbefbb",
           "spec": {
             "url": "https://mod.io/g/drg/m/customizable-weapon-fov#2334132"
           },
@@ -1071,6 +1224,7 @@
           "enabled": true
         },
         {
+          "id": "251f60e464dbf5dc86be6200dd546e00",
           "spec": {
             "url": "https://mod.io/g/drg/m/minigun-bullet-hell-100-ricochet-rate100#4693639"
           },
@@ -1078,6 +1232,7 @@
           "enabled": true
         },
         {
+          "id": "c742e6339797a21d84808674ab0a36d5",
           "spec": {
             "url": "https://mod.io/g/drg/m/disable-molly-bet-c-collision#3853141"
           },
@@ -1085,6 +1240,7 @@
           "enabled": true
         },
         {
+          "id": "3eff271967683e2b59b7bf0244fed091",
           "spec": {
             "url": "https://mod.io/g/drg/m/quick-pickaxe#4119541"
           },
@@ -1092,6 +1248,7 @@
           "enabled": true
         },
         {
+          "id": "05e55e872e77a7e6a1bdbe2dd02d7b26",
           "spec": {
             "url": "https://mod.io/g/drg/m/helldivers-2-killstreak-counter#4500283"
           },
@@ -1099,6 +1256,7 @@
           "enabled": true
         },
         {
+          "id": "7907243a54801afb8937f6c8c13e4e4c",
           "spec": {
             "url": "https://mod.io/g/drg/m/detonator-range-indicator#4867090"
           },
@@ -1106,6 +1264,7 @@
           "enabled": true
         },
         {
+          "id": "9d2a402e5ab199eb7e350b4bceb65ea8",
           "spec": {
             "url": "https://mod.io/g/drg/m/dreadnought-attack-indicator#5019103"
           },
@@ -1113,6 +1272,7 @@
           "enabled": true
         },
         {
+          "id": "a5cfe4141c659e2c4fc1222218ede3e2",
           "spec": {
             "url": "https://mod.io/g/drg/m/holding-reload-aint-it#4772490"
           },
@@ -1120,6 +1280,7 @@
           "enabled": true
         },
         {
+          "id": "568f80e6e579089de7df194b81cd95d4",
           "spec": {
             "url": "https://mod.io/g/drg/m/pink-sugar#2463053"
           },
@@ -1127,6 +1288,7 @@
           "enabled": true
         },
         {
+          "id": "ed336cfeb454dc3bb40db4c8ee8f3a7d",
           "spec": {
             "url": "https://mod.io/g/drg/m/show-teammate-shield-above-healthbar#4755796"
           },
@@ -1134,6 +1296,7 @@
           "enabled": true
         },
         {
+          "id": "d9e888b0e8df925313f3f89fe53402af",
           "spec": {
             "url": "https://mod.io/g/drg/m/custom-hitmarker#4385778"
           },
@@ -1141,6 +1304,7 @@
           "enabled": true
         },
         {
+          "id": "580bb422e58a8d7a1883b58b85e68654",
           "spec": {
             "url": "https://mod.io/g/drg/m/fms-mod-kit#5098896"
           },
@@ -1148,6 +1312,7 @@
           "enabled": true
         },
         {
+          "id": "a2d85499136862419417b73b548c0120",
           "spec": {
             "url": "https://mod.io/g/drg/m/dancer#2233686"
           },
@@ -1155,6 +1320,7 @@
           "enabled": true
         },
         {
+          "id": "f1104d779964a1afbb459b04f5186527",
           "spec": {
             "url": "https://mod.io/g/drg/m/customizable#2478655"
           },
@@ -1162,6 +1328,7 @@
           "enabled": true
         },
         {
+          "id": "7a62b9b7f8829ada276e498934ce668d",
           "spec": {
             "url": "https://mod.io/g/drg/m/quick-enemy-ping3#4855526"
           },
@@ -1169,6 +1336,7 @@
           "enabled": true
         },
         {
+          "id": "b288db10cca241bd2f8a736e4617c74a",
           "spec": {
             "url": "https://mod.io/g/drg/m/sandbox-utilities#1897251"
           },
@@ -1176,6 +1344,7 @@
           "enabled": true
         },
         {
+          "id": "9fe30882bfa72a944bfa376b043a3f1f",
           "spec": {
             "url": "https://mod.io/g/drg/m/blight-one-wireframe-camo#3851820"
           },
@@ -1183,6 +1352,7 @@
           "enabled": true
         },
         {
+          "id": "a4c7423bf405c9ed81bd0ea83567ea5d",
           "spec": {
             "url": "https://mod.io/g/drg/m/all-previous-campaigns-available#3484419"
           },
@@ -1190,6 +1360,7 @@
           "enabled": true
         },
         {
+          "id": "2b461abe44956d6122f74f8036b62a22",
           "spec": {
             "url": "https://mod.io/g/drg/m/platform-placement-preview#1674997"
           },
@@ -1197,6 +1368,7 @@
           "enabled": true
         },
         {
+          "id": "4cc4b85166ddbfa3887109fb500d62e1",
           "spec": {
             "url": "https://mod.io/g/drg/m/customizable-ally-outlines#1533299"
           },
@@ -1204,6 +1376,7 @@
           "enabled": true
         },
         {
+          "id": "e9160657b49e143a447c50b0c26d9975",
           "spec": {
             "url": "https://mod.io/g/drg/m/boss-hp-bar-for-big-enemies#3074337"
           },
@@ -1211,6 +1384,7 @@
           "enabled": true
         },
         {
+          "id": "606c32e71fa3eb11eb39d1ced707cda8",
           "spec": {
             "url": "https://mod.io/g/drg/m/auto-build-sentry#4056516"
           },
@@ -1218,6 +1392,7 @@
           "enabled": true
         },
         {
+          "id": "4d4afe3ccc02317affb890149ebd985e",
           "spec": {
             "url": "https://mod.io/g/drg/m/lbs-base-kit#2986917"
           },
@@ -1225,6 +1400,7 @@
           "enabled": true
         },
         {
+          "id": "87e9b04a20a76d34b31bd22839bc3b6a",
           "spec": {
             "url": "https://mod.io/g/drg/m/brighter-objects#1179441"
           },
@@ -1232,6 +1408,7 @@
           "enabled": true
         },
         {
+          "id": "793ff9a76d63d3914a46cecf58c2c6e0",
           "spec": {
             "url": "https://mod.io/g/drg/m/azusas-weapon-sound-pack#1888355"
           },
@@ -1239,6 +1416,7 @@
           "enabled": true
         },
         {
+          "id": "a1bb0d214a0e7a8b728425702436d5ec",
           "spec": {
             "url": "https://mod.io/g/drg/m/fast-forging-continued#3350207"
           },
@@ -1246,6 +1424,7 @@
           "enabled": true
         },
         {
+          "id": "ace122ea4d6957f93018e7e5489a04ce",
           "spec": {
             "url": "https://mod.io/g/drg/m/better-spectator-reloaded#1877135"
           },
@@ -1253,6 +1432,7 @@
           "enabled": true
         },
         {
+          "id": "f5b1140a58c9181878519d419a56b4fd",
           "spec": {
             "url": "https://mod.io/g/drg/m/slighty-more-visible-stalker#4079107"
           },
@@ -1260,6 +1440,7 @@
           "enabled": true
         },
         {
+          "id": "2db7d85762ca1c05eddbb4300da3a25c",
           "spec": {
             "url": "https://mod.io/g/drg/m/pit-jaw-warning#5693342"
           },
@@ -1267,6 +1448,7 @@
           "enabled": true
         },
         {
+          "id": "63982470fccbe52560dba09a3f63c0ea",
           "spec": {
             "url": "https://mod.io/g/drg/m/projectile-prediction-line-hotkey-z#3818129"
           },
@@ -1274,6 +1456,7 @@
           "enabled": true
         },
         {
+          "id": "efc1b0cc43da0b06fea3d4c662a36677",
           "spec": {
             "url": "https://mod.io/g/drg/m/better-explosion-range-indicator#1831206"
           },
@@ -1281,6 +1464,7 @@
           "enabled": true
         },
         {
+          "id": "073f4e0498717588cf503a74add99786",
           "spec": {
             "url": "https://mod.io/g/drg/m/platform-effect-indicator#1824234"
           },
@@ -1288,6 +1472,7 @@
           "enabled": true
         },
         {
+          "id": "cebffb37c0d9b1c86643c08e27bf4c1b",
           "spec": {
             "url": "https://mod.io/g/drg/m/shredder-swarm-watcher#4459175"
           },
@@ -1295,6 +1480,7 @@
           "enabled": true
         },
         {
+          "id": "3adb3a8f805c2c08154de3e4cec4efa8",
           "spec": {
             "url": "https://mod.io/g/drg/m/brighter-objects-add-on#1720132"
           },
@@ -1302,6 +1488,7 @@
           "enabled": true
         },
         {
+          "id": "ee5ca7abb3f25180e8e0c7c7c2f26d3d",
           "spec": {
             "url": "https://mod.io/g/drg/m/remove-sludge-pump-goo#3278433"
           },
@@ -1309,6 +1496,7 @@
           "enabled": true
         },
         {
+          "id": "14653d8ee920b9c7daaf7307ad093e66",
           "spec": {
             "url": "https://mod.io/g/drg/m/reduced-cloud-opacity-remake#2145331"
           },
@@ -1316,6 +1504,7 @@
           "enabled": true
         },
         {
+          "id": "316d7f69c24938d790318899cc5ae57e",
           "spec": {
             "url": "https://mod.io/g/drg/m/enemy-perf#5242198"
           },
@@ -1323,6 +1512,7 @@
           "enabled": true
         },
         {
+          "id": "c36a0446e66a35b075983dd454cbcab5",
           "spec": {
             "url": "https://mod.io/g/drg/m/frozen-impact-particles-fps-fix#2285617"
           },
@@ -1330,6 +1520,7 @@
           "enabled": true
         },
         {
+          "id": "efe5d0815a17eb6f76ba5355a670456d",
           "spec": {
             "url": "https://mod.io/g/drg/m/deep-scan-crystal-better-visibility#4061614"
           },
@@ -1337,6 +1528,7 @@
           "enabled": true
         },
         {
+          "id": "b599323d28b54c48961b9fe837483eb7",
           "spec": {
             "url": "https://mod.io/g/drg/m/combined-resources#1863656"
           },
@@ -1344,6 +1536,7 @@
           "enabled": true
         },
         {
+          "id": "11758b60c31d90598bdad9529cac44e2",
           "spec": {
             "url": "https://mod.io/g/drg/m/crossbow-bolt-indicator#4649771"
           },
@@ -1351,6 +1544,7 @@
           "enabled": true
         },
         {
+          "id": "51cbb296fd5e5524b26947166ade12b0",
           "spec": {
             "url": "https://mod.io/g/drg/m/show-materials-on-terrain-scanner#5569437"
           },
@@ -1358,6 +1552,7 @@
           "enabled": true
         },
         {
+          "id": "eb2b7a4b1472899a1be0fac91843b65f",
           "spec": {
             "url": "https://mod.io/g/drg/m/priority-target#3853057"
           },
@@ -1365,6 +1560,7 @@
           "enabled": true
         },
         {
+          "id": "82cac1d4971a28513d802363eeae0cfe",
           "spec": {
             "url": "https://mod.io/g/drg/m/no-ragdolls#2121639"
           },
@@ -1372,6 +1568,7 @@
           "enabled": true
         },
         {
+          "id": "a7592bfc55627a60d86adc70b92e440e",
           "spec": {
             "url": "https://mod.io/g/drg/m/remove-jump-and-sprint-weapon-bobbing-fixed#3076498"
           },
@@ -1379,6 +1576,7 @@
           "enabled": true
         },
         {
+          "id": "c73cdeb407924e0f0d4bbf6a3e3e44fa",
           "spec": {
             "url": "https://mod.io/g/drg/m/shield-expiration-colors#4196154"
           },
@@ -1386,6 +1584,7 @@
           "enabled": true
         },
         {
+          "id": "55272ab236375c65a5fe6ada10472f32",
           "spec": {
             "url": "https://mod.io/g/drg/m/sgg-framework-files#3096846"
           },
@@ -1393,6 +1592,7 @@
           "enabled": true
         },
         {
+          "id": "87b857f892c5c8e2fddcb23068a69b2f",
           "spec": {
             "url": "https://mod.io/g/drg/m/quick-reload#3827985"
           },
@@ -1400,6 +1600,7 @@
           "enabled": true
         },
         {
+          "id": "b7f4bdc0e25fe45d39ddabd47cbb9323",
           "spec": {
             "url": "https://mod.io/g/drg/m/combined-presets#2814623"
           },
@@ -1407,6 +1608,7 @@
           "enabled": true
         },
         {
+          "id": "9dd9993efbabd937cc5c512cc142ff58",
           "spec": {
             "url": "https://mod.io/g/drg/m/fast-deposit#3848288"
           },
@@ -1414,6 +1616,7 @@
           "enabled": true
         },
         {
+          "id": "92437ccf478f0a07a31748c1288bd92f",
           "spec": {
             "url": "https://mod.io/g/drg/m/brighter-deep-scan#4144632"
           },
@@ -1421,6 +1624,7 @@
           "enabled": true
         },
         {
+          "id": "1a04212e938b6b6b9740c4eebdcf92d1",
           "spec": {
             "url": "https://mod.io/g/drg/m/grappling-when-okay#4183414"
           },
@@ -1428,6 +1632,7 @@
           "enabled": true
         },
         {
+          "id": "efe151a62690392104839cae9b93ac78",
           "spec": {
             "url": "https://mod.io/g/drg/m/death-marker#3035859"
           },
@@ -1435,6 +1640,7 @@
           "enabled": true
         },
         {
+          "id": "7691dc1035f1b495a49b3c8678383830",
           "spec": {
             "url": "https://mod.io/g/drg/m/cave-leech-loudencer#3451090"
           },
@@ -1442,6 +1648,7 @@
           "enabled": true
         },
         {
+          "id": "c6215ccbe5a06a3654d8628bfc976b25",
           "spec": {
             "url": "https://mod.io/g/drg/m/glowing-cave-leech#5266336"
           },
@@ -1449,6 +1656,7 @@
           "enabled": true
         },
         {
+          "id": "5ebfe1a56d79ba3882bda532aa8ca795",
           "spec": {
             "url": "https://mod.io/g/drg/m/cave-resources#4486978"
           },
@@ -1456,6 +1664,7 @@
           "enabled": true
         },
         {
+          "id": "e94f6cb49dc9fce2778e49b881092984",
           "spec": {
             "url": "https://mod.io/g/drg/m/low-poly-model-enemies#4189145"
           },
@@ -1463,6 +1672,7 @@
           "enabled": true
         },
         {
+          "id": "c561175a19efbc192172fb259cfc758b",
           "spec": {
             "url": "https://mod.io/g/drg/m/blue-flamethrower#1230219"
           },
@@ -1470,6 +1680,7 @@
           "enabled": true
         },
         {
+          "id": "8e6808221d601eba3c6a38fd12c77e89",
           "spec": {
             "url": "https://mod.io/g/drg/m/pose-while-resupplying#4516892"
           },
@@ -1477,6 +1688,7 @@
           "enabled": true
         },
         {
+          "id": "a61a7da8a17342d6dc2ef84294b089e0",
           "spec": {
             "url": "https://mod.io/g/drg/m/disruptive-audio-removal-pack-plus#1372030"
           },
@@ -1484,6 +1696,7 @@
           "enabled": true
         },
         {
+          "id": "fcf23103d7c7fd5c3e03af4c5fad448c",
           "spec": {
             "url": "https://mod.io/g/drg/m/ammo-percentage-indicator#2613099"
           },
@@ -1491,6 +1704,7 @@
           "enabled": true
         },
         {
+          "id": "629833f4d56a981b1bcd407aaa08c13c",
           "spec": {
             "url": "https://mod.io/g/drg/m/garbage-cleanup#3374855"
           },
@@ -1498,6 +1712,7 @@
           "enabled": true
         },
         {
+          "id": "a5a3d29a4d25c86a9968fa22038fd0e7",
           "spec": {
             "url": "https://mod.io/g/drg/m/auto-reload-sentry#4537990"
           },
@@ -1505,6 +1720,7 @@
           "enabled": true
         },
         {
+          "id": "0b01b8c5a8e954bb2c4ec70ba5247a28",
           "spec": {
             "url": "https://mod.io/g/drg/m/plasma-charger-helper#3820806"
           },
@@ -1512,6 +1728,7 @@
           "enabled": true
         },
         {
+          "id": "e40f943b4a1155b0a7912f97a643722f",
           "spec": {
             "url": "https://mod.io/g/drg/m/barrage-infector-range-indicator#4170925"
           },
@@ -1519,6 +1736,7 @@
           "enabled": true
         },
         {
+          "id": "e61baf00c00ee3282786512ad8b2781e",
           "spec": {
             "url": "https://mod.io/g/drg/m/more-hp-bars#3148183"
           },
@@ -1526,6 +1744,7 @@
           "enabled": true
         },
         {
+          "id": "40d7b2427ed3d4a5df81a5e86a7e7f16",
           "spec": {
             "url": "https://mod.io/g/drg/m/simpler-azure-weald#1166441"
           },
@@ -1533,6 +1752,7 @@
           "enabled": true
         },
         {
+          "id": "7921ef70d3ac0a68ebb666f52a9d0294",
           "spec": {
             "url": "https://mod.io/g/drg/m/removed-frozen-death-fire-death-particles#2133905"
           },
@@ -1540,6 +1760,7 @@
           "enabled": true
         },
         {
+          "id": "cb4ec0b535c854de8868e53ecdb07033",
           "spec": {
             "url": "https://mod.io/g/drg/m/mk4c#4815820"
           },
@@ -1547,6 +1768,7 @@
           "enabled": true
         },
         {
+          "id": "ff37168fa93b6b1ed09b2e7aa8f32475",
           "spec": {
             "url": "https://mod.io/g/drg/m/goldchunksbegone#2424882"
           },
@@ -1554,6 +1776,7 @@
           "enabled": true
         },
         {
+          "id": "afd5a0a9b4e78764b56be84732a9aed7",
           "spec": {
             "url": "https://mod.io/g/drg/m/better-bolt-indicator#2100272"
           },
@@ -1561,6 +1784,7 @@
           "enabled": true
         },
         {
+          "id": "3387bb7e5af1acb3440df20ed6262468",
           "spec": {
             "url": "https://mod.io/g/drg/m/temperature-number#3425979"
           },
@@ -1568,6 +1792,7 @@
           "enabled": true
         },
         {
+          "id": "ff3ba53fc3775e0f4b9fed5b381607a5",
           "spec": {
             "url": "https://mod.io/g/drg/m/no-pickaxe-movement-penalty#1328395"
           },
@@ -1575,6 +1800,7 @@
           "enabled": true
         },
         {
+          "id": "f30fec74a8bbac17e4e57cbebff3f214",
           "spec": {
             "url": "https://mod.io/g/drg/m/hp-bar-scaling#4294042"
           },
@@ -1582,6 +1808,7 @@
           "enabled": true
         },
         {
+          "id": "71c220636a5845bada69378e4a7c59a1",
           "spec": {
             "url": "https://mod.io/g/drg/m/light-beam-beacon#4146053"
           },
@@ -1589,6 +1816,7 @@
           "enabled": true
         },
         {
+          "id": "9f802a796289349515231de074f25aff",
           "spec": {
             "url": "https://mod.io/g/drg/m/brighter-aquarqs#3169650"
           },
@@ -1596,6 +1824,7 @@
           "enabled": true
         },
         {
+          "id": "c6e109a7501d963875cbc56551bfbb1d",
           "spec": {
             "url": "https://mod.io/g/drg/m/googly#2101850"
           },
@@ -1603,6 +1832,7 @@
           "enabled": true
         },
         {
+          "id": "3183c521fd1f65954bd98e62907ef81b",
           "spec": {
             "url": "https://mod.io/g/drg/m/custom-vanity-framework#2432311"
           },
@@ -1610,6 +1840,7 @@
           "enabled": true
         },
         {
+          "id": "8b6d94289bddfe05203499aaa0b004aa",
           "spec": {
             "url": "https://mod.io/g/drg/m/glowing#2168403"
           },
@@ -1617,6 +1848,7 @@
           "enabled": true
         },
         {
+          "id": "d695e000f2172e3d4e69eaaf406659c6",
           "spec": {
             "url": "https://mod.io/g/drg/m/remove-septic-spreader-goo#3230781"
           },
@@ -1624,6 +1856,7 @@
           "enabled": true
         },
         {
+          "id": "d226cd8f07b7963a557c3b39fd595201",
           "spec": {
             "url": "https://mod.io/g/drg/m/refinery-pipe-qol#4050930"
           },
@@ -1631,6 +1864,7 @@
           "enabled": true
         },
         {
+          "id": "35e4385bae37779d65e64166b9ef6d07",
           "spec": {
             "url": "https://mod.io/g/drg/m/monster-quantity-display#3363051"
           },
@@ -1638,6 +1872,7 @@
           "enabled": true
         },
         {
+          "id": "34aa9873fde741f775857fe3cadfef08",
           "spec": {
             "url": "https://mod.io/g/drg/m/boost-fps-fix-visual-glitches-remove-even-more#3122144"
           },
@@ -1645,6 +1880,7 @@
           "enabled": true
         },
         {
+          "id": "c51abe1f66fcff7d0199977453ffb753",
           "spec": {
             "url": "https://mod.io/g/drg/m/class-icons-default#1158538"
           },
@@ -1652,6 +1888,7 @@
           "enabled": true
         },
         {
+          "id": "5d80e6a1d37c563602ed5e14df8b3db5",
           "spec": {
             "url": "https://mod.io/g/drg/m/automatic-flare-cleanup#4068453"
           },
@@ -1659,6 +1896,7 @@
           "enabled": true
         },
         {
+          "id": "f91af24749a7bd4725dbf64bfd547aee",
           "spec": {
             "url": "https://mod.io/g/drg/m/born-ready-hud-popup#2905192"
           },
@@ -1666,6 +1904,7 @@
           "enabled": true
         },
         {
+          "id": "ac86161fa45abd4d222526bdfbb1b9f0",
           "spec": {
             "url": "https://mod.io/g/drg/m/status-effect-duration-indicator#3788505"
           },
@@ -1673,6 +1912,7 @@
           "enabled": true
         },
         {
+          "id": "c86425d36763f02b41f23652212578a6",
           "spec": {
             "url": "https://mod.io/g/drg/m/simpler-hollow-bough#1564609"
           },
@@ -1680,6 +1920,7 @@
           "enabled": true
         },
         {
+          "id": "ef37acf1ef78f5f1b960ca0c73a1708e",
           "spec": {
             "url": "https://mod.io/g/drg/m/skip-start-screen#3431533"
           },
@@ -1687,6 +1928,7 @@
           "enabled": true
         },
         {
+          "id": "6e9a9ebd0e2146790769817ae5ce66ce",
           "spec": {
             "url": "https://mod.io/g/drg/m/more-transparent-shield-and-blood-overlays#1251558"
           },
@@ -1694,6 +1936,7 @@
           "enabled": true
         },
         {
+          "id": "02a590fbbbc9eb8c7f600899602074ea",
           "spec": {
             "url": "https://mod.io/g/drg/m/no-camera-shake#1158572"
           },
@@ -1701,6 +1944,7 @@
           "enabled": true
         },
         {
+          "id": "c04b5820c239c8fbb037e5f7e718be6a",
           "spec": {
             "url": "https://mod.io/g/drg/m/battlefield-v-kill-feed#4157205"
           },
@@ -1708,6 +1952,7 @@
           "enabled": true
         },
         {
+          "id": "2cd6362c8e86cc364e9294fe1d864cf6",
           "spec": {
             "url": "https://mod.io/g/drg/m/no-web-no-problem#2939176"
           },
@@ -1715,6 +1960,7 @@
           "enabled": true
         },
         {
+          "id": "c69d0255f93c5ed5ecbb7d5531973130",
           "spec": {
             "url": "https://mod.io/g/drg/m/better-unknown-horror-indicator#2503544"
           },
@@ -1722,6 +1968,7 @@
           "enabled": true
         },
         {
+          "id": "476039482613fafa56901f6be718c04d",
           "spec": {
             "url": "https://mod.io/g/drg/m/player-nameplates#3992175"
           },
@@ -1729,6 +1976,7 @@
           "enabled": true
         },
         {
+          "id": "827e5f5fb65884bb1022966c93067294",
           "spec": {
             "url": "https://mod.io/g/drg/m/remove-decals#1138668"
           },
@@ -1736,6 +1984,7 @@
           "enabled": true
         },
         {
+          "id": "f8d9ea6b7fda560c728416a1fe5d9136",
           "spec": {
             "url": "https://mod.io/g/drg/m/damage-meter-friendlyfire-meter#4099368"
           },
@@ -1743,6 +1992,7 @@
           "enabled": true
         },
         {
+          "id": "196c85c29c7b78a53455cf1cf245b59e",
           "spec": {
             "url": "https://mod.io/g/drg/m/exploder-reminder#4187663"
           },
@@ -1750,6 +2000,7 @@
           "enabled": true
         },
         {
+          "id": "8d75ed98bf0b9267adc92dbd04a0f447",
           "spec": {
             "url": "https://mod.io/g/drg/m/glowing-equipment#1751567"
           },
@@ -1757,6 +2008,7 @@
           "enabled": true
         },
         {
+          "id": "395355121765c4437ae043168aa1b012",
           "spec": {
             "url": "https://mod.io/g/drg/m/air-control-updated#3031183"
           },
@@ -1764,6 +2016,7 @@
           "enabled": true
         },
         {
+          "id": "6ee344c4648d55918c16f32edbf84e4e",
           "spec": {
             "url": "https://mod.io/g/drg/m/shield-life-display#4269797"
           },
@@ -1771,6 +2024,7 @@
           "enabled": true
         },
         {
+          "id": "e47f1194bb0fa1c9cdbe58e9fbb0f5e7",
           "spec": {
             "url": "https://mod.io/g/drg/m/unified-ui#3813360"
           },
@@ -1778,6 +2032,7 @@
           "enabled": true
         },
         {
+          "id": "b9965c729cb7a0e53712285360a8fef5",
           "spec": {
             "url": "https://mod.io/g/drg/m/mod-hub#1792770"
           },
@@ -1785,6 +2040,7 @@
           "enabled": true
         },
         {
+          "id": "54d2bcf0b8b685698e52c2649ffaa807",
           "spec": {
             "url": "https://mod.io/g/drg/m/drglib#1034237"
           },
@@ -1794,8 +2050,42 @@
       ]
     },
     "test_fps": {
+      "id": "d5438ce680adf364f90528db8075b31d",
       "mods": [
         {
+          "id": "adc2399318ec0c3420d17003b6e180c6",
+          "spec": {
+            "url": "/home/zxcfdcmv/.local/share/mint/loader/mint_loader.dll"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "id": "84625ab0a2a512ab678e638af0329ea6",
+          "spec": {
+            "url": "https://mod.io/g/drg/m/vons-cavegen-expansion#6091254"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "id": "2cbfdf778646d7d58a9dba1869d1835e",
+          "spec": {
+            "url": "https://mod.io/g/drg/m/auto-promotion#6615686"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "id": "fe0062a28e24ef354b6eb6ad2a3fd16f",
+          "spec": {
+            "url": "https://mod.io/g/drg/m/instant-terrain-scanner#6616530"
+          },
+          "required": false,
+          "enabled": true
+        },
+        {
+          "id": "88698a4f4341b3c895b34f53bfdcc375",
           "spec": {
             "url": "https://mod.io/g/drg/m/quick-return#6534116"
           },
@@ -1803,6 +2093,7 @@
           "enabled": true
         },
         {
+          "id": "df83b26f0ee0ed6628c5a5e843106213",
           "spec": {
             "url": "https://mod.io/g/drg/m/instant-defrosting-and-infection-cleansing#5097191"
           },
@@ -1810,6 +2101,7 @@
           "enabled": true
         },
         {
+          "id": "bff9bf1a724a56b0b5469aca1d2c61e2",
           "spec": {
             "url": "https://mod.io/g/drg/m/colette-shooting-heat-reduction#4706558"
           },
@@ -1817,6 +2109,7 @@
           "enabled": true
         },
         {
+          "id": "52b04cfa05a2b736519ef6f3ef2e0d5f",
           "spec": {
             "url": "https://mod.io/g/drg/m/cooldown-buff-timers-hud-hud#6607656"
           },
@@ -1824,6 +2117,7 @@
           "enabled": true
         },
         {
+          "id": "86933ea0a9f3fe4293d1d7a136d7b783",
           "spec": {
             "url": "https://mod.io/g/drg/m/doom-music-pack#6483636"
           },
@@ -1831,6 +2125,7 @@
           "enabled": true
         },
         {
+          "id": "f978c27d58049bd1d48edb0fa8e8b61a",
           "spec": {
             "url": "https://mod.io/g/drg/m/azukisan-lootbug#4035170"
           },
@@ -1838,6 +2133,7 @@
           "enabled": true
         },
         {
+          "id": "0ce02edf6758d7998cadfe7252f7452c",
           "spec": {
             "url": "https://mod.io/g/drg/m/crossbow-bolt-icon#6606361"
           },
@@ -1845,6 +2141,7 @@
           "enabled": true
         },
         {
+          "id": "eaed134c5c5adf06d32fcd040d77fd01",
           "spec": {
             "url": "https://mod.io/g/drg/m/recharge-indicators#6606726"
           },
@@ -1852,6 +2149,7 @@
           "enabled": true
         },
         {
+          "id": "074cb5e3f5cbd17d73782d9431dd1d7c",
           "spec": {
             "url": "https://mod.io/g/drg/m/m1000-full-auto-default-b#6603283"
           },
@@ -1860,6 +2158,7 @@
           "priority": 10
         },
         {
+          "id": "17ec7e56949bef4742979f73dc555279",
           "spec": {
             "url": "https://mod.io/g/drg/m/collision-trigger-thin-containment-field#6601235"
           },
@@ -1867,6 +2166,7 @@
           "enabled": true
         },
         {
+          "id": "a2b1521897f92fe074cbcab60a41b7fc",
           "spec": {
             "url": "https://mod.io/g/drg/m/better-lok-indicator#4012965"
           },
@@ -1874,6 +2174,7 @@
           "enabled": true
         },
         {
+          "id": "88c3bf651514d9f73059f4404f5cf4af",
           "spec": {
             "url": "https://mod.io/g/drg/m/lok1-super-explosive-chemical-rounds#4390290"
           },
@@ -1882,6 +2183,7 @@
           "priority": 40
         },
         {
+          "id": "710f62ae04fbfd622c70313562c16528",
           "spec": {
             "url": "https://mod.io/g/drg/m/double-overclock-for-warthog-auto-210#6577135"
           },
@@ -1889,6 +2191,7 @@
           "enabled": true
         },
         {
+          "id": "8c796371002dd91240188602ab25bebe",
           "spec": {
             "url": "https://mod.io/g/drg/m/specific-music-framework#2597332"
           },
@@ -1896,6 +2199,7 @@
           "enabled": true
         },
         {
+          "id": "0e1a479f1824489950d5bcc7dc05bf5e",
           "spec": {
             "url": "https://mod.io/g/drg/m/exit-drop-pod-marker-bell#6598784"
           },
@@ -1903,6 +2207,7 @@
           "enabled": true
         },
         {
+          "id": "9273602434307e32f23a666093349d94",
           "spec": {
             "url": "https://mod.io/g/drg/m/highlight-pumpjacks-while-building#6589711"
           },
@@ -1910,6 +2215,7 @@
           "enabled": true
         },
         {
+          "id": "476eff37b5869935187235fb517b8c82",
           "spec": {
             "url": "https://mod.io/g/drg/m/satchel-qol#6582906"
           },
@@ -1917,6 +2223,7 @@
           "enabled": true
         },
         {
+          "id": "5f7fee7b16ab18e7a6ed6e7301900c88",
           "spec": {
             "url": "https://mod.io/g/drg/m/no-minigun-muzzle-flash#6587843"
           },
@@ -1924,6 +2231,7 @@
           "enabled": true
         },
         {
+          "id": "49fd931d8734cad73daed819efbba8e3",
           "spec": {
             "url": "https://mod.io/g/drg/m/no-ledge-grab-animation#6587692"
           },
@@ -1931,13 +2239,7 @@
           "enabled": true
         },
         {
-          "spec": {
-            "url": "https://mod.io/g/drg/m/leech-underlight#6587181"
-          },
-          "required": false,
-          "enabled": false
-        },
-        {
+          "id": "7a3064dc0836e5a69452eac511417059",
           "spec": {
             "url": "https://mod.io/g/drg/m/hazard-persistence-updated#6584526"
           },
@@ -1945,6 +2247,7 @@
           "enabled": true
         },
         {
+          "id": "9071675e641d718b6444f785518371df",
           "spec": {
             "url": "https://mod.io/g/drg/m/trick-shot-classic#6584545"
           },
@@ -1952,13 +2255,7 @@
           "enabled": true
         },
         {
-          "spec": {
-            "url": "https://mod.io/g/drg/m/shield-lifecycle-hud#6584662"
-          },
-          "required": false,
-          "enabled": false
-        },
-        {
+          "id": "ad0b8325bf46de4c09f0d201224cd8c9",
           "spec": {
             "url": "https://mod.io/g/drg/m/molly-route-preview#6584855"
           },
@@ -1966,6 +2263,7 @@
           "enabled": true
         },
         {
+          "id": "9ee222cf0411ca0c431a280f0cdee6c8",
           "spec": {
             "url": "https://mod.io/g/drg/m/buff-source-hud#6585199"
           },
@@ -1973,13 +2271,7 @@
           "enabled": true
         },
         {
-          "spec": {
-            "url": "https://mod.io/g/drg/m/fear-status-icons#6585513"
-          },
-          "required": false,
-          "enabled": false
-        },
-        {
+          "id": "3e90afe48f051f9efc3b4f9eea6024d6",
           "spec": {
             "url": "https://mod.io/g/drg/m/drill-no-overheat#4521883"
           },
@@ -1987,13 +2279,7 @@
           "enabled": true
         },
         {
-          "spec": {
-            "url": "https://mod.io/g/drg/m/more-fovfix#4398856"
-          },
-          "required": false,
-          "enabled": false
-        },
-        {
+          "id": "3556b97336e30deb1346cebc61b47820",
           "spec": {
             "url": "https://mod.io/g/drg/m/hurricanes-nitroglycerin-rounds-unnerfer#3212357"
           },
@@ -2001,6 +2287,7 @@
           "enabled": true
         },
         {
+          "id": "4c98339b0099af20418a4e56bb1c343b",
           "spec": {
             "url": "https://mod.io/g/drg/m/artillery-academy#4936476"
           },
@@ -2008,6 +2295,7 @@
           "enabled": true
         },
         {
+          "id": "389ac6f0322382b48492c279f09ea61d",
           "spec": {
             "url": "https://mod.io/g/drg/m/boss-bar-widgets#6519057"
           },
@@ -2015,13 +2303,7 @@
           "enabled": true
         },
         {
-          "spec": {
-            "url": "https://mod.io/g/drg/m/custom-boss-outlines#6582492"
-          },
-          "required": false,
-          "enabled": false
-        },
-        {
+          "id": "e5102b2ba2b449d7ce27aef0c90f4f2f",
           "spec": {
             "url": "https://mod.io/g/drg/m/vanity-restriction-eraser#3937482"
           },
@@ -2029,6 +2311,7 @@
           "enabled": true
         },
         {
+          "id": "1798ff76492bbd055aae609e10b2625a",
           "spec": {
             "url": "https://mod.io/g/drg/m/landing-countdown#6580645"
           },
@@ -2036,6 +2319,7 @@
           "enabled": true
         },
         {
+          "id": "d2f02ef7478f84402b3b924ea104591a",
           "spec": {
             "url": "https://mod.io/g/drg/m/defense-countdown#6580889"
           },
@@ -2043,13 +2327,7 @@
           "enabled": true
         },
         {
-          "spec": {
-            "url": "https://mod.io/g/drg/m/revive-invulnerability-hud#6583494"
-          },
-          "required": false,
-          "enabled": false
-        },
-        {
+          "id": "27d4807a4446e6a7c07b949220c9d7bf",
           "spec": {
             "url": "https://mod.io/g/drg/m/e-countdown#6581811"
           },
@@ -2057,6 +2335,7 @@
           "enabled": true
         },
         {
+          "id": "e4c3bf51404c2a46ee5ee5df1201f492",
           "spec": {
             "url": "https://mod.io/g/drg/m/rebindable-perks#6583624"
           },
@@ -2064,6 +2343,7 @@
           "enabled": true
         },
         {
+          "id": "6f44f6ffee73c66be1549f79b5d44bc3",
           "spec": {
             "url": "https://mod.io/g/drg/m/molly-ready-on-landing#6580913"
           },
@@ -2071,6 +2351,7 @@
           "enabled": true
         },
         {
+          "id": "d206c6405ab44b0572d6ba757c4cf386",
           "spec": {
             "url": "https://mod.io/g/drg/m/downed-mission-hud#6583653"
           },
@@ -2078,6 +2359,7 @@
           "enabled": true
         },
         {
+          "id": "aef3323608d9783df148a1f318793407",
           "spec": {
             "url": "https://mod.io/g/drg/m/deposit-to-moving-molly#6583833"
           },
@@ -2085,6 +2367,7 @@
           "enabled": true
         },
         {
+          "id": "d3d8e9e09d106c279e9ded6bf279773b",
           "spec": {
             "url": "https://mod.io/g/drg/m/better-build-inspector#6582497"
           },
@@ -2092,6 +2375,7 @@
           "enabled": true
         },
         {
+          "id": "05fbb5e04a3ec6db655a69bc324755dd",
           "spec": {
             "url": "https://mod.io/g/drg/m/flat-driller-flameicesludge#6578195"
           },
@@ -2099,13 +2383,7 @@
           "enabled": true
         },
         {
-          "spec": {
-            "url": "https://mod.io/g/drg/m/visible-inker#6578298"
-          },
-          "required": false,
-          "enabled": false
-        },
-        {
+          "id": "8074b50f40368bbf167e2c37c883261a",
           "spec": {
             "url": "https://mod.io/g/drg/m/display-events-updated-sandbox#6579235"
           },
@@ -2113,6 +2391,7 @@
           "enabled": true
         },
         {
+          "id": "db830f1d18f138202a88866120b82cfa",
           "spec": {
             "url": "https://mod.io/g/drg/m/clutter-be-gone-continued#6579354"
           },
@@ -2120,6 +2399,7 @@
           "enabled": true
         },
         {
+          "id": "8d3d8dd2b05852d1d54f02d177a33228",
           "spec": {
             "url": "https://mod.io/g/drg/m/scalebramble-group-ping#6579763"
           },
@@ -2127,6 +2407,7 @@
           "enabled": true
         },
         {
+          "id": "92f5ca762155f3b2f5a776f33bd09592",
           "spec": {
             "url": "https://mod.io/g/drg/m/better-pingtotext#6580511"
           },
@@ -2134,6 +2415,7 @@
           "enabled": true
         },
         {
+          "id": "672f32d53c7bb6bd1d5a477565ce89b8",
           "spec": {
             "url": "https://mod.io/g/drg/m/salvage-objective-outline#6580581"
           },
@@ -2141,6 +2423,7 @@
           "enabled": true
         },
         {
+          "id": "5ebc2c4551b30f74e48d2557c7f0d42e",
           "spec": {
             "url": "https://mod.io/g/drg/m/no-shoutbox#3794772"
           },
@@ -2148,6 +2431,7 @@
           "enabled": true
         },
         {
+          "id": "857205d253b0fbfe0f198b5013392d9f",
           "spec": {
             "url": "https://mod.io/g/drg/m/stay-in-my-hands#5902515"
           },
@@ -2155,6 +2439,7 @@
           "enabled": true
         },
         {
+          "id": "853372816fd5e49b0d33e779e21cd09b",
           "spec": {
             "url": "https://mod.io/g/drg/m/no-more-subata-rsi#1146592"
           },
@@ -2162,6 +2447,7 @@
           "enabled": true
         },
         {
+          "id": "a8750b84436bd2efebb89e91f2cb44cb",
           "spec": {
             "url": "https://mod.io/g/drg/m/autofire-boomstick#4159806"
           },
@@ -2169,6 +2455,7 @@
           "enabled": true
         },
         {
+          "id": "43d6fe8930a20d8bb6ab100c724db3e1",
           "spec": {
             "url": "https://mod.io/g/drg/m/autofire-burstpistol#4159797"
           },
@@ -2176,6 +2463,7 @@
           "enabled": true
         },
         {
+          "id": "f027f55f2fb7e809c3eae6954a629b2d",
           "spec": {
             "url": "https://mod.io/g/drg/m/autofire-revolver#4159793"
           },
@@ -2183,6 +2471,7 @@
           "enabled": true
         },
         {
+          "id": "23a8d3ac22700d9c11ea6c95f6a48840",
           "spec": {
             "url": "https://mod.io/g/drg/m/autofire-breachcutter#4159784"
           },
@@ -2190,6 +2479,7 @@
           "enabled": true
         },
         {
+          "id": "3500e6ebc5d6e201ae31647e1dab1a33",
           "spec": {
             "url": "https://mod.io/g/drg/m/autofire-warthog#4142581"
           },
@@ -2197,6 +2487,7 @@
           "enabled": true
         },
         {
+          "id": "b524efd38cd62d5e2e9ffed1ccf5a629",
           "spec": {
             "url": "https://mod.io/g/drg/m/smart-hurricane#4483171"
           },
@@ -2204,6 +2495,7 @@
           "enabled": true
         },
         {
+          "id": "3222c3300e1e34aa73d3f82656cf34da",
           "spec": {
             "url": "https://mod.io/g/drg/m/double-minigun-ammo#6369738"
           },
@@ -2211,6 +2503,7 @@
           "enabled": true
         },
         {
+          "id": "3a6cb43a05655b9312b391e624feb228",
           "spec": {
             "url": "https://mod.io/g/drg/m/drak-no-overheat#4450173"
           },
@@ -2218,6 +2511,7 @@
           "enabled": true
         },
         {
+          "id": "81c70a6f89b2ed0c11db6fdd9a1d8c64",
           "spec": {
             "url": "https://mod.io/g/drg/m/brighter-emdmcao-indicators#4755799"
           },
@@ -2225,6 +2519,7 @@
           "enabled": true
         },
         {
+          "id": "048f8e546c10024cf804a0b8e03a9083",
           "spec": {
             "url": "https://mod.io/g/drg/m/zoom-toggle#4752497"
           },
@@ -2232,6 +2527,7 @@
           "enabled": true
         },
         {
+          "id": "b0cb4d357d9593d2e126a7ff2b1317a3",
           "spec": {
             "url": "https://mod.io/g/drg/m/no-space-rig-doors#4786679"
           },
@@ -2239,6 +2535,7 @@
           "enabled": true
         },
         {
+          "id": "5b13a970a93fe2bbc359cf23368915eb",
           "spec": {
             "url": "https://mod.io/g/drg/m/power-pickaxe-attack-animation-skipcancel#4937276"
           },
@@ -2246,6 +2543,7 @@
           "enabled": true
         },
         {
+          "id": "27dfa9d37b9c7b341a7c2181596dbca7",
           "spec": {
             "url": "https://mod.io/g/drg/m/wave-cooker-fps-optimization#6574551"
           },
@@ -2253,6 +2551,7 @@
           "enabled": true
         },
         {
+          "id": "bd2b4f64a69b52a3ecdbfdec4006b305",
           "spec": {
             "url": "https://mod.io/g/drg/m/auto-jump#6573967"
           },
@@ -2260,6 +2559,7 @@
           "enabled": true
         },
         {
+          "id": "e7edd7d5e3d112b00fba47aab94742a2",
           "spec": {
             "url": "https://mod.io/g/drg/m/drill-engine-health#4227878"
           },
@@ -2267,6 +2567,7 @@
           "enabled": true
         },
         {
+          "id": "57c37c2fbce52b8e9ca89386af95c7ad",
           "spec": {
             "url": "https://mod.io/g/drg/m/mits-mule-indicators#5037721"
           },
@@ -2274,6 +2575,7 @@
           "enabled": true
         },
         {
+          "id": "4b66bd50c8222c2a29b26b4227457f38",
           "spec": {
             "url": "https://mod.io/g/drg/m/mits-mod-manager#4986078"
           },
@@ -2281,6 +2583,7 @@
           "enabled": true
         },
         {
+          "id": "113b835855cc2af83f16a510e178e856",
           "spec": {
             "url": "https://mod.io/g/drg/m/ranged-attack-indicator#4780137"
           },
@@ -2288,6 +2591,7 @@
           "enabled": false
         },
         {
+          "id": "5f1b9fab304119c8004a45e43b001e71",
           "spec": {
             "url": "https://mod.io/g/drg/m/quick-terminal-navigation#4443136"
           },
@@ -2295,6 +2599,7 @@
           "enabled": true
         },
         {
+          "id": "f7c05aec4031a41b8e78f28bd8fdaf1e",
           "spec": {
             "url": "https://mod.io/g/drg/m/player-vitals#6573600"
           },
@@ -2302,13 +2607,7 @@
           "enabled": true
         },
         {
-          "spec": {
-            "url": "https://mod.io/g/drg/m/all-perks#6435862"
-          },
-          "required": false,
-          "enabled": false
-        },
-        {
+          "id": "de5756c46be383c79716f62fa9beafac",
           "spec": {
             "url": "https://mod.io/g/drg/m/objective-mineral-tracker#6386833"
           },
@@ -2316,6 +2615,7 @@
           "enabled": true
         },
         {
+          "id": "740154b626007a892177949b1033ac8f",
           "spec": {
             "url": "https://mod.io/g/drg/m/liquid-courage-instant#6571747"
           },
@@ -2323,13 +2623,7 @@
           "enabled": true
         },
         {
-          "spec": {
-            "url": "https://mod.io/g/drg/m/axe-locator#4691697"
-          },
-          "required": false,
-          "enabled": false
-        },
-        {
+          "id": "a6edfe52158e9d5a9ce0b00d80e2f230",
           "spec": {
             "url": "https://mod.io/g/drg/m/sigs-gunner-tweaks#4131499"
           },
@@ -2337,6 +2631,7 @@
           "enabled": true
         },
         {
+          "id": "e4777afe7eaba1c5db7c2a7196e5f2af",
           "spec": {
             "url": "https://mod.io/g/drg/m/zipline-faster-acceleration#2947767"
           },
@@ -2344,6 +2639,7 @@
           "enabled": true
         },
         {
+          "id": "b3ea397916ed8c86ceea8be314395cc1",
           "spec": {
             "url": "https://mod.io/g/drg/m/driller-vision-approved1#5079941"
           },
@@ -2351,6 +2647,7 @@
           "enabled": true
         },
         {
+          "id": "8584d2a54756c07d3bb35760f2415a12",
           "spec": {
             "url": "https://mod.io/g/drg/m/adjustable-arsenal#6408975"
           },
@@ -2358,6 +2655,7 @@
           "enabled": true
         },
         {
+          "id": "5ecfebe0202ba5badee9e8eb0b50d3c4",
           "spec": {
             "url": "https://mod.io/g/drg/m/overcharge-stack#6566415"
           },
@@ -2365,6 +2663,7 @@
           "enabled": true
         },
         {
+          "id": "f73b767bcc78838bbe4fa7defc15fc4e",
           "spec": {
             "url": "https://mod.io/g/drg/m/season-challenges-expanded#4102694"
           },
@@ -2372,6 +2671,7 @@
           "enabled": true
         },
         {
+          "id": "a2b2be1241eb0a9f9410f1d8c93bd534",
           "spec": {
             "url": "https://mod.io/g/drg/m/always-sprint#6488376"
           },
@@ -2379,13 +2679,7 @@
           "enabled": true
         },
         {
-          "spec": {
-            "url": "https://mod.io/g/drg/m/proficiency-fusion#6571189"
-          },
-          "required": false,
-          "enabled": false
-        },
-        {
+          "id": "116834ddcf78a0342273ac1aa53f324d",
           "spec": {
             "url": "https://mod.io/g/drg/m/remove-liquid-courage-dizziness1#6571134"
           },
@@ -2393,6 +2687,7 @@
           "enabled": true
         },
         {
+          "id": "15cfde75b7eff9cf707ad0d895b95754",
           "spec": {
             "url": "https://mod.io/g/drg/m/rig-board#6402495"
           },
@@ -2400,6 +2695,7 @@
           "enabled": true
         },
         {
+          "id": "1da6bf7617b8688b62be257da6f78fa4",
           "spec": {
             "url": "https://mod.io/g/drg/m/mission-dispatch#6401025"
           },
@@ -2407,13 +2703,7 @@
           "enabled": true
         },
         {
-          "spec": {
-            "url": "https://mod.io/g/drg/m/m10001#6571591"
-          },
-          "required": true,
-          "enabled": false
-        },
-        {
+          "id": "6d518c7b11b2a00bd857ae6f3a3acee9",
           "spec": {
             "url": "https://mod.io/g/drg/m/beard-sense#6548939"
           },
@@ -2421,6 +2711,7 @@
           "enabled": false
         },
         {
+          "id": "627e6c9fe516380e092d352298244a47",
           "spec": {
             "url": "https://mod.io/g/drg/m/instant-enemy-health-bar#6571561"
           },
@@ -2428,6 +2719,7 @@
           "enabled": true
         },
         {
+          "id": "a394b299674273684f4b209395b87c5c",
           "spec": {
             "url": "https://mod.io/g/drg/m/super-pickaxe#5639399"
           },
@@ -2435,6 +2727,7 @@
           "enabled": true
         },
         {
+          "id": "bb4673846dcddb73bf115f9619dd694c",
           "spec": {
             "url": "https://mod.io/g/drg/m/lok-1-smtos-by-stark12#4375643"
           },
@@ -2443,6 +2736,7 @@
           "priority": 100
         },
         {
+          "id": "057535491d8edc259c0dcbd4a9ab758c",
           "spec": {
             "url": "https://mod.io/g/drg/m/minecraft-eating-sfx-for-supply-pod#2884000"
           },
@@ -2450,6 +2744,7 @@
           "enabled": true
         },
         {
+          "id": "830baedfacb65d92c2fa2dfcf59f270d",
           "spec": {
             "url": "https://mod.io/g/drg/m/138minecraft-item-pickup-sfx#3193061"
           },
@@ -2457,6 +2752,7 @@
           "enabled": true
         },
         {
+          "id": "916d8250b7b04efb7df3707109a0cd27",
           "spec": {
             "url": "https://mod.io/g/drg/m/minecraft-terrain-destruction-sounds#1490420"
           },
@@ -2464,6 +2760,7 @@
           "enabled": true
         },
         {
+          "id": "f9ec3bbb5248f4e126e325f69d1968e8",
           "spec": {
             "url": "https://mod.io/g/drg/m/removed-terrain-destruction-particles-season-7#6559419"
           },
@@ -2471,6 +2768,7 @@
           "enabled": true
         },
         {
+          "id": "43e6eb3e739d9d2ea0b718610ded17c5",
           "spec": {
             "url": "https://mod.io/g/drg/m/chat-head#6559295"
           },
@@ -2478,6 +2776,7 @@
           "enabled": true
         },
         {
+          "id": "3fda087ff1b497866e2bce6035560db4",
           "spec": {
             "url": "https://mod.io/g/drg/m/useful-waypoints#6559899"
           },
@@ -2485,6 +2784,7 @@
           "enabled": true
         },
         {
+          "id": "e8ba9eda70070e7dd5a8393be31812b7",
           "spec": {
             "url": "https://mod.io/g/drg/m/heartstone-fight-tracker#6533290"
           },
@@ -2492,6 +2792,7 @@
           "enabled": true
         },
         {
+          "id": "e1e56d30db7f00a18a2597ad21e847f9",
           "spec": {
             "url": "https://mod.io/g/drg/m/caretaker-fight-tracker#6535226"
           },
@@ -2499,6 +2800,7 @@
           "enabled": true
         },
         {
+          "id": "4780cf335743395dcf469dd501499364",
           "spec": {
             "url": "https://mod.io/g/drg/m/improved-flares#6379325"
           },
@@ -2506,6 +2808,7 @@
           "enabled": true
         },
         {
+          "id": "d7fed9274a2451c2281d43979f98a591",
           "spec": {
             "url": "https://mod.io/g/drg/m/ammo-indicator#4252331"
           },
@@ -2514,6 +2817,7 @@
           "priority": 10
         },
         {
+          "id": "eded61944c2513ae65ef2056fac6262a",
           "spec": {
             "url": "https://mod.io/g/drg/m/auto-recall-sentry#3796501"
           },
@@ -2521,6 +2825,7 @@
           "enabled": true
         },
         {
+          "id": "74670686ca194bc09f509f93d2dcbf27",
           "spec": {
             "url": "https://mod.io/g/drg/m/adjustable-flashlight#6384874"
           },
@@ -2528,6 +2833,7 @@
           "enabled": true
         },
         {
+          "id": "8b3c87c4a2ebc173bd7e664a5926e15c",
           "spec": {
             "url": "https://mod.io/g/drg/m/weapons-in-space-rig#1533287"
           },
@@ -2535,6 +2841,7 @@
           "enabled": false
         },
         {
+          "id": "335a0abd9569209b95f0d03842c2dfe1",
           "spec": {
             "url": "https://mod.io/g/drg/m/na269951#6542690"
           },
@@ -2542,6 +2849,7 @@
           "enabled": true
         },
         {
+          "id": "3470ac2420f4dd7b440e79e1ac25b40b",
           "spec": {
             "url": "https://mod.io/g/drg/m/flat-ores1#6520428"
           },
@@ -2549,6 +2857,7 @@
           "enabled": true
         },
         {
+          "id": "7d23738ae9e49c4d562d8b842ac3d8fc",
           "spec": {
             "url": "https://mod.io/g/drg/m/basically-no-autocannon-recoil#6208634"
           },
@@ -2556,6 +2865,7 @@
           "enabled": true
         },
         {
+          "id": "4edc5442241fb618b7c312a1cb192550",
           "spec": {
             "url": "https://mod.io/g/drg/m/automatic-explosive-chemical-rounds#6334837"
           },
@@ -2564,13 +2874,7 @@
           "priority": 40
         },
         {
-          "spec": {
-            "url": "https://mod.io/g/drg/m/enemy-wave-indicator#6367789"
-          },
-          "required": true,
-          "enabled": false
-        },
-        {
+          "id": "e8d90870798836eda6140f4c51cd3d36",
           "spec": {
             "url": "https://mod.io/g/drg/m/heat-crosshair#6437540"
           },
@@ -2578,6 +2882,7 @@
           "enabled": true
         },
         {
+          "id": "f29f1a83a383dc83350dacb1091bccf4",
           "spec": {
             "url": "https://mod.io/g/drg/m/random-weapon-inspect#6462086"
           },
@@ -2585,6 +2890,7 @@
           "enabled": true
         },
         {
+          "id": "12a7298706c710d4a7c446f9dd5d9d7f",
           "spec": {
             "url": "https://mod.io/g/drg/m/fov-sensitivity-fix#6467719"
           },
@@ -2592,6 +2898,7 @@
           "enabled": true
         },
         {
+          "id": "61c276d03c351975cb00992e40920c36",
           "spec": {
             "url": "https://mod.io/g/drg/m/target-outlines#6468779"
           },
@@ -2599,6 +2906,7 @@
           "enabled": true
         },
         {
+          "id": "fb5596c00ff52a41e259a0e380765b51",
           "spec": {
             "url": "https://mod.io/g/drg/m/low-poly-enemies-updated#6477428"
           },
@@ -2606,6 +2914,7 @@
           "enabled": true
         },
         {
+          "id": "25fcb9cd043ac083808511c1775a8dc8",
           "spec": {
             "url": "https://mod.io/g/drg/m/ultra-performance#6476415"
           },
@@ -2613,6 +2922,7 @@
           "enabled": true
         },
         {
+          "id": "47da097b2ee40343f9b74e154e309734",
           "spec": {
             "url": "https://mod.io/g/drg/m/squad-vitals-resources-hud1#6488331"
           },
@@ -2620,6 +2930,7 @@
           "enabled": true
         },
         {
+          "id": "c72eb2f0d4f71c472c16d12b518965ac",
           "spec": {
             "url": "https://mod.io/g/drg/m/can-look-away-while-holding-e#6502363"
           },
@@ -2627,6 +2938,7 @@
           "enabled": true
         },
         {
+          "id": "ccdbcf91bb0e86f982e0c9e285248e04",
           "spec": {
             "url": "https://mod.io/g/drg/m/consumables-and-collectibles-on-terrain-scanner#4704425"
           },
@@ -2634,6 +2946,7 @@
           "enabled": true
         },
         {
+          "id": "11c658f599210f51db94d09bd164cd96",
           "spec": {
             "url": "https://mod.io/g/drg/m/reduced-hold-for-hell#4056424"
           },
@@ -2641,6 +2954,7 @@
           "enabled": true
         },
         {
+          "id": "bc8cb070bc9f8ec4fe73dc68880e1b8e",
           "spec": {
             "url": "https://mod.io/g/drg/m/weapon-skin-transfer#3418474"
           },
@@ -2648,6 +2962,7 @@
           "enabled": true
         },
         {
+          "id": "9538d267cffb0461b3813df8a1ec44f8",
           "spec": {
             "url": "https://mod.io/g/drg/m/equippable-hospital-gown#2435073"
           },
@@ -2655,6 +2970,7 @@
           "enabled": true
         },
         {
+          "id": "8ed2337617e6ec1ed9d48cc6508d5b19",
           "spec": {
             "url": "https://mod.io/g/drg/m/simple-circle-for-conductor-add-on#5292722"
           },
@@ -2662,6 +2978,7 @@
           "enabled": true
         },
         {
+          "id": "c6557c5453c15c8e9fd86e7d5f12bd7a",
           "spec": {
             "url": "https://mod.io/g/drg/m/rsh-12#5991956"
           },
@@ -2669,6 +2986,7 @@
           "enabled": true
         },
         {
+          "id": "aae325855ed5d19156dd0f875df9052c",
           "spec": {
             "url": "https://mod.io/g/drg/m/electrics-hyper-weapon-skin-pack#5551759"
           },
@@ -2676,6 +2994,7 @@
           "enabled": true
         },
         {
+          "id": "c96027ca38f08521051c860b6fa78790",
           "spec": {
             "url": "https://mod.io/g/drg/m/heavy-object-throw-animation-skipcancel#4937311"
           },
@@ -2683,6 +3002,7 @@
           "enabled": true
         },
         {
+          "id": "be8db4f349030850cab8f50e4adc1524",
           "spec": {
             "url": "https://mod.io/g/drg/m/beer-vip#5311493"
           },
@@ -2690,6 +3010,7 @@
           "enabled": true
         },
         {
+          "id": "700463808da5b7a682910feab735cbc5",
           "spec": {
             "url": "https://mod.io/g/drg/m/no-gravity-of-scorching-tide#5206171"
           },
@@ -2697,6 +3018,7 @@
           "enabled": true
         },
         {
+          "id": "6b4bb67f2076acf988deb50e21bc03fa",
           "spec": {
             "url": "https://mod.io/g/drg/m/sightinformation#5835440"
           },
@@ -2704,6 +3026,7 @@
           "enabled": true
         },
         {
+          "id": "2f5d4043fa5079757fbb650966eb27de",
           "spec": {
             "url": "https://mod.io/g/drg/m/fixed-drop-pod-collision#5194088"
           },
@@ -2711,6 +3034,7 @@
           "enabled": true
         },
         {
+          "id": "92d1bf8ca7c60618a0c9f82ca153a4bc",
           "spec": {
             "url": "https://mod.io/g/drg/m/resinite-locator#5746654"
           },
@@ -2718,6 +3042,7 @@
           "enabled": true
         },
         {
+          "id": "5fc3b28c1b2298e4858e82907c13a630",
           "spec": {
             "url": "https://mod.io/g/drg/m/overcharger-indicator#3513258"
           },
@@ -2725,6 +3050,7 @@
           "enabled": false
         },
         {
+          "id": "6f4b8135a53bcecc605c63ca8cbdb308",
           "spec": {
             "url": "https://mod.io/g/drg/m/na89101#3993892"
           },
@@ -2732,6 +3058,7 @@
           "enabled": true
         },
         {
+          "id": "79a7c2c48ed77d02c358926a9bf9cc06",
           "spec": {
             "url": "https://mod.io/g/drg/m/skin-transfer-to-grenades#4005366"
           },
@@ -2739,6 +3066,7 @@
           "enabled": true
         },
         {
+          "id": "cd3137a987db0a403265dfeff36d9e95",
           "spec": {
             "url": "https://mod.io/g/drg/m/using-monitor#4291811"
           },
@@ -2746,6 +3074,7 @@
           "enabled": true
         },
         {
+          "id": "bbcb21dc6baf893e62526b13b9add32c",
           "spec": {
             "url": "https://mod.io/g/drg/m/deep-dive-information#4485354"
           },
@@ -2753,6 +3082,7 @@
           "enabled": true
         },
         {
+          "id": "0fafc17d4c7e9f22eddd56c5ad662af4",
           "spec": {
             "url": "https://mod.io/g/drg/m/skin-transfer-to-class-traversal-tools#3978099"
           },
@@ -2760,6 +3090,7 @@
           "enabled": true
         },
         {
+          "id": "608e860c495e0958089116cf524d8131",
           "spec": {
             "url": "https://mod.io/g/drg/m/modified-gunner-shield-effect#3029397"
           },
@@ -2767,6 +3098,7 @@
           "enabled": true
         },
         {
+          "id": "cf49e410e455f3c5c95189c7e51b4550",
           "spec": {
             "url": "https://mod.io/g/drg/m/ghost-ship#1928574"
           },
@@ -2774,6 +3106,7 @@
           "enabled": true
         },
         {
+          "id": "8db7b2478b70de9cb8f4baa276fc357a",
           "spec": {
             "url": "https://mod.io/g/drg/m/accurate-autocannon1#4112529"
           },
@@ -2781,6 +3114,7 @@
           "enabled": true
         },
         {
+          "id": "3b0cda4cc61d6b096438097e5cda9915",
           "spec": {
             "url": "https://mod.io/g/drg/m/autocannon-neurotoxin-100-poisons100#4693724"
           },
@@ -2788,6 +3122,7 @@
           "enabled": true
         },
         {
+          "id": "63f25f679507b67e6acc70b9c7bb7e8c",
           "spec": {
             "url": "https://mod.io/g/drg/m/mineral-radar#4879207"
           },
@@ -2795,6 +3130,7 @@
           "enabled": true
         },
         {
+          "id": "8bc48af915be0a4d6af56496bcaac5cf",
           "spec": {
             "url": "https://mod.io/g/drg/m/mission-objective-marker#5182044"
           },
@@ -2802,6 +3138,7 @@
           "enabled": true
         },
         {
+          "id": "ce26e842718791248a5deed2314c9532",
           "spec": {
             "url": "https://mod.io/g/drg/m/shield-preview#4205463"
           },
@@ -2809,6 +3146,7 @@
           "enabled": true
         },
         {
+          "id": "33095ab11128d15b975fcf5e5ae3765d",
           "spec": {
             "url": "https://mod.io/g/drg/m/one-click-promotion#3831807"
           },
@@ -2816,6 +3154,7 @@
           "enabled": true
         },
         {
+          "id": "51dcbab69a5b3937f0fd5bf3200b6a1e",
           "spec": {
             "url": "https://mod.io/g/drg/m/more-flares#1164708"
           },
@@ -2823,6 +3162,7 @@
           "enabled": true
         },
         {
+          "id": "08dea70abc737d774f3dfa23f88e96bd",
           "spec": {
             "url": "https://mod.io/g/drg/m/simplemissiontimer#1605951"
           },
@@ -2830,6 +3170,7 @@
           "enabled": true
         },
         {
+          "id": "1d5b2d573e50f937a6f0374445f8391e",
           "spec": {
             "url": "https://mod.io/g/drg/m/clearer-laser-pointer#4141804"
           },
@@ -2837,6 +3178,7 @@
           "enabled": true
         },
         {
+          "id": "5446b5337df364fd1d22ede235ba5d52",
           "spec": {
             "url": "https://mod.io/g/drg/m/ping-longer#1146573"
           },
@@ -2844,6 +3186,7 @@
           "enabled": true
         },
         {
+          "id": "c3bc25019af36cd65109bda06cc39cd2",
           "spec": {
             "url": "https://mod.io/g/drg/m/visible-weapon-ranges#4190463"
           },
@@ -2851,6 +3194,7 @@
           "enabled": true
         },
         {
+          "id": "a7308440076e95f38defbb1a820454c5",
           "spec": {
             "url": "https://mod.io/g/drg/m/fat-boy-sphere#4704370"
           },
@@ -2858,6 +3202,7 @@
           "enabled": true
         },
         {
+          "id": "2171cf7ca0f3a4cac212791798e7cabf",
           "spec": {
             "url": "https://mod.io/g/drg/m/power-attack-100-stun-chance#4525895"
           },
@@ -2865,6 +3210,7 @@
           "enabled": true
         },
         {
+          "id": "e0139197d8e09b187efdae865ed9d30c",
           "spec": {
             "url": "https://mod.io/g/drg/m/buy-oc#5783481"
           },
@@ -2872,6 +3218,7 @@
           "enabled": true
         },
         {
+          "id": "040a737656d1780395e6b71fb27f6778",
           "spec": {
             "url": "https://mod.io/g/drg/m/no-cluster-munitions-carve#4078807"
           },
@@ -2879,6 +3226,7 @@
           "enabled": true
         },
         {
+          "id": "6548222a49cf9614e4ad60d188e5786f",
           "spec": {
             "url": "https://mod.io/g/drg/m/minigun-rotary-overdrive-200-coolant#4704096"
           },
@@ -2886,6 +3234,7 @@
           "enabled": true
         },
         {
+          "id": "bfd78329f5dcc327ace36fee9acbb99f",
           "spec": {
             "url": "https://mod.io/g/drg/m/minigun-rotary-overdrive-heats-up-fast#4738247"
           },
@@ -2893,6 +3242,7 @@
           "enabled": true
         },
         {
+          "id": "1c925d55d60a0f7f47d6310e0e9c9b78",
           "spec": {
             "url": "https://mod.io/g/drg/m/hook-ready#4968755"
           },
@@ -2900,6 +3250,7 @@
           "enabled": true
         },
         {
+          "id": "f33791660b1102c040e25cd4150a9daf",
           "spec": {
             "url": "https://mod.io/g/drg/m/recoilless-weapon#4203253"
           },
@@ -2907,6 +3258,7 @@
           "enabled": true
         },
         {
+          "id": "cbc5cb524db2bb3efee961c78d5afc90",
           "spec": {
             "url": "https://mod.io/g/drg/m/the-third-eye#5777473"
           },
@@ -2914,6 +3266,7 @@
           "enabled": true
         },
         {
+          "id": "fc823ba5ec39ea685de3133468d8341e",
           "spec": {
             "url": "https://mod.io/g/drg/m/oc-rw#2916256"
           },
@@ -2921,6 +3274,7 @@
           "enabled": true
         },
         {
+          "id": "b694563bb85ddfb62615a1efc7fe65cd",
           "spec": {
             "url": "https://mod.io/g/drg/m/instant-equipment-switch#3484975"
           },
@@ -2928,6 +3282,7 @@
           "enabled": true
         },
         {
+          "id": "4299ca8bd9a9a1b4aafa106950eeee08",
           "spec": {
             "url": "https://mod.io/g/drg/m/let-there-be-light#1034830"
           },
@@ -2935,6 +3290,7 @@
           "enabled": true
         },
         {
+          "id": "70987d65783fe16146d583449e2d2694",
           "spec": {
             "url": "https://mod.io/g/drg/m/oc-reroll#4307350"
           },
@@ -2942,6 +3298,7 @@
           "enabled": true
         },
         {
+          "id": "44cc575c86b376f280be2988fb08a35c",
           "spec": {
             "url": "https://mod.io/g/drg/m/better-cracking-boots#3096163"
           },
@@ -2949,6 +3306,7 @@
           "enabled": true
         },
         {
+          "id": "fec2070daa136d778c770693e4f9379e",
           "spec": {
             "url": "https://mod.io/g/drg/m/customizable-weapon-fov#2334132"
           },
@@ -2956,6 +3314,7 @@
           "enabled": true
         },
         {
+          "id": "80f13281e2e75f540438f8e076749989",
           "spec": {
             "url": "https://mod.io/g/drg/m/minigun-bullet-hell-100-ricochet-rate100#4693639"
           },
@@ -2963,6 +3322,7 @@
           "enabled": true
         },
         {
+          "id": "1015f92a000cd67a127819b76e870169",
           "spec": {
             "url": "https://mod.io/g/drg/m/disable-molly-bet-c-collision#3853141"
           },
@@ -2970,6 +3330,7 @@
           "enabled": true
         },
         {
+          "id": "7d10e0912e5f5c052aeb640e9924fd7e",
           "spec": {
             "url": "https://mod.io/g/drg/m/quick-pickaxe#4119541"
           },
@@ -2977,6 +3338,7 @@
           "enabled": true
         },
         {
+          "id": "01942e054cdea74cb79ea59b0065accf",
           "spec": {
             "url": "https://mod.io/g/drg/m/detonator-range-indicator#4867090"
           },
@@ -2984,6 +3346,7 @@
           "enabled": true
         },
         {
+          "id": "de3afbc59e70b347afc26a26c518aefb",
           "spec": {
             "url": "https://mod.io/g/drg/m/dreadnought-attack-indicator#5019103"
           },
@@ -2991,6 +3354,7 @@
           "enabled": true
         },
         {
+          "id": "a0209361f08f21c3b298094a3b319109",
           "spec": {
             "url": "https://mod.io/g/drg/m/holding-reload-aint-it#4772490"
           },
@@ -2998,6 +3362,7 @@
           "enabled": true
         },
         {
+          "id": "7235309b64ff3c12827d026d47691a12",
           "spec": {
             "url": "https://mod.io/g/drg/m/pink-sugar#2463053"
           },
@@ -3005,6 +3370,7 @@
           "enabled": true
         },
         {
+          "id": "a432a1b6208e132cbc044af232dfb6de",
           "spec": {
             "url": "https://mod.io/g/drg/m/show-teammate-shield-above-healthbar#4755796"
           },
@@ -3012,6 +3378,7 @@
           "enabled": false
         },
         {
+          "id": "607b476b84b9f6e00a233326681d9b92",
           "spec": {
             "url": "https://mod.io/g/drg/m/custom-hitmarker#4385778"
           },
@@ -3019,6 +3386,7 @@
           "enabled": true
         },
         {
+          "id": "7e69690725e275b720aa9340e23be931",
           "spec": {
             "url": "https://mod.io/g/drg/m/fms-mod-kit#5098896"
           },
@@ -3026,6 +3394,7 @@
           "enabled": true
         },
         {
+          "id": "fa0c55aa50e14b173c358e465220ba6e",
           "spec": {
             "url": "https://mod.io/g/drg/m/dancer#2233686"
           },
@@ -3033,6 +3402,7 @@
           "enabled": true
         },
         {
+          "id": "afa31b00cc41f55410fb687978851671",
           "spec": {
             "url": "https://mod.io/g/drg/m/customizable#2478655"
           },
@@ -3040,6 +3410,7 @@
           "enabled": true
         },
         {
+          "id": "a3247c3d377bb66b082a5972df8614c8",
           "spec": {
             "url": "https://mod.io/g/drg/m/quick-enemy-ping3#4855526"
           },
@@ -3047,6 +3418,7 @@
           "enabled": true
         },
         {
+          "id": "125bbee98d483d6517a6802dd5907304",
           "spec": {
             "url": "https://mod.io/g/drg/m/sandbox-utilities#1897251"
           },
@@ -3054,6 +3426,7 @@
           "enabled": true
         },
         {
+          "id": "d17e3b69a87f47e4a7e3f9ba16c84af9",
           "spec": {
             "url": "https://mod.io/g/drg/m/blight-one-wireframe-camo#3851820"
           },
@@ -3061,6 +3434,7 @@
           "enabled": true
         },
         {
+          "id": "4996e463b5255c45077cc141a608cdd6",
           "spec": {
             "url": "https://mod.io/g/drg/m/all-previous-campaigns-available#3484419"
           },
@@ -3068,6 +3442,7 @@
           "enabled": true
         },
         {
+          "id": "3ca1676bde13cae532fdaefa9dc1efb9",
           "spec": {
             "url": "https://mod.io/g/drg/m/platform-placement-preview#1674997"
           },
@@ -3075,6 +3450,7 @@
           "enabled": true
         },
         {
+          "id": "5e9af16f24a9de27dfd5d4c87bf21bf1",
           "spec": {
             "url": "https://mod.io/g/drg/m/customizable-ally-outlines#1533299"
           },
@@ -3082,6 +3458,7 @@
           "enabled": false
         },
         {
+          "id": "03255de017fa2791af064df00bf2a84a",
           "spec": {
             "url": "https://mod.io/g/drg/m/boss-hp-bar-for-big-enemies#3074337"
           },
@@ -3089,6 +3466,7 @@
           "enabled": true
         },
         {
+          "id": "da36241408d99ae9b64b47df13c8e4aa",
           "spec": {
             "url": "https://mod.io/g/drg/m/auto-build-sentry#4056516"
           },
@@ -3096,6 +3474,7 @@
           "enabled": true
         },
         {
+          "id": "4e2e4e1ecea043f830f34fc77167430e",
           "spec": {
             "url": "https://mod.io/g/drg/m/lbs-base-kit#2986917"
           },
@@ -3103,6 +3482,7 @@
           "enabled": true
         },
         {
+          "id": "08b2d4da8ee09ec416134dfb6c34867b",
           "spec": {
             "url": "https://mod.io/g/drg/m/brighter-objects#1179441"
           },
@@ -3110,6 +3490,7 @@
           "enabled": true
         },
         {
+          "id": "a8432a2fad8bf14e240df9ce683ea9c3",
           "spec": {
             "url": "https://mod.io/g/drg/m/azusas-weapon-sound-pack#1888355"
           },
@@ -3117,6 +3498,7 @@
           "enabled": true
         },
         {
+          "id": "e7d79e7b2f5d99b83ea0c57c24b39f01",
           "spec": {
             "url": "https://mod.io/g/drg/m/fast-forging-continued#3350207"
           },
@@ -3124,6 +3506,7 @@
           "enabled": true
         },
         {
+          "id": "f1077e18671732a8cb6d3343b5a27e96",
           "spec": {
             "url": "https://mod.io/g/drg/m/better-spectator-reloaded#1877135"
           },
@@ -3131,6 +3514,7 @@
           "enabled": true
         },
         {
+          "id": "cfeea6a3f4b65f156e97a3277cdb83f9",
           "spec": {
             "url": "https://mod.io/g/drg/m/slighty-more-visible-stalker#4079107"
           },
@@ -3138,6 +3522,7 @@
           "enabled": true
         },
         {
+          "id": "60102b218a311476d4849c231a10c6e9",
           "spec": {
             "url": "https://mod.io/g/drg/m/pit-jaw-warning#5693342"
           },
@@ -3145,6 +3530,7 @@
           "enabled": false
         },
         {
+          "id": "6421afec3cca1b2e33af8e43dc4c81a9",
           "spec": {
             "url": "https://mod.io/g/drg/m/projectile-prediction-line-hotkey-z#3818129"
           },
@@ -3152,6 +3538,7 @@
           "enabled": true
         },
         {
+          "id": "c5f5fa65dce0a755152af82a305d6b61",
           "spec": {
             "url": "https://mod.io/g/drg/m/better-explosion-range-indicator#1831206"
           },
@@ -3159,6 +3546,7 @@
           "enabled": true
         },
         {
+          "id": "da83bbd35bb680459d021f71dd9e70a5",
           "spec": {
             "url": "https://mod.io/g/drg/m/platform-effect-indicator#1824234"
           },
@@ -3166,6 +3554,7 @@
           "enabled": true
         },
         {
+          "id": "19234258e75a1f455e8692000fba0069",
           "spec": {
             "url": "https://mod.io/g/drg/m/shredder-swarm-watcher#4459175"
           },
@@ -3173,6 +3562,7 @@
           "enabled": false
         },
         {
+          "id": "4709ec88f8672fde10dedef3399de997",
           "spec": {
             "url": "https://mod.io/g/drg/m/brighter-objects-add-on#1720132"
           },
@@ -3180,6 +3570,7 @@
           "enabled": true
         },
         {
+          "id": "1ee55e2fdadd63803920c496751820db",
           "spec": {
             "url": "https://mod.io/g/drg/m/remove-sludge-pump-goo#3278433"
           },
@@ -3187,6 +3578,7 @@
           "enabled": true
         },
         {
+          "id": "d5c561c14b15da93b061782ca881d37d",
           "spec": {
             "url": "https://mod.io/g/drg/m/reduced-cloud-opacity-remake#2145331"
           },
@@ -3194,6 +3586,7 @@
           "enabled": true
         },
         {
+          "id": "1cecd8bbe30103e23b7760652e18cd0f",
           "spec": {
             "url": "https://mod.io/g/drg/m/enemy-perf#5242198"
           },
@@ -3201,6 +3594,7 @@
           "enabled": true
         },
         {
+          "id": "74aba149f222541aeb94c1f4454ca2a7",
           "spec": {
             "url": "https://mod.io/g/drg/m/frozen-impact-particles-fps-fix#2285617"
           },
@@ -3208,6 +3602,7 @@
           "enabled": true
         },
         {
+          "id": "3057c568d2883403391db5a3d45cc812",
           "spec": {
             "url": "https://mod.io/g/drg/m/deep-scan-crystal-better-visibility#4061614"
           },
@@ -3215,6 +3610,7 @@
           "enabled": true
         },
         {
+          "id": "542a3ae72466dcfa8723fe6ee64afad9",
           "spec": {
             "url": "https://mod.io/g/drg/m/combined-resources#1863656"
           },
@@ -3222,6 +3618,7 @@
           "enabled": true
         },
         {
+          "id": "1b126bcbabfb17fdc22fcc55b7e7bd4d",
           "spec": {
             "url": "https://mod.io/g/drg/m/crossbow-bolt-indicator#4649771"
           },
@@ -3229,6 +3626,7 @@
           "enabled": true
         },
         {
+          "id": "8e6a5ee9ff2ebef63c894657c3c063e8",
           "spec": {
             "url": "https://mod.io/g/drg/m/show-materials-on-terrain-scanner#5569437"
           },
@@ -3236,6 +3634,7 @@
           "enabled": true
         },
         {
+          "id": "fbc591fc94902db3ab4dae2221d18fca",
           "spec": {
             "url": "https://mod.io/g/drg/m/priority-target#3853057"
           },
@@ -3243,6 +3642,7 @@
           "enabled": false
         },
         {
+          "id": "6a736a539cda8e84baf5b683cc668b50",
           "spec": {
             "url": "https://mod.io/g/drg/m/no-ragdolls#2121639"
           },
@@ -3250,6 +3650,7 @@
           "enabled": true
         },
         {
+          "id": "50ffb4256aacdab22679d7791544af87",
           "spec": {
             "url": "https://mod.io/g/drg/m/remove-jump-and-sprint-weapon-bobbing-fixed#3076498"
           },
@@ -3257,6 +3658,7 @@
           "enabled": true
         },
         {
+          "id": "b47556b6f9ccacab95d6484ecf3190bc",
           "spec": {
             "url": "https://mod.io/g/drg/m/shield-expiration-colors#4196154"
           },
@@ -3264,6 +3666,7 @@
           "enabled": true
         },
         {
+          "id": "16fe01b5e2c8c33b1e11d046a4410a99",
           "spec": {
             "url": "https://mod.io/g/drg/m/sgg-framework-files#3096846"
           },
@@ -3271,6 +3674,7 @@
           "enabled": true
         },
         {
+          "id": "fee4fb7ccd71889368b04696ffa35689",
           "spec": {
             "url": "https://mod.io/g/drg/m/quick-reload#3827985"
           },
@@ -3278,6 +3682,7 @@
           "enabled": true
         },
         {
+          "id": "e7a437f1aed2cf118de540037519df6d",
           "spec": {
             "url": "https://mod.io/g/drg/m/combined-presets#2814623"
           },
@@ -3285,6 +3690,7 @@
           "enabled": true
         },
         {
+          "id": "f5ca940d96c1b4ef84b894ad3b1b4bbb",
           "spec": {
             "url": "https://mod.io/g/drg/m/fast-deposit#3848288"
           },
@@ -3292,6 +3698,7 @@
           "enabled": true
         },
         {
+          "id": "9093d093e505bb9fe375876e854b2719",
           "spec": {
             "url": "https://mod.io/g/drg/m/brighter-deep-scan#4144632"
           },
@@ -3299,6 +3706,7 @@
           "enabled": true
         },
         {
+          "id": "42841cb535b58a4d3f1a97cf82367367",
           "spec": {
             "url": "https://mod.io/g/drg/m/grappling-when-okay#4183414"
           },
@@ -3306,6 +3714,7 @@
           "enabled": true
         },
         {
+          "id": "ab1a7689768361b3f393b0478bdc606b",
           "spec": {
             "url": "https://mod.io/g/drg/m/death-marker#3035859"
           },
@@ -3313,6 +3722,7 @@
           "enabled": true
         },
         {
+          "id": "a60c35f1e9826c200e08bab03bb3ac33",
           "spec": {
             "url": "https://mod.io/g/drg/m/cave-leech-loudencer#3451090"
           },
@@ -3320,6 +3730,7 @@
           "enabled": true
         },
         {
+          "id": "18957ea88fed851dc9cec7395965a660",
           "spec": {
             "url": "https://mod.io/g/drg/m/glowing-cave-leech#5266336"
           },
@@ -3327,13 +3738,7 @@
           "enabled": true
         },
         {
-          "spec": {
-            "url": "https://mod.io/g/drg/m/cave-resources#4486978"
-          },
-          "required": false,
-          "enabled": false
-        },
-        {
+          "id": "730ebdf3e752273d4f578b66e7718d1d",
           "spec": {
             "url": "https://mod.io/g/drg/m/blue-flamethrower#1230219"
           },
@@ -3341,6 +3746,7 @@
           "enabled": true
         },
         {
+          "id": "30a1770944f3dbadb77e3230f7800f93",
           "spec": {
             "url": "https://mod.io/g/drg/m/pose-while-resupplying#4516892"
           },
@@ -3348,6 +3754,7 @@
           "enabled": true
         },
         {
+          "id": "583cf9a0cf31355c19cec892f2dc2bfa",
           "spec": {
             "url": "https://mod.io/g/drg/m/disruptive-audio-removal-pack-plus#1372030"
           },
@@ -3355,6 +3762,7 @@
           "enabled": true
         },
         {
+          "id": "8bac949d119ae9c93c3a1260a4d5d222",
           "spec": {
             "url": "https://mod.io/g/drg/m/ammo-percentage-indicator#2613099"
           },
@@ -3362,6 +3770,7 @@
           "enabled": true
         },
         {
+          "id": "cdaf5f536089aa779313d4bb07822803",
           "spec": {
             "url": "https://mod.io/g/drg/m/garbage-cleanup#3374855"
           },
@@ -3369,6 +3778,7 @@
           "enabled": true
         },
         {
+          "id": "b7526e01ba77593603c59cde1a0c6ed2",
           "spec": {
             "url": "https://mod.io/g/drg/m/auto-reload-sentry#4537990"
           },
@@ -3376,6 +3786,7 @@
           "enabled": true
         },
         {
+          "id": "1ad277f4c41d71228d38ce777bdfe200",
           "spec": {
             "url": "https://mod.io/g/drg/m/plasma-charger-helper#3820806"
           },
@@ -3383,6 +3794,7 @@
           "enabled": true
         },
         {
+          "id": "156eb22c0735b96bdae816f93e49ce6e",
           "spec": {
             "url": "https://mod.io/g/drg/m/barrage-infector-range-indicator#4170925"
           },
@@ -3390,13 +3802,7 @@
           "enabled": true
         },
         {
-          "spec": {
-            "url": "https://mod.io/g/drg/m/more-hp-bars#3148183"
-          },
-          "required": false,
-          "enabled": false
-        },
-        {
+          "id": "1fee050340984f983e69a411f74fb62a",
           "spec": {
             "url": "https://mod.io/g/drg/m/simpler-azure-weald#1166441"
           },
@@ -3404,6 +3810,7 @@
           "enabled": true
         },
         {
+          "id": "254dbc44c2b231ad096574607254a35e",
           "spec": {
             "url": "https://mod.io/g/drg/m/removed-frozen-death-fire-death-particles#2133905"
           },
@@ -3411,6 +3818,7 @@
           "enabled": true
         },
         {
+          "id": "5f9a2f51e47445d249e3279a20b38347",
           "spec": {
             "url": "https://mod.io/g/drg/m/mk4c#4815820"
           },
@@ -3418,6 +3826,7 @@
           "enabled": true
         },
         {
+          "id": "41168bd4dc1f60e93e68dc609c12ede5",
           "spec": {
             "url": "https://mod.io/g/drg/m/goldchunksbegone#2424882"
           },
@@ -3425,6 +3834,7 @@
           "enabled": true
         },
         {
+          "id": "068a9f654e867a98a731a82d0be29d35",
           "spec": {
             "url": "https://mod.io/g/drg/m/better-bolt-indicator#2100272"
           },
@@ -3432,6 +3842,7 @@
           "enabled": true
         },
         {
+          "id": "69d673a6a55153cfdb2a91a9b5c65859",
           "spec": {
             "url": "https://mod.io/g/drg/m/temperature-number#3425979"
           },
@@ -3439,6 +3850,7 @@
           "enabled": true
         },
         {
+          "id": "be5f5297518e861626cafca4bd31b34e",
           "spec": {
             "url": "https://mod.io/g/drg/m/no-pickaxe-movement-penalty#1328395"
           },
@@ -3446,13 +3858,7 @@
           "enabled": true
         },
         {
-          "spec": {
-            "url": "https://mod.io/g/drg/m/hp-bar-scaling#4294042"
-          },
-          "required": false,
-          "enabled": false
-        },
-        {
+          "id": "944c6218d5cc28eb67c1e46befde5004",
           "spec": {
             "url": "https://mod.io/g/drg/m/light-beam-beacon#4146053"
           },
@@ -3460,6 +3866,7 @@
           "enabled": true
         },
         {
+          "id": "9828e098b5851259b739e28d9ced9008",
           "spec": {
             "url": "https://mod.io/g/drg/m/brighter-aquarqs#3169650"
           },
@@ -3467,6 +3874,7 @@
           "enabled": true
         },
         {
+          "id": "8513cb92233ffeeba42e4c67860bf7e2",
           "spec": {
             "url": "https://mod.io/g/drg/m/googly#2101850"
           },
@@ -3474,6 +3882,7 @@
           "enabled": true
         },
         {
+          "id": "6ab5d183c5a6b8ac4aa064923903f63a",
           "spec": {
             "url": "https://mod.io/g/drg/m/custom-vanity-framework#2432311"
           },
@@ -3481,6 +3890,7 @@
           "enabled": true
         },
         {
+          "id": "809409790224417bba304227aec8de24",
           "spec": {
             "url": "https://mod.io/g/drg/m/glowing#2168403"
           },
@@ -3488,6 +3898,7 @@
           "enabled": true
         },
         {
+          "id": "85bf60b20432373f1297be78b4c0fced",
           "spec": {
             "url": "https://mod.io/g/drg/m/remove-septic-spreader-goo#3230781"
           },
@@ -3495,6 +3906,7 @@
           "enabled": true
         },
         {
+          "id": "032c3f9a16f3ea15124bb8c55318d3d1",
           "spec": {
             "url": "https://mod.io/g/drg/m/refinery-pipe-qol#4050930"
           },
@@ -3502,13 +3914,7 @@
           "enabled": true
         },
         {
-          "spec": {
-            "url": "https://mod.io/g/drg/m/monster-quantity-display#3363051"
-          },
-          "required": false,
-          "enabled": false
-        },
-        {
+          "id": "b4e46b9299b288d57556fb1f6c6bd0ac",
           "spec": {
             "url": "https://mod.io/g/drg/m/boost-fps-fix-visual-glitches-remove-even-more#3122144"
           },
@@ -3516,6 +3922,7 @@
           "enabled": true
         },
         {
+          "id": "4a66ca531aaf987cf7bda85be9bda52d",
           "spec": {
             "url": "https://mod.io/g/drg/m/class-icons-default#1158538"
           },
@@ -3523,6 +3930,7 @@
           "enabled": true
         },
         {
+          "id": "1cc320ad09f2d095236cc5421f0070e8",
           "spec": {
             "url": "https://mod.io/g/drg/m/automatic-flare-cleanup#4068453"
           },
@@ -3530,6 +3938,7 @@
           "enabled": true
         },
         {
+          "id": "6000b4f89f8a9176aed2e7694d23f2cc",
           "spec": {
             "url": "https://mod.io/g/drg/m/born-ready-hud-popup#2905192"
           },
@@ -3537,6 +3946,7 @@
           "enabled": true
         },
         {
+          "id": "00192ef4f028598d9cad026f0e019e9f",
           "spec": {
             "url": "https://mod.io/g/drg/m/status-effect-duration-indicator#3788505"
           },
@@ -3544,6 +3954,7 @@
           "enabled": true
         },
         {
+          "id": "098574b7bf6ae667772291bb1d75e2a1",
           "spec": {
             "url": "https://mod.io/g/drg/m/simpler-hollow-bough#1564609"
           },
@@ -3551,6 +3962,7 @@
           "enabled": true
         },
         {
+          "id": "41165071e6e82d4ed56ef11d40dabe1d",
           "spec": {
             "url": "https://mod.io/g/drg/m/skip-start-screen#3431533"
           },
@@ -3558,6 +3970,7 @@
           "enabled": true
         },
         {
+          "id": "096eeb99c51be3e1ab4b14a412e19f92",
           "spec": {
             "url": "https://mod.io/g/drg/m/more-transparent-shield-and-blood-overlays#1251558"
           },
@@ -3565,6 +3978,7 @@
           "enabled": true
         },
         {
+          "id": "8b072deead80fbde5df0cffe0621f952",
           "spec": {
             "url": "https://mod.io/g/drg/m/no-camera-shake#1158572"
           },
@@ -3572,6 +3986,7 @@
           "enabled": true
         },
         {
+          "id": "799e52a5dcdfd713875ba2fc8b249f76",
           "spec": {
             "url": "https://mod.io/g/drg/m/battlefield-v-kill-feed#4157205"
           },
@@ -3579,6 +3994,7 @@
           "enabled": true
         },
         {
+          "id": "040180579d25e7b14bdc37307a3ce954",
           "spec": {
             "url": "https://mod.io/g/drg/m/no-web-no-problem#2939176"
           },
@@ -3586,6 +4002,7 @@
           "enabled": true
         },
         {
+          "id": "915823d987df78226f9a6ce640fa0bbb",
           "spec": {
             "url": "https://mod.io/g/drg/m/better-unknown-horror-indicator#2503544"
           },
@@ -3593,13 +4010,7 @@
           "enabled": true
         },
         {
-          "spec": {
-            "url": "https://mod.io/g/drg/m/player-nameplates#3992175"
-          },
-          "required": false,
-          "enabled": false
-        },
-        {
+          "id": "9e4758b34bd3dbfa1f164942447272a7",
           "spec": {
             "url": "https://mod.io/g/drg/m/remove-decals#1138668"
           },
@@ -3607,6 +4018,7 @@
           "enabled": true
         },
         {
+          "id": "eb8ff8ce31dbbffa9e0bcea9cd0b93d2",
           "spec": {
             "url": "https://mod.io/g/drg/m/damage-meter-friendlyfire-meter#4099368"
           },
@@ -3614,6 +4026,7 @@
           "enabled": true
         },
         {
+          "id": "1a4fa7fff4cf1f75d977383d2558effb",
           "spec": {
             "url": "https://mod.io/g/drg/m/exploder-reminder#4187663"
           },
@@ -3621,6 +4034,7 @@
           "enabled": true
         },
         {
+          "id": "48a7471e99f0925d636fd24bceae07f1",
           "spec": {
             "url": "https://mod.io/g/drg/m/glowing-equipment#1751567"
           },
@@ -3628,6 +4042,7 @@
           "enabled": true
         },
         {
+          "id": "bd0b4ae5f14738d6272066aaf6fc78e3",
           "spec": {
             "url": "https://mod.io/g/drg/m/air-control-updated#3031183"
           },
@@ -3635,13 +4050,7 @@
           "enabled": true
         },
         {
-          "spec": {
-            "url": "https://mod.io/g/drg/m/shield-life-display#4269797"
-          },
-          "required": false,
-          "enabled": false
-        },
-        {
+          "id": "186b87af1ddd6f7e411f40ca0088162d",
           "spec": {
             "url": "https://mod.io/g/drg/m/unified-ui#3813360"
           },
@@ -3649,6 +4058,7 @@
           "enabled": true
         },
         {
+          "id": "e2d4c60cbf271ee0149b7a941aa850de",
           "spec": {
             "url": "https://mod.io/g/drg/m/mod-hub#1792770"
           },
@@ -3656,6 +4066,7 @@
           "enabled": true
         },
         {
+          "id": "63215bec897af5d49e2857ac5ec0c03a",
           "spec": {
             "url": "https://mod.io/g/drg/m/drglib#1034237"
           },
@@ -3667,7 +4078,9 @@
   },
   "groups": {
     "default": {
+      "id": "0c9bcddca6bc95448f0c2b702b00cbee",
       "mods": []
     }
-  }
+  },
+  "bitfix_scripts": []
 }

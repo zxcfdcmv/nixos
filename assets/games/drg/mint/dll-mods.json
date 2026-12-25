@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "mods": {
+    "run-and-gun": {
+      "url": "https://mod.io/g/drg/m/run-and-gun",
+      "name": "Run and Gun",
+      "name_id": "run-and-gun",
+      "mod_id": 6619597,
+      "file_id": 8660874,
+      "version": "1.0",
+      "installed_at": "2026-12-25T15:00:02+0800"
+    },
+    "omnisprint": {
+      "url": "https://mod.io/g/drg/m/omnisprint",
+      "name": "OmniSprint（全向奔跑）",
+      "name_id": "omnisprint",
+      "mod_id": 6619636,
+      "file_id": 8660951,
+      "version": "1.0",
+      "installed_at": "2026-12-25T15:02:16+0800"
+    },
+    "enemy-wave-timer": {
+      "url": "https://mod.io/g/drg/m/enemy-wave-timer",
+      "name": "Enemy Wave Timer",
+      "name_id": "enemy-wave-timer",
+      "mod_id": 4454464,
+      "file_id": 7599320,
+      "version": "1.1.8",
+      "installed_at": "2026-12-25T15:03:44+0800"
+    }
+  }
+}

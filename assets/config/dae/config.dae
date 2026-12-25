@@ -6,22 +6,23 @@ global {
   dial_mode: domain+
   allow_insecure: true
 
+  sniffing_timeout: 30ms
+
   check_interval: 30s
   check_tolerance: 50ms
+  check_dns_tcp: false
 
-  tcp_check_url: 'http://cp.cloudflare.com,1.1.1.1,2606:4700:4700::1111'
+  tcp_check_url: 'http://www.wikipedia.org'
   tcp_check_http_method: HEAD
-  udp_check_dns: 'dns.google:53,8.8.8.8,2001:4860:4860::8888'
+  udp_check_dns: '8.8.8.8:53'
 
   disable_waiting_network: true
 }
 
 subscription {
-  # 'https://d.zrfme.com/vless-base64'
-  # 'https://gh-proxy.org/https://raw.githubusercontent.com/free-nodes/v2rayfree/main/sub'
-  # 'https://cdn.jsdelivr.net/gh/chengaopan/AutoMergePublicNodes@master/list.txt'
-  # 'https://gh-proxy.org/raw.githubusercontent.com/free18/v2ray/refs/heads/main/v.txt'
-  sub1: 'https://gh-proxy.org/raw.githubusercontent.com/snakem982/proxypool/main/source/v2ray-2.txt'
+  sub_snakem: 'https://gh-proxy.org/raw.githubusercontent.com/snakem982/proxypool/main/source/v2ray-2.txt'
+  sub_ripao: 'https://gh-proxy.org/https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub'
+  sub_dz: 'https://d.zrfme.com/vless-base64'
 }
 
 dns {
@@ -40,13 +41,13 @@ dns {
 
 group {
   proxy {
-    filter: name(regex: 'CAN')
-    filter: name(regex: 'DEU.7')
     policy: min_moving_avg
   }
 }
 
 routing {
+  l4proto(udp) && dport(443) -> block
+
   pname(dae, opencode2api, cloudflare-warp) -> must_direct
   dip(223.5.5.5) -> direct
 

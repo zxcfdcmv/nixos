@@ -16,20 +16,14 @@ in
     ./../../modules/hm/fuzzel.nix
     ./../../modules/hm/input.nix              # 框架
     ./../../modules/hm/input-xiaohe.nix       # 输入方案
-    ./../../modules/ai/ai.nix
-    ./../../modules/ai/opencode.nix
-    ./../../modules/ai/opencode2api.nix
-    ./../../modules/ai/cliproxyapi.nix
-    ./../../modules/ai/rpi.nix
-    ./../../modules/ai/jcode.nix
-    ./../../modules/ai/cf-routes.nix
+    ./../../modules/ai/default.nix
     ./../../modules/hm/proxy.nix
     ./../../modules/games/cdda.nix
     ./../../modules/hm/amethyst.nix          # 巫师3 mod 管理器
     # ./../../modules/hm/qutebrowser.nix
     ./../../modules/hm/email.nix
     ./../../modules/hm/mail-ntfy.nix
-    ./../../modules/hm/mint_notag.nix
+    ./../../modules/hm/mint.nix
     ./../../modules/hm/fireaxe.nix
     ./../../modules/hm/mpv.nix
     ./../../modules/hm/crosshair.nix
@@ -37,7 +31,6 @@ in
     ./../../modules/hm/obsidian.nix
     ./../../modules/hm/pure_live.nix
     ./../../modules/hm/onlyoffice.nix
-    # ./../../modules/hm/fresh-editor.nix
     ./../../modules/hm/herdr.nix
     ./../../modules/hm/aria2.nix
 
@@ -102,7 +95,7 @@ in
       # 应用
       microsoft-edge
       (prismlauncher.override {
-        jdks = [ zulu21 zulu25 ];
+        jdks = [ zulu25 ];
       })
       # teamspeak6-client
       # localsend
