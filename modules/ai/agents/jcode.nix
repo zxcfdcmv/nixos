@@ -26,6 +26,86 @@ let
     mv "$tmp" "$env_file"
   '';
 
+  # 顶层子命令名，用来判断一次 jcode 调用是不是 TUI（无子命令）。
+  jcodeSubcommands = "mcp|serve|acp|server|connect|run|login|account|mobile|repl|update|version|usage|telemetry|self-dev|debug|auth|provider|memory|session|ambient|cloud|pair|permissions|transcript|companion|dictate|setup-hotkey|setup-launcher|browser|replay|model|provider-test-coverage|provider-doctor|auth-test|restart|menubar|api-bridge|help|exec-worker|serverless-gateway";
+
+  # 最后一个 TUI 退出后停掉后台 daemon/companion；还有别的 TUI 就什么都不做。
+  jcodeTuiCleanup = pkgs.writeShellScript "jcode-tui-cleanup" ''
+    set -u
+    unwrapped="$1"
+    sub_re='^(${jcodeSubcommands})$'
+    tui=0
+    pids=()
+    inhibit=()
+
+    for d in /proc/[0-9]*; do
+      [ -O "$d" ] || continue
+      mapfile -d "" -t args < "$d/cmdline" 2>/dev/null || continue
+      [ ''${#args[@]} -gt 0 ] || continue
+      base=''${args[0]##*/}
+      if [ "$base" = systemd-inhibit ]; then
+        for a in "''${args[@]:1}"; do
+          if [ "$a" = --who=jcode ]; then inhibit+=("''${d#/proc/}"); break; fi
+        done
+        continue
+      fi
+      [ "$base" = .jcode-unwrapped ] || continue
+      is_tui=1
+      for a in "''${args[@]:1}"; do
+        if [[ "$a" =~ $sub_re ]]; then is_tui=0; break; fi
+      done
+      if [ "$is_tui" = 1 ]; then tui=$((tui + 1)); fi
+      pids+=("''${d#/proc/}")
+    done
+
+    [ "$tui" -eq 0 ] || exit 0
+
+    timeout 5 "$unwrapped" server stop --force >/dev/null 2>&1 || true
+    for pid in "''${pids[@]}"; do kill -TERM "$pid" 2>/dev/null || true; done
+    for pid in "''${inhibit[@]}"; do kill -TERM "$pid" 2>/dev/null || true; done
+
+    for _ in 1 2 3 4 5 6 7 8 9 10; do
+      alive=0
+      for pid in "''${pids[@]}" "''${inhibit[@]}"; do
+        [ -d "/proc/$pid" ] && { alive=1; break; }
+      done
+      [ "$alive" = 0 ] && break
+      sleep 0.1
+    done
+    for pid in "''${pids[@]}" "''${inhibit[@]}"; do kill -KILL "$pid" 2>/dev/null || true; done
+    exit 0
+  '';
+
+  # TUI 结束时终端可能先发 SIGHUP：wrapper 忽略它，子进程用默认处置，
+  # 这样窗口被关掉也会走到退出清理。
+  jcodeWrapper = pkgs.writeShellScript "jcode" ''
+    set -u
+    export PATH=${lib.makeBinPath [ pkgs.coreutils ]}:''${PATH:-}
+    ${jcodeEnvRefresh}
+    self="$(readlink -f "$0")"
+    unwrapped="''${self%/*}/.jcode-unwrapped"
+
+    sub_re='^(${jcodeSubcommands})$'
+    tui=1
+    for arg in "$@"; do
+      case "$arg" in
+        -h|--help|-V|--version) tui=0 ;;
+      esac
+      [[ "$arg" =~ $sub_re ]] && tui=0
+    done
+    [ -t 0 ] && [ -t 1 ] || tui=0
+
+    status=0
+    if [ "$tui" = 1 ]; then
+      trap "" HUP
+      ${pkgs.coreutils}/bin/env --default-signal=HUP "$unwrapped" "$@" || status=$?
+      ${jcodeTuiCleanup} "$unwrapped" || true
+    else
+      "$unwrapped" "$@" || status=$?
+    fi
+    exit "$status"
+  '';
+
   jcode = pkgs.stdenv.mkDerivation {
     pname = "jcode";
     inherit version;
@@ -40,7 +120,7 @@ let
     dontBuild = true;
     dontStrip = true;
 
-    nativeBuildInputs = [ pkgs.autoPatchelfHook pkgs.makeWrapper ];
+    nativeBuildInputs = [ pkgs.autoPatchelfHook ];
 
     installPhase = ''
       runHook preInstall
@@ -49,9 +129,7 @@ let
     '';
 
     postFixup = ''
-      makeWrapper $out/bin/.jcode-unwrapped $out/bin/jcode \
-        --prefix PATH : ${lib.makeBinPath [ pkgs.coreutils ]} \
-        --run ${jcodeEnvRefresh}
+      install -Dm755 ${jcodeWrapper} $out/bin/jcode
     '';
 
     meta = {
