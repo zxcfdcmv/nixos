@@ -1,0 +1,5 @@
+config/WindowsNoEditor/*.backup
+savegames/Mods/**/Log/
+savegames/Mods/**/Cache.sav
+savegames/Mods/**/Save_TempData.sav
+savegames/Mods/*.backup/

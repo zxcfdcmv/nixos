@@ -5,7 +5,7 @@ let
 
   # 覆盖类按游戏 revision 编译；升级游戏后改 revision 并更新 hash。
   revision = "bda9fe80f6";
-  hash = "sha256-cV9TVHkiirfC7T/9cUZmB3D18bHf33Oxk33eL/Z/Jdo=";
+  hash = "sha256-QT9i1i7e0LPRcYa0lWEksdMrZPUtlVlhECRj+aq+PFc=";
 
   pzopt =
     let
@@ -26,13 +26,13 @@ in
     PZOPT_SRC="${pzopt}"
     PZOPT_DST="${config.home.homeDirectory}/${gameDir}"
     if [ -d "$PZOPT_DST" ] && [ "$(cat "$PZOPT_DST/pzopt/.nix-store-path" 2>/dev/null)" != "$PZOPT_SRC" ]; then
-      chmod -R u+w "$PZOPT_DST/pzopt" "$PZOPT_DST/media/lua/client/pzopt" "$PZOPT_DST/media/lua/shared/pzopt" 2>/dev/null || true
-      chmod u+w "$PZOPT_DST"/media/shaders/pzopt_* 2>/dev/null || true
-      rm -rf "$PZOPT_DST/pzopt" "$PZOPT_DST/media/lua/client/pzopt" "$PZOPT_DST/media/lua/shared/pzopt"
+      find "$PZOPT_DST" -maxdepth 4 \( -name pzopt -o -name 'pzopt_*' \) -type d -exec chmod -R u+w {} + 2>/dev/null || true
+      find "$PZOPT_DST/media/shaders" -maxdepth 1 -name 'pzopt_*' -exec chmod u+w {} + 2>/dev/null || true
+      find "$PZOPT_DST" -maxdepth 4 \( -name pzopt -o -name 'pzopt_*' \) -type d -exec rm -rf {} + 2>/dev/null || true
       rm -f "$PZOPT_DST"/media/shaders/pzopt_*
       cp -r "$PZOPT_SRC/." "$PZOPT_DST/"
-      find "$PZOPT_DST/pzopt" "$PZOPT_DST/media/lua/client/pzopt" "$PZOPT_DST/media/lua/shared/pzopt" -type d -exec chmod u+w {} +
-      chmod u+w "$PZOPT_DST/media/shaders"/pzopt_*
+      find "$PZOPT_DST" -maxdepth 4 \( -name pzopt -o -name 'pzopt_*' \) -type d -exec chmod -R u+w {} + 2>/dev/null || true
+      find "$PZOPT_DST/media/shaders" -maxdepth 1 -name 'pzopt_*' -exec chmod u+w {} + 2>/dev/null || true
       printf '%s' "$PZOPT_SRC" > "$PZOPT_DST/pzopt/.nix-store-path"
     fi
   '';

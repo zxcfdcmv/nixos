@@ -1,0 +1,45 @@
+{
+  "version": 2,
+  "particle": {
+    "particleLimit": 16384,
+    "cleanupStrategy": "PARALLEL_WITH_TICK",
+    "parallelQueueRemoval": false,
+    "particleLightCache": true,
+    "cullUnderwaterParticleType": true
+  },
+  "tick": {
+    "animationTickMode": true,
+    "particleAsyncMode": "SEQUENTIAL",
+    "gpuOnlyAsyncParticleTick": false,
+    "tickWeatherAsync": true,
+    "deferredTextureTick": true,
+    "failPerSecLimit": 5,
+    "suppressCME": false,
+    "syncAnimationClasses": [],
+    "syncParticleClasses": [
+      "pigcart.particlerain.particle.BlockDisplayParticle",
+      "org.mesdag.particlestorm.particle.MolangParticleInstance",
+      "com.goby56.wakes.particle.custom.SplashPlaneParticle",
+      "com.leclowndu93150.wakes.particle.custom.SplashPlaneParticle",
+      "com.endertech.minecraft.mods.adchimneys.particles.ModernSmokeParticle$Instance"
+    ]
+  },
+  "rendering": {
+    "gpuAcceleration": true,
+    "appendNewParticlesToRenderer": true,
+    "shrinkGpuParticleBuffers": true,
+    "computeExecutionStage": "LEVEL_RENDERING",
+    "tickRendererOnMainThread": false
+  },
+  "polytone": {
+    "asyncTick": true,
+    "gpuOnlyAsyncTick": false,
+    "gpuRendering": true
+  },
+  "particleStorm": {
+    "gpuRendering": true
+  },
+  "mobile": {
+    "multiDrawWorkaround": true
+  }
+}

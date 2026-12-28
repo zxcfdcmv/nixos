@@ -93,18 +93,14 @@ in {
       ".local/share/mint/loader/mint_loader.dll".source =
         "${mint-loader}/mint_loader.dll";
 
-      # Combined Presets 装备预设。链整个目录：mod 存档会先写临时文件再改名，
-      # 单文件软链会被覆盖成普通文件。
-      ".local/share/Steam/steamapps/common/Deep Rock Galactic/FSD/Saved/SaveGames/Mods/EquipmentPresets".source =
-        config.lib.file.mkOutOfStoreSymlink "/home/${userSettings.username}/nixos/assets/games/drg/presets/EquipmentPresets";
+      # 游戏配置目录（Engine/Input/GameUserSettings 等）整目录链到仓库；
+      # 游戏保存是临时文件 + rename，单文件软链会被覆盖。
+      ".local/share/Steam/steamapps/common/Deep Rock Galactic/FSD/Saved/Config/WindowsNoEditor".source =
+        config.lib.file.mkOutOfStoreSymlink "/home/${userSettings.username}/nixos/assets/games/drg/config/WindowsNoEditor";
 
-      ".local/share/Steam/steamapps/common/Deep Rock Galactic/FSD/Saved/SaveGames/Mods/CustomizeWeaponFOV".source =
-        config.lib.file.mkOutOfStoreSymlink "/home/${userSettings.username}/nixos/assets/games/drg/presets/CustomizeWeaponFOV";
-
-      # Engine.ini 是渲染 cvar（Bloom/AO/SSR/体积雾等），游戏运行时不会改写，可只读托管。
-      # GameUserSettings.ini 会随设置/按键改写，不能这样托管（会写不进去）。
-      ".local/share/Steam/steamapps/common/Deep Rock Galactic/FSD/Saved/Config/WindowsNoEditor/Engine.ini".source =
-        ../../assets/games/drg/Engine.ini;
+      # 各 mod 的 .sav 配置；EquipmentPresets/CustomizeWeaponFOV 在仓库内指回 presets。
+      ".local/share/Steam/steamapps/common/Deep Rock Galactic/FSD/Saved/SaveGames/Mods".source =
+        config.lib.file.mkOutOfStoreSymlink "/home/${userSettings.username}/nixos/assets/games/drg/savegames/Mods";
     };
   };
 }

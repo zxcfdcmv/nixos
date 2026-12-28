@@ -19,6 +19,7 @@ in
     ./../../modules/ai/default.nix
     ./../../modules/hm/proxy.nix
     ./../../modules/games/cdda.nix
+    ./../../modules/hm/prismlauncher.nix
     ./../../modules/hm/amethyst.nix          # 巫师3 mod 管理器
     # ./../../modules/hm/qutebrowser.nix
     ./../../modules/hm/email.nix
@@ -94,9 +95,6 @@ in
 
       # 应用
       microsoft-edge
-      (prismlauncher.override {
-        jdks = [ zulu25 ];
-      })
       # teamspeak6-client
       # localsend
       croc
@@ -135,10 +133,21 @@ in
     helix = {
       enable = true;
       package = inputs.helix.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      extraPackages = [ pkgs.markdown-oxide ];
       # nil 的 autoArchive 默认 null = 每次打开 flake 目录都弹“Fetch them now?”；
       # false 是纯静默，只用 store 里已有的 flake input，不联网。
       languages = {
         language-server.nil.config.nix.flake.autoArchive = false;
+        language-server.markdown-oxide = {
+          command = "${pkgs.markdown-oxide}/bin/markdown-oxide";
+        };
+        language = [
+          {
+            name = "markdown";
+            language-servers = [ "markdown-oxide" ];
+            roots = [ ".obsidian" ".git" ];
+          }
+        ];
       };
       settings = {
         editor = {

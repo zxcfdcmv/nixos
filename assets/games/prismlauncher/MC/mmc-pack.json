@@ -1,0 +1,68 @@
+{
+    "components": [
+        {
+            "cachedConflicts": [
+                {
+                    "uid": "org.lwjgl"
+                }
+            ],
+            "cachedName": "LWJGL 3",
+            "cachedVersion": "3.4.3-mojang",
+            "dependencyOnly": true,
+            "uid": "org.lwjgl3",
+            "version": "3.4.3-mojang"
+        },
+        {
+            "cachedName": "Minecraft",
+            "cachedRequires": [
+                {
+                    "suggests": "3.4.3-mojang",
+                    "uid": "org.lwjgl3"
+                }
+            ],
+            "cachedVersion": "26.4.1",
+            "important": true,
+            "uid": "net.minecraft",
+            "version": "26.4.1"
+        },
+        {
+            "cachedName": "Intermediary Mappings",
+            "cachedRequires": [
+                {
+                    "equals": "26.4.1",
+                    "uid": "net.minecraft"
+                }
+            ],
+            "cachedVersion": "26.4.1",
+            "dependencyOnly": true,
+            "uid": "net.fabricmc.intermediary",
+            "version": "26.4.1"
+        },
+        {
+            "cachedConflicts": [
+                {
+                    "uid": "com.mumfrey.liteloader"
+                },
+                {
+                    "uid": "net.minecraftforge"
+                },
+                {
+                    "uid": "net.neoforged"
+                },
+                {
+                    "uid": "org.quiltmc.quilt-loader"
+                }
+            ],
+            "cachedName": "Fabric Loader",
+            "cachedRequires": [
+                {
+                    "uid": "net.fabricmc.intermediary"
+                }
+            ],
+            "cachedVersion": "0.20.1",
+            "uid": "net.fabricmc.fabric-loader",
+            "version": "0.20.1"
+        }
+    ],
+    "formatVersion": 1
+}

@@ -1,0 +1,19 @@
+{
+  "gammaMultiplier": 15,
+  "atmosphericFog": false,
+  "waterFog": false,
+  "lavaFog": false,
+  "powderSnowFog": false,
+  "blindnessFog": false,
+  "darknessFog": false,
+  "fireOffset": -30,
+  "shieldOffset": -20,
+  "pumpkinBlur": false,
+  "spyglassOverlay": true,
+  "elderGuardianOverlay": true,
+  "totemOverlayPercentSize": 100,
+  "showMapWhileInBoat": true,
+  "fixShieldRiptideTrident": true,
+  "ignoreOpGamemodeSwitcher": true,
+  "itemScalingFactors": {}
+}

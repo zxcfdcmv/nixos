@@ -1,0 +1,8 @@
+MC/config/inventoryprofilesnext/
+MC/config/litematica/
+MC/config/minihud/
+MC/config/Veinminer/update/
+MC/config/jei/client/
+MC/config/jei/world/
+MC/config/**/*.bak*
+MC/config/**/*.migrated
