@@ -8,6 +8,7 @@
             ],
             "cachedName": "LWJGL 3",
             "cachedVersion": "3.4.3-mojang",
+            "cachedVolatile": true,
             "dependencyOnly": true,
             "uid": "org.lwjgl3",
             "version": "3.4.3-mojang"
@@ -34,6 +35,7 @@
                 }
             ],
             "cachedVersion": "26.4.1",
+            "cachedVolatile": true,
             "dependencyOnly": true,
             "uid": "net.fabricmc.intermediary",
             "version": "26.4.1"
