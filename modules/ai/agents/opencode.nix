@@ -219,6 +219,82 @@ let
     echo "stopped idle opencode service"
   '';
 
+  # 清掉超过保留期、只问了几次且未归档的旧会话，并在服务停止时压缩数据库。
+  opencodeSessionPrune = pkgs.writeShellScriptBin "opencode-session-prune" ''
+    set -euo pipefail
+    export PATH="${lib.makeBinPath [ pkgs.coreutils pkgs.sqlite ]}:$PATH"
+
+    RETENTION_DAYS="''${RETENTION_DAYS:-30}"
+    MAX_MESSAGES="''${MAX_MESSAGES:-8}"
+    MAX_USER_MESSAGES="''${MAX_USER_MESSAGES:-2}"
+    DRY_RUN="''${DRY_RUN:-0}"
+    for v in "$RETENTION_DAYS" "$MAX_MESSAGES" "$MAX_USER_MESSAGES"; do
+      [[ "$v" =~ ^[0-9]+$ ]] || { echo "invalid numeric setting: $v" >&2; exit 2; }
+    done
+
+    stateDir="''${XDG_DATA_HOME:-$HOME/.local/share}/opencode"
+    db="$stateDir/opencode.db"
+    [ -f "$db" ] || exit 0
+
+    client=0
+    server=0
+    for proc in /proc/[0-9]*; do
+      [ -r "$proc/cmdline" ] || continue
+      argv0=""
+      cmd=""
+      while IFS= read -r -d $'\0' arg; do
+        if [ -z "$argv0" ]; then argv0="$arg"; fi
+        cmd="$cmd $arg"
+      done < "$proc/cmdline" 2>/dev/null || true
+      case "$cmd" in
+        *" serve --service"*)
+          case "$argv0" in
+            opencode|*/opencode|*/.opencode-wrapped|ocd|*/ocd) server=1 ;;
+          esac
+          ;;
+      esac
+      case "$argv0" in
+        opencode|*/opencode|ocd|*/ocd)
+          case "$cmd" in
+            *" serve --service"*) ;;
+            *) client=1 ;;
+          esac
+          ;;
+      esac
+    done
+
+    if [ "$DRY_RUN" != 1 ]; then
+      if [ "$client" = 1 ]; then
+        echo "opencode client running; skip session prune"
+        exit 0
+      fi
+      if [ "$server" = 1 ]; then
+        ${lib.getExe opencodeWrapped} service stop >/dev/null 2>&1 || true
+      fi
+    fi
+
+    cte="WITH m AS (SELECT session_id, COUNT(*) AS n, SUM(CASE WHEN type = 'user' THEN 1 ELSE 0 END) AS u FROM session_message GROUP BY session_id)"
+    cond="s.parent_id IS NULL
+      AND s.time_updated < (strftime('%s','now') - $RETENTION_DAYS * 86400) * 1000
+      AND COALESCE(m.n, 0) <= $MAX_MESSAGES
+      AND COALESCE(m.u, 0) <= $MAX_USER_MESSAGES
+      AND s.time_archived IS NULL
+      AND NOT EXISTS (SELECT 1 FROM session_v2 c WHERE c.parent_id = s.id)"
+
+    if [ "$DRY_RUN" = 1 ]; then
+      sqlite3 -readonly "$db" "$cte SELECT COUNT(*) FROM session_v2 s LEFT JOIN m ON m.session_id = s.id WHERE $cond;"
+      sqlite3 -readonly "$db" "$cte SELECT s.id || ' | messages=' || COALESCE(m.n, 0) || ' user=' || COALESCE(m.u, 0) || ' | ' || COALESCE(s.title, ''') FROM session_v2 s LEFT JOIN m ON m.session_id = s.id WHERE $cond ORDER BY s.time_updated;"
+      exit 0
+    fi
+
+    removed=$(sqlite3 "$db" "$cte SELECT COUNT(*) FROM session_v2 s LEFT JOIN m ON m.session_id = s.id WHERE $cond;")
+    if [ "$removed" -gt 0 ]; then
+      sqlite3 "$db" "PRAGMA foreign_keys = ON; BEGIN IMMEDIATE; $cte DELETE FROM session_v2 WHERE id IN (SELECT s.id FROM session_v2 s LEFT JOIN m ON m.session_id = s.id WHERE $cond); COMMIT;"
+      sqlite3 "$db" "VACUUM;"
+      echo "opencode-session-prune: removed $removed sessions"
+    fi
+  '';
+
   # 保留原包的版本和 passthru，避免 programs.opencode 把它当成 OpenCode 1。
   opencodeWrapped = pkgs.symlinkJoin {
     name = "opencode-${pkgs.opencode.version}-wrapped";
@@ -233,7 +309,7 @@ let
 in
 {
 
-  home.packages = with pkgs; [ snip ];
+  home.packages = with pkgs; [ snip opencodeSessionPrune ];
 
   # OpenCode 全局指令，由 ~/.config/opencode/AGENTS.md 自动加载。
   xdg.configFile."opencode/AGENTS.md".source = ../AGENTS.md;
@@ -309,6 +385,24 @@ in
       OnUnitActiveSec = "10min";
       Persistent = true;
       Unit = "opencode-idle-stop.service";
+    };
+    Install.WantedBy = [ "timers.target" ];
+  };
+
+  systemd.user.services."opencode-session-prune" = {
+    Unit.Description = "Prune old low-value OpenCode sessions";
+    Service = {
+      Type = "oneshot";
+      ExecStart = "${opencodeSessionPrune}/bin/opencode-session-prune";
+    };
+  };
+
+  systemd.user.timers."opencode-session-prune" = {
+    Unit.Description = "Daily prune old low-value OpenCode sessions";
+    Timer = {
+      OnCalendar = "*-*-* 04:00:00";
+      Persistent = true;
+      Unit = "opencode-session-prune.service";
     };
     Install.WantedBy = [ "timers.target" ];
   };

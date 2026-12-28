@@ -8,7 +8,7 @@
 { pkgs, lib, userSettings, ... }:
 
 let
-  version = "1.11.7";
+  version = "1.12.0";
 
   # jcode 不支持 `!command` 取 key，只能用 env_file。每次启动时读取
   # CLIProxyAPI 的 client-key；取不到就保留旧文件，不写空值。
@@ -106,13 +106,73 @@ let
     exit "$status"
   '';
 
+  # jcode 没有公开的 session delete 子命令，直接清理旧的未收藏低价值会话文件及附属状态。
+  jcodeSessionPrune = pkgs.writeShellScriptBin "jcode-session-prune" ''
+    set -euo pipefail
+    export PATH="${lib.makeBinPath [ pkgs.coreutils pkgs.jq pkgs.sqlite ]}:$PATH"
+
+    RETENTION_DAYS="''${RETENTION_DAYS:-30}"
+    MAX_MESSAGES="''${MAX_MESSAGES:-8}"
+    MAX_USER_MESSAGES="''${MAX_USER_MESSAGES:-2}"
+    DRY_RUN="''${DRY_RUN:-0}"
+    for v in "$RETENTION_DAYS" "$MAX_MESSAGES" "$MAX_USER_MESSAGES"; do
+      [[ "$v" =~ ^[0-9]+$ ]] || { echo "invalid numeric setting: $v" >&2; exit 2; }
+    done
+
+    dir="''${JCODE_HOME:-$HOME/.jcode}"
+    sessions="$dir/sessions"
+    [ -d "$sessions" ] || exit 0
+
+    if [ "$DRY_RUN" != 1 ]; then
+      for proc in /proc/[0-9]*; do
+        [ -O "$proc" ] || continue
+        mapfile -d "" -t args < "$proc/cmdline" 2>/dev/null || continue
+        [ "''${#args[@]}" -gt 0 ] || continue
+        base="''${args[0]##*/}"
+        if [ "$base" = ".jcode-unwrapped" ]; then
+          echo "jcode running; skip session prune"
+          exit 0
+        fi
+      done
+    fi
+
+    now=$(date +%s)
+    cutoff=$((now - RETENTION_DAYS * 86400))
+    count=0
+    for f in "$sessions"/session_*.json; do
+      [ -f "$f" ] || continue
+      mtime=$(stat -c %Y "$f")
+      [ "$mtime" -lt "$cutoff" ] || continue
+      id=$(basename "$f" .json)
+      case "$id" in session_*) ;; *) continue ;; esac
+      saved=$(jq -r '.saved // false' "$f" 2>/dev/null) || continue
+      [ "$saved" = "true" ] && continue
+      n=$(jq -r '.messages | length' "$f" 2>/dev/null) || continue
+      u=$(jq -r '[.messages[]? | select(.role == "user" and (.display_role // "") == "")] | length' "$f" 2>/dev/null) || continue
+      if [ "$n" -gt "$MAX_MESSAGES" ] || [ "$u" -gt "$MAX_USER_MESSAGES" ]; then
+        continue
+      fi
+      count=$((count + 1))
+      if [ "$DRY_RUN" = 1 ]; then
+        echo "would prune $id (messages=$n user=$u)"
+        continue
+      fi
+      rm -f "$sessions/$id".*
+      rm -f "$dir/todos/$id"* "$dir/edit-stats/$id"* "$dir/remote-loops/$id"* 2>/dev/null || true
+      if [ -f "$dir/session-metadata-v1.sqlite3" ]; then
+        sqlite3 "$dir/session-metadata-v1.sqlite3" "DELETE FROM recent_sessions WHERE session_id = '$id';" >/dev/null 2>&1 || true
+      fi
+    done
+    echo "jcode-session-prune: pruned $count sessions"
+  '';
+
   jcode = pkgs.stdenv.mkDerivation {
     pname = "jcode";
     inherit version;
 
     src = pkgs.fetchurl {
       url = "${userSettings.githubProxy}/https://github.com/1jehuang/jcode/releases/download/v${version}/jcode-linux-x86_64.tar.gz";
-      hash = "sha256-uBiN639lsSl1cL//IT6OiRU4iV7PdxkBjomBATLHNy8=";
+      hash = "sha256-7vhJsJcFz0FOuBtuvadFjKpVAMSBE82pE5PG4FP03Dw=";
     };
 
     sourceRoot = ".";
@@ -220,7 +280,7 @@ let
   jcodeConfig = pkgs.writeText "jcode-config.toml" providerConfig;
 in
 {
-  home.packages = [ jcode ];
+  home.packages = [ jcode jcodeSessionPrune ];
 
   # 全局指令，避免多处规则漂移。
   home.file."AGENTS.md".source = ../AGENTS.md;
@@ -273,6 +333,24 @@ in
     fi
     chmod 644 "$config"
   '';
+
+  systemd.user.services."jcode-session-prune" = {
+    Unit.Description = "Prune old low-value Jcode sessions";
+    Service = {
+      Type = "oneshot";
+      ExecStart = "${jcodeSessionPrune}/bin/jcode-session-prune";
+    };
+  };
+
+  systemd.user.timers."jcode-session-prune" = {
+    Unit.Description = "Daily prune old low-value Jcode sessions";
+    Timer = {
+      OnCalendar = "*-*-* 04:30:00";
+      Persistent = true;
+      Unit = "jcode-session-prune.service";
+    };
+    Install.WantedBy = [ "timers.target" ];
+  };
 
   # 自定义 [providers.*] 不计入 has_any_available()，不预置就会被当新用户
   # 每次弹 onboarding；预置 onboarding_start_choice_shown=true 跳过。
